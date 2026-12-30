@@ -1,0 +1,11 @@
+name: Koe-test
+on:
+  push:
+    branches: [koe-test]
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo ok
