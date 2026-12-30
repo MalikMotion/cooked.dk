@@ -1,125 +1,125 @@
 {
- "tjekket": "2026-12-29T11:31:00.000Z",
+ "tjekket": "2026-12-30T23:30:29.615Z",
  "hold": [
   {
    "plads": 1,
    "navn": "Arsenal",
-   "kampe": 17,
-   "point": 38
+   "kampe": 18,
+   "point": 41
   },
   {
    "plads": 2,
    "navn": "Man. City",
-   "kampe": 17,
-   "point": 34
+   "kampe": 18,
+   "point": 35
   },
   {
    "plads": 3,
-   "navn": "Brighton",
-   "kampe": 17,
-   "point": 33
+   "navn": "Brighton Hove",
+   "kampe": 18,
+   "point": 34
   },
   {
    "plads": 4,
    "navn": "Liverpool",
-   "kampe": 17,
-   "point": 30
+   "kampe": 18,
+   "point": 33
   },
   {
    "plads": 5,
-   "navn": "Aston Villa",
-   "kampe": 17,
-   "point": 28
+   "navn": "Leeds United",
+   "kampe": 18,
+   "point": 30
   },
   {
    "plads": 6,
-   "navn": "Leeds",
-   "kampe": 17,
-   "point": 27
+   "navn": "Brentford",
+   "kampe": 18,
+   "point": 29
   },
   {
    "plads": 7,
-   "navn": "Brentford",
-   "kampe": 17,
-   "point": 26
+   "navn": "Chelsea",
+   "kampe": 18,
+   "point": 29
   },
   {
    "plads": 8,
-   "navn": "Chelsea",
-   "kampe": 17,
-   "point": 26
+   "navn": "Aston Villa",
+   "kampe": 18,
+   "point": 28
   },
   {
    "plads": 9,
-   "navn": "Hull City",
-   "kampe": 17,
-   "point": 25
+   "navn": "Newcastle",
+   "kampe": 18,
+   "point": 26
   },
   {
    "plads": 10,
-   "navn": "Newcastle",
-   "kampe": 17,
-   "point": 25
+   "navn": "Bournemouth",
+   "kampe": 18,
+   "point": 26
   },
   {
    "plads": 11,
-   "navn": "Tottenham",
-   "kampe": 17,
-   "point": 23
+   "navn": "Hull City",
+   "kampe": 18,
+   "point": 25
   },
   {
    "plads": 12,
-   "navn": "Bournemouth",
-   "kampe": 17,
-   "point": 23
+   "navn": "Tottenham",
+   "kampe": 18,
+   "point": 24
   },
   {
    "plads": 13,
    "navn": "Nottingham Forest",
-   "kampe": 17,
-   "point": 18
+   "kampe": 18,
+   "point": 19
   },
   {
    "plads": 14,
    "navn": "Everton",
-   "kampe": 17,
-   "point": 18
+   "kampe": 18,
+   "point": 19
   },
   {
    "plads": 15,
-   "navn": "Sunderland",
-   "kampe": 17,
-   "point": 17
+   "navn": "Man. United",
+   "kampe": 18,
+   "point": 17,
+   "united": true
   },
   {
    "plads": 16,
-   "navn": "Coventry",
-   "kampe": 17,
-   "point": 16
+   "navn": "Sunderland",
+   "kampe": 18,
+   "point": 17
   },
   {
    "plads": 17,
-   "navn": "Man. United",
-   "kampe": 17,
-   "point": 14,
-   "united": true
+   "navn": "Coventry City",
+   "kampe": 18,
+   "point": 16
   },
   {
    "plads": 18,
    "navn": "Fulham",
-   "kampe": 17,
+   "kampe": 18,
    "point": 13
   },
   {
    "plads": 19,
    "navn": "Crystal Palace",
-   "kampe": 17,
+   "kampe": 18,
    "point": 13
   },
   {
    "plads": 20,
-   "navn": "Ipswich",
-   "kampe": 17,
+   "navn": "Ipswich Town",
+   "kampe": 18,
    "point": 13
   }
  ]
