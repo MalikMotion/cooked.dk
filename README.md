@@ -13,3 +13,7 @@ Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk
 - **Forside:** `index.html`. Find `TEKSTER` for de tre sæt tekster: `over`, `nede` og `sikker`.
 - **Undskyldninger:** listen øverst i scriptet i `undskyldning/index.html`.
 - **Ny underside:** føj også mappen til trinnet "Saml siden" i `opdater.yml`, ellers bliver den ikke udgivet.
+
+## Næste kamp og jokes
+Samme job henter Uniteds ligakampe (kun Premier League). `kampe` i `stilling.json` styrer nedtællingen og dommen over den seneste kamp.
+Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linje til en liste, så kommer den med i rotationen.
