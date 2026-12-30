@@ -165,16 +165,16 @@ dialog :focus-visible{outline-color:var(--mid)}
 <g class="sw" style="transform-origin:130px 30px;animation-delay:-.7s"><path fill="#d5121e" d="M80 28H180V330H80Z"/><path fill="#fff" d="M80 80H180V124H80ZM80 172H180V216H80ZM80 264H180V308H80Z"/></g><rect x="122" y="10" width="16" height="50" rx="5" fill="#ffd21f"/>
 <g class="sw" style="transform-origin:1570px 30px;animation-delay:-1s"><path fill="#ffd21f" d="M1500 28H1640V230H1500Z"/><path d="M1546 104V116M1594 104V116M1544 168Q1570 144 1596 168" fill="none" stroke="#1b0508" stroke-width="11" stroke-linecap="round"/></g><rect x="1508" y="10" width="16" height="50" rx="5" fill="#ffd21f"/><rect x="1616" y="10" width="16" height="50" rx="5" fill="#ffd21f"/>
 </svg></div>
- <div class="in copy"><h1><span>A season</span> <span>to forget.</span></h1><p class="sub">17 games. 21 to survive.</p><p class="note">En kærlig service til United-fans. Og en ganske særlig fornøjelse for alle andre.</p><button class="btn" onclick="shareSite()">Del med en ven</button><p class="friend">Lad din United-ven få et kærligt spark i nakken.</p></div>
+ <div class="in copy"><h1><span id="t1">A season</span> <span id="t2">to forget.</span></h1><p class="sub" id="under">17 games. 21 to survive.</p><p class="note">En kærlig service til United-fans. Og en ganske særlig fornøjelse for alle andre.</p><button class="btn" onclick="shareSite()">Del med en ven</button><p class="friend">Lad din United-ven få et kærligt spark i nakken.</p></div>
 </header>
 <main>
 <section class="surface" aria-label="Sæsonen i tal"><div class="in band">
  <div class="stats">
-  <div class="stat"><b>0,82</b><span>point pr. kamp</span><small>31-point season?</small></div>
-  <div class="stat"><b>24</b><span>point til 38</span><small>Det magiske benchmark</small></div>
-  <div class="stat"><b>21</b><span>kampe tilbage</span><small>21 chancer endnu</small></div>
+  <div class="stat"><b id="ppk">0,82</b><span>point pr. kamp</span><small id="ppkS">31-point season?</small></div>
+  <div class="stat"><b id="mgl">24</b><span>point til 38</span><small id="mglS">Det magiske benchmark</small></div>
+  <div class="stat"><b id="til">21</b><span>kampe tilbage</span><small id="tilS">21 chancer endnu</small></div>
  </div>
- <div class="prog"><p><span>Survival progress</span><span>14 / 38 point</span></p><div class="seg" id="seg" role="img" aria-label="14 af 38 point"></div></div>
+ <div class="prog"><p><span>Survival progress</span><span id="pt">14 / 38 point</span></p><div class="seg" id="seg" role="img" aria-label="14 af 38 point"></div></div>
 </div></section>
 
 <section class="mid"><div class="in band">
@@ -182,16 +182,16 @@ dialog :focus-visible{outline-color:var(--mid)}
  <div class="tiles">
   <a class="tile w t1" href="undskyldning/"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(9 100 100)"><path fill="#fff" d="M45 10H155V180L141 166 127 180 114 166 100 180 86 166 73 180 59 166 45 180Z"/><path stroke="#1b0508" stroke-width="10" d="M63 40H137M63 64H118M63 88H137M63 112H105"/><path stroke="#d5121e" stroke-width="14" d="M63 140H137"/></g></svg><h3>Undskyldnings&shy;generatoren</h3><p>Find næste forklaring på nederlaget.</p><span class="go">Prøv den</span></a>
   <button class="tile w t2" onclick="openModal('denial')"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="#ffd21f"/><path fill="#d5121e" d="M14 66Q100 50 186 66V106Q100 92 14 106Z"/><path d="M62 134Q100 164 138 134" fill="none" stroke="#1b0508" stroke-width="11" stroke-linecap="round"/></svg><h3>Fornægtelses&shy;testen</h3><p>Er top 4 stadig realistisk i dit hoved?</p><span class="go">Tag testen</span></button>
-  <button class="tile t3" onclick="openModal('survival')"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#fff"/></g><g transform="rotate(-45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#d5121e"/><rect x="68" y="68" width="64" height="64" fill="#fff"/><g fill="#1b0508"><circle cx="86" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="86" cy="114" r="5"/><circle cx="114" cy="114" r="5"/></g></g></svg><h3>Overlevelses&shy;guiden</h3><p>Gode råd til de næste 21 kampe.</p><span class="go">Få et råd</span></button>
+  <button class="tile t3" onclick="openModal('survival')"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#fff"/></g><g transform="rotate(-45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#d5121e"/><rect x="68" y="68" width="64" height="64" fill="#fff"/><g fill="#1b0508"><circle cx="86" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="86" cy="114" r="5"/><circle cx="114" cy="114" r="5"/></g></g></svg><h3>Overlevelses&shy;guiden</h3><p id="raad">Gode råd til de næste 21 kampe.</p><span class="go">Få et råd</span></button>
   <button class="tile t4" onclick="openModal('route')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#46b262" d="M93 20H107V200H93Z"/><path fill="#ffd21f" d="M40 32H150L176 56 150 80H40Z"/><path fill="#d5121e" d="M160 92H50L24 116 50 140H160Z"/></svg><h3>Find vej til næste sæson</h3><p>Mulige modstandere. Ruten starter på Old Trafford.</p><span class="go">Se ruten</span></button>
   <button class="tile t5" onclick="openModal('hug')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#fff" d="M100 176C20 122 14 84 24 58 38 24 82 24 100 60 118 24 162 24 176 58 186 84 180 122 100 176Z"/><path fill="none" stroke="#1b0508" stroke-width="10" stroke-linecap="round" d="M66 84V92M134 84V92M78 124Q100 106 122 124"/></svg><h3>Send en krammer</h3><p>Til din stakkels United-ven.</p><span class="go">Send omsorg</span></button>
  </div>
 </div></section>
 
 <section class="deep"><div class="in band track">
- <div><h2>Kun 1 point over stregen.</h2><p>Manchester United er i overlevelseskamp. Træk vejret. Hvis det stadig er muligt.</p><a class="btn" href="#numbers">Se de få tal, der betyder noget</a></div>
+ <div><h2 id="stregen">Kun 1 point over stregen.</h2><p id="tx">Manchester United er i overlevelseskamp. Træk vejret. Hvis det stadig er muligt.</p><a class="btn" href="#numbers">Se de få tal, der betyder noget</a></div>
  <div>
-  <ol class="liga" aria-label="Premier League-tabellen">
+  <ol class="liga" id="liga" aria-label="Premier League-tabellen">
    <li class="row"><span>1</span><span>Arsenal</span><b>38</b></li>
    <li class="row"><span>2</span><span>Man. City</span><b>34</b></li>
    <li class="row"><span>3</span><span>Brighton</span><b>33</b></li>
@@ -214,7 +214,7 @@ dialog :focus-visible{outline-color:var(--mid)}
    <li class="row under"><span>19</span><span>Crystal Palace</span><b>13</b></li>
    <li class="row under"><span>20</span><span>Ipswich</span><b>13</b></li>
   </ol>
-  <p class="asof">Stillingen efter 17 kampe, 29. december 2026</p>
+  <p class="asof" id="tj">Stillingen efter 17 kampe, 29. december 2026</p>
  </div>
 </div></section>
 
@@ -224,7 +224,7 @@ dialog :focus-visible{outline-color:var(--mid)}
   <div class="day"><b id="leagueDays">–</b><span>dage siden seneste engelske mesterskab<br>(22. april 2013)</span></div>
   <div class="day"><b id="trophyDays">–</b><span>dage siden seneste store trofæ<br>(25. maj 2024)</span></div>
  </div>
- <div class="okay"><h2>It's going to be okay.</h2><p>Probably. Maybe. Let's see.</p></div>
+ <div class="okay"><h2 id="ok">It's going to be okay.</h2><p id="okS">Probably. Maybe. Let's see.</p></div>
 </div></section>
 </main>
 <footer class="in">Manchester United Survival Watch. Made for friendly rivalry.</footer>
@@ -236,7 +236,7 @@ dialog :focus-visible{outline-color:var(--mid)}
 <script>
 const tips=["Lad være med at læse tabellen før morgenkaffen.","Husk: Det er kun 90 minutter. Plus tillægstid. Og hele ugen bagefter.","Prøv at sige 'vi er i en genopbygningsfase' med overbevisning.","Undgå fodboldsnak på arbejdet. Især med Liverpool-fans.","Se kampene med en ven, der holder med et andet hold. Så har I i det mindste noget til fælles."];
 const $=id=>document.getElementById(id);
-$('seg').innerHTML=Array.from({length:38},(_,i)=>'<i'+(i<14?' class="on"':'')+'></i>').join('');
+tegnBar(14);
 const shareBtn=(id,label)=>'<button class="btn alt" onclick="shareText($(\''+id+'\').innerText)">'+label+'</button>';
 function openModal(type){
  const title=$('modalTitle'),content=$('modalContent');
@@ -258,5 +258,42 @@ async function shareSite(){if(navigator.share){try{await navigator.share({title:
 function daysSince(date){return Math.floor((new Date()-new Date(date+'T00:00:00'))/86400000)}
 $('leagueDays').textContent=daysSince('2013-04-22').toLocaleString('da-DK');
 $('trophyDays').textContent=daysSince('2024-05-25').toLocaleString('da-DK');
+
+/* ---------- Stillingen ----------
+   stilling.json skrives hver time af .github/workflows/opdater.yml.
+   Kan filen ikke hentes, bliver tallene i HTML'en stående. */
+const SIKKER_FRA=7; // så mange point over stregen, før siden giver op og kalder dem sikre
+// Tre sæt tekster. n = point til stregen, k = spillede kampe, t = kampe tilbage
+const TEKSTER={
+ over:{titel:['A season','to forget.'],under:(k,t)=>k+' games. '+t+' to survive.',
+  streg:n=>n?'Kun '+n+' point over stregen.':'Kun målscoren holder dem oppe.',
+  tx:'Manchester United er i overlevelseskamp. Træk vejret. Hvis det stadig er muligt.',ok:"It's going to be okay.",okS:"Probably. Maybe. Let's see."},
+ nede:{titel:['Mind','the gap.'],under:(k,t)=>k+' games. '+t+' to escape.',
+  streg:n=>n?n+' point under stregen.':'Under stregen på målscore.',
+  tx:'Manchester United ligger til nedrykning. Kig væk, hvis det hjælper.',ok:"It's not okay.",okS:'Championship away days are lovely, though.'},
+ sikker:{titel:['Sadly,','safe.'],under:(k,t)=>k+' games. '+t+' to ruin it.',
+  streg:n=>n+' point over stregen. Desværre.',
+  tx:'Manchester United ligner et hold, der bliver oppe. Vi beklager over for alle andre.',ok:"It's okay.",okS:'We were hoping for more drama.'}
+};
+function tegnBar(p){$('seg').innerHTML=Array.from({length:38},(_,i)=>'<i'+(i<p?' class="on"':'')+'></i>').join('')}
+function visStilling(d){
+ const hold=[...d.hold].sort((a,b)=>a.plads-b.plads),u=hold.find(h=>h.united),paa=p=>hold.find(h=>h.plads===p);
+ const nede=u.plads>17,n=nede?paa(17).point-u.point:u.point-paa(18).point;
+ const T=TEKSTER[nede?'nede':n>=SIKKER_FRA?'sikker':'over'],t=38-u.kampe,ppk=u.kampe?u.point/u.kampe:0,saet=(id,v)=>$(id).textContent=v;
+ const streg=T.streg(n),dato=new Date(d.tjekket);
+ saet('t1',T.titel[0]);saet('t2',T.titel[1]);saet('under',t?T.under(u.kampe,t):'38 games. All done.');
+ saet('ppk',ppk.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2}));saet('ppkS',Math.round(ppk*38)+'-point season'+(t?'?':'.'));
+ saet('mgl',Math.max(0,38-u.point));saet('mglS',u.point<38?'Det magiske benchmark':'Benchmark nået. Øv.');
+ saet('til',t);saet('tilS',t===0?'Så er det slut':t===1?'1 chance endnu':t+' chancer endnu');
+ saet('raad',t===0?'Gode råd til sommerferien.':t===1?'Gode råd til den sidste kamp.':'Gode råd til de næste '+t+' kampe.');
+ saet('pt',u.point+' / 38 point');$('seg').setAttribute('aria-label',u.point+' af 38 point');tegnBar(u.point);
+ saet('stregen',streg);saet('tx',T.tx);saet('ok',T.ok);saet('okS',T.okS);
+ const ny=[],el=(klasse,...b)=>{const e=document.createElement('li');e.className=klasse;for(const[tag,v]of b){const c=document.createElement(tag);c.textContent=v;e.append(c)}ny.push(e)};
+ for(const h of hold){if(h.plads===18)el('tape',['span','Nedrykningsstregen']);el('row'+(h.united?' me':h.plads>17?' under':''),['span',h.plads],['span',h.navn],['b',h.point])}
+ $('liga').replaceChildren(...ny);
+ saet('tj','Stillingen tjekket '+dato.toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Copenhagen'})+' kl. '+dato.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Copenhagen'}));
+}
+async function hentStilling(){try{const r=await fetch('stilling.json?t='+Date.now(),{cache:'no-store'});if(r.ok)visStilling(await r.json())}catch(e){/* behold det, der allerede vises */}}
+if(location.protocol!=='file:'){hentStilling();setInterval(hentStilling,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hentStilling()})}
 </script>
 </body></html>
