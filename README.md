@@ -17,3 +17,7 @@ Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk
 ## Næste kamp og jokes
 Samme job henter Uniteds ligakampe (kun Premier League). `kampe` i `stilling.json` styrer nedtællingen og dommen over den seneste kamp.
 Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linje til en liste, så kommer den med i rotationen.
+
+## Hybrisbeviset
+`hybris/` er Runes idé til de dage, hvor United vinder. Citaterne står i `TRIN` i `hybris/index.html`, delt op i fem trin.
+Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilføjes i trinnet "Saml siden" i `opdater.yml`.

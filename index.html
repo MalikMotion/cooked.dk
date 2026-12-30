@@ -99,6 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .t1{background:var(--yellow)}.t2{background:#fff}.t3{background:#a6e0a9}
 .t4{background:var(--floor);color:#fff}.t4 .go{background:#fff;color:var(--ink)}
 .t5{background:var(--red);color:#fff}
+.t6{background:var(--surface)}.tile.fuld{grid-column:1/-1;min-height:270px}.tile.fuld svg{right:28px}
 
 /* Tabel */
 .deep{background:var(--deep)}
@@ -167,8 +168,8 @@ dialog :focus-visible{outline-color:var(--mid)}
  .ned b{font-size:min(12.5vw,92px)}
  .stats{grid-template-columns:1fr 1fr}.stat:first-child{grid-column:span 2}
  .stat:first-child b{font-size:29vw}
- .tile,.tile.w{grid-column:span 6;min-height:290px}
- .tile svg,.tile.w svg{width:180px;height:180px}
+ .tile,.tile.w,.tile.fuld{grid-column:span 6;min-height:290px}
+ .tile svg,.tile.w svg{width:180px;height:180px}.tile.fuld svg{right:-18px;width:160px;height:160px}
  .track{grid-template-columns:1fr}
  .track>div:first-child{position:static}
  .tape{margin-inline:calc(var(--gut)*-.6)}
@@ -197,7 +198,7 @@ dialog :focus-visible{outline-color:var(--mid)}
   </div>
   <p class="hvem" id="hvem"></p><p class="naar" id="naar"></p></div>
  <div class="dom" id="dom"><p class="res" id="res"></p><blockquote id="joke" aria-live="polite"></blockquote>
-  <div class="acts"><button class="btn" onclick="shareText($('res').textContent+'. '+$('joke').textContent)">Send den</button><button class="btn alt" onclick="nyJoke()">En til</button><a class="btn alt" id="undsk" href="undskyldning/">Find en undskyldning</a></div></div>
+  <div class="acts"><button class="btn" onclick="shareText($('res').textContent+'. '+$('joke').textContent)">Send den</button><button class="btn alt" onclick="nyJoke()">En til</button><a class="btn alt" id="undsk" href="undskyldning/">Find en undskyldning</a><a class="btn alt" id="post" href="hybris/">Pump egoet op</a></div></div>
 </div></section>
 <section class="surface" aria-label="Sæsonen i tal"><div class="in band">
  <div class="stats">
@@ -216,6 +217,7 @@ dialog :focus-visible{outline-color:var(--mid)}
   <button class="tile t3" onclick="openModal('survival')"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#fff"/></g><g transform="rotate(-45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#d5121e"/><rect x="68" y="68" width="64" height="64" fill="#fff"/><g fill="#1b0508"><circle cx="86" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="86" cy="114" r="5"/><circle cx="114" cy="114" r="5"/></g></g></svg><h3>Overlevelses&shy;guiden</h3><p id="raad">Gode råd til de næste 21 kampe.</p><span class="go">Få et råd</span></button>
   <button class="tile t4" onclick="openModal('route')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#46b262" d="M93 20H107V200H93Z"/><path fill="#ffd21f" d="M40 32H150L176 56 150 80H40Z"/><path fill="#d5121e" d="M160 92H50L24 116 50 140H160Z"/></svg><h3>Find vej til næste sæson</h3><p>Mulige modstandere. Ruten starter på Old Trafford.</p><span class="go">Se ruten</span></button>
   <button class="tile t5" onclick="openModal('hug')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#fff" d="M100 176C20 122 14 84 24 58 38 24 82 24 100 60 118 24 162 24 176 58 186 84 180 122 100 176Z"/><path fill="none" stroke="#1b0508" stroke-width="10" stroke-linecap="round" d="M66 84V92M134 84V92M78 124Q100 106 122 124"/></svg><h3>Send en krammer</h3><p>Til din stakkels United-ven.</p><span class="go">Send omsorg</span></button>
+  <a class="tile w fuld t6" id="sejr" href="hybris/"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(8 100 100)"><path fill="#ffd21f" d="M100 176C44 150 14 112 14 76 14 32 50 0 100 0S186 32 186 76C186 112 156 150 100 176ZM100 168L114 192H86Z"/><path d="M76 62V76M124 62V76M68 100Q100 130 132 100" fill="none" stroke="#1b0508" stroke-width="10" stroke-linecap="round"/></g></svg><h3>Hybris&shy;beviset</h3><p id="sejrT">Til de sjældne dage, hvor United vinder.</p><span class="go">Pump egoet op</span></a>
  </div>
 </div></section>
 
@@ -351,7 +353,10 @@ function visKampe(k){
   if(s.start!==visteKamp){visteKamp=s.start;jokeNr=0}
   const[h,u]=opstilling(s),maal=s.hjemme?[s.for,s.imod]:[s.imod,s.for];
   $('res').textContent=h+' '+maal[0]+'-'+maal[1]+' '+u+', '+new Date(s.start).toLocaleDateString('da-DK',{day:'numeric',month:'long',...TZ}).replace(' ','\u00a0');
-  $('undsk').hidden=s.for>s.imod;visJoke();
+  const vandt=s.for>s.imod;$('undsk').hidden=vandt;$('post').hidden=!vandt;
+  // Efter en sejr rykker hybrisbeviset øverst i kortene
+  $('sejrT').textContent=vandt?'United slog '+s.modstander+'. Krisen er officielt afblæst.':'Til de sjældne dage, hvor United vinder.';
+  const b=$('sejr'),p=b.parentNode;vandt?p.prepend(b):p.append(b);visJoke();
  }
  $('kamp').hidden=false;tik();
 }
