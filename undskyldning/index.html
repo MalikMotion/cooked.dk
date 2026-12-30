@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<title>Undskyldningsgeneratoren | Survival Watch</title>
+<meta name="description" content="Drej hjulet, og få en undskyldning for det seneste nederlag. Send den til din United-ven.">
+<meta property="og:title" content="Undskyldningsgeneratoren">
+<meta property="og:description" content="Drej hjulet, og få en undskyldning for det seneste nederlag.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cooked.dk/undskyldning/">
+<meta property="og:image" content="https://cooked.dk/assets/undskyldning.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/side.css">
+<style>
+.spil{background:var(--yellow);border-bottom:18px solid #fff;overflow:hidden}
+.scene{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(20px,3vw,44px) clamp(56px,7vw,96px);min-height:min(820px,calc(100svh - 90px))}
+h1{font-size:clamp(38px,5vw,68px)}
+.intro{font-size:20px;margin-top:20px;max-width:24em}
+#drej{margin-top:28px;font-size:22px;padding:20px 36px}
+.hjul{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline:auto}
+.hjul svg{display:block;width:100%;height:100%;overflow:visible}
+#skive{transform-origin:300px 300px;transition:transform 4.2s cubic-bezier(.12,.7,.1,1)}
+#skive text{font-weight:900;font-size:27px;letter-spacing:-.02em;dominant-baseline:central}
+.nav{cursor:pointer}
+
+/* Kvittering */
+.bon{background:#fff;padding:30px 30px 46px;max-width:480px;transform:rotate(-1.5deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),95% 100%,90% calc(100% - 16px),85% 100%,80% calc(100% - 16px),75% 100%,70% calc(100% - 16px),65% 100%,60% calc(100% - 16px),55% 100%,50% calc(100% - 16px),45% 100%,40% calc(100% - 16px),35% 100%,30% calc(100% - 16px),25% 100%,20% calc(100% - 16px),15% 100%,10% calc(100% - 16px),5% 100%,0 calc(100% - 16px))}
+.ny .bon{animation:print .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes print{from{transform:translateY(-34px) rotate(-1.5deg);opacity:0}}
+.bon .linje{display:flex;justify-content:space-between;gap:16px;font-weight:750;font-size:16px;line-height:1.3}
+.bon .linje+.linje{margin-top:6px}
+.bon blockquote{margin:20px 0;padding:22px 0;border-block:4px dashed var(--ink);font-weight:900;font-size:clamp(25px,2.7vw,33px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+#svar .acts{margin-top:26px}
+@media(max-width:860px){
+ .scene{grid-template-columns:1fr;gap:26px;min-height:0;justify-items:center;text-align:center}
+ .tekst{display:contents}
+ .hoved{order:1}.hjul{order:2;max-width:min(400px,96%)}.start{order:3}#svar{order:4;width:100%;scroll-margin-top:20px}
+ .intro{margin-inline:auto;font-size:18px}
+ #drej{margin-top:0}
+ .bon{margin-inline:auto;text-align:left}
+ #svar .acts{justify-content:center}
+}
+</style>
+</head>
+<body>
+<main class="spil">
+ <div class="in">
+  <div class="top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
+  <div class="scene">
+   <div class="tekst">
+    <div class="hoved" id="hoved"><h1>Hvis skyld var det denne gang?</h1><p class="intro">Drej hjulet, og få en undskyldning, før nogen på kontoret spørger.</p></div>
+    <div class="start" id="start"><button class="btn" id="drej">Drej hjulet</button></div>
+    <div id="svar" aria-live="polite" hidden>
+     <div class="bon">
+      <p class="linje"><span>Kvittering for nederlag</span><span id="nr"></span></p>
+      <p class="linje"><span>Skylden ligger hos</span><span id="skyld"></span></p>
+      <blockquote id="tekst"></blockquote>
+      <p class="linje"><span>Pris</span><span>3 point</span></p>
+      <p class="linje"><span>Gælder til</span><span>næste kamp</span></p>
+     </div>
+     <div class="acts"><button class="btn red" id="send">Send den</button><button class="btn white" id="gem">Gem som billede</button><button class="btn" id="igen">Drej igen</button></div>
+    </div>
+   </div>
+   <div class="hjul"><svg viewBox="0 0 600 600" role="img" aria-label="Hjul med otte syndebukke"><g id="skive"></g>
+    <g class="nav" id="nav"><circle cx="300" cy="300" r="62" fill="#1b0508"/><circle cx="300" cy="300" r="50" fill="#ffd21f"/><path d="M284 284V296M316 284V296M280 324Q300 306 320 324" fill="none" stroke="#1b0508" stroke-width="8" stroke-linecap="round"/></g>
+    <path d="M270 -8H330L300 46Z" fill="#1b0508" stroke="#ffd21f" stroke-width="6" stroke-linejoin="round"/></svg></div>
+  </div>
+ </div>
+</main>
+<footer class="in">Satire lavet til venligt drilleri. <a href="../">Se hele Survival Watch</a></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+// Ret, tilføj eller slet undskyldninger her. Rækkefølgen bruges i delte links, så tilføj nye nederst i en liste.
+const HJUL=[
+ {navn:"Dommeren",id:"dommeren",farve:"#d5121e",tekst:"#fff",liste:[
+  "Dommeren dømte efter reglerne. Det var vi slet ikke forberedt på.",
+  "Dommeren så kun det, der faktisk skete.",
+  "Dommeren fløjtede, hver gang vi var bagud. Altså hele kampen.",
+  "Vi fik syv minutters tillægstid. Vi havde bedt om en halvleg mere.",
+  "Dommeren har helt sikkert en fætter i Liverpool.",
+  "Dommeren havde tydeligvis en personlig vendetta."]},
+ {navn:"Vejret",id:"vejret",farve:"#fff",tekst:"#1b0508",liste:[
+  "Der var modvind i begge halvlege.",
+  "Solen skinnede. Det har vi ikke trænet i.",
+  "Det regnede i Manchester. Ingen kunne have forudset det.",
+  "Det var for koldt til at løbe og for varmt til at stå stille.",
+  "Tågen var så tæt, at vi ikke kunne se top 4.",
+  "Vinden tog alle vores afleveringer. Også de korte."]},
+ {navn:"VAR",id:"var",farve:"#1b0508",tekst:"#fff",liste:[
+  "VAR ledte i fire minutter og fandt stadig ikke vores forsvar.",
+  "VAR ødelægger fodbolden. Især når den har ret.",
+  "De tegnede stregerne forkert. Også nedrykningsstregen.",
+  "Vi har bedt VAR om at annullere hele sæsonen. De kigger på det.",
+  "Målet var offside med en storetå. Den burde ikke tælle som spiller.",
+  "VAR så det samme som os. Det var det, der var problemet."]},
+ {navn:"Banen",id:"banen",farve:"#46b262",tekst:"#1b0508",liste:[
+  "Græsset var for grønt. Det forvirrede drengene.",
+  "Banen var alt for lang i anden halvleg.",
+  "Modstanderens mål stod meget længere væk end vores.",
+  "Banen hældede. Ned mod Championship.",
+  "Græsset var kun vådt der, hvor vi skulle forsvare.",
+  "Hjørneflagene var meget distraherende."]},
+ {navn:"Bolden",id:"bolden",farve:"#d5121e",tekst:"#fff",liste:[
+  "Bolden var rund. Det har vi klaget over før.",
+  "Bolden ville ikke ind. Vi spurgte den ellers pænt.",
+  "Stolpen stod i vejen. Det gjorde målmanden også.",
+  "Vi havde ikke bolden. Da vi fik den, vidste vi ikke hvorfor.",
+  "Bolden kendte ikke vores taktik. Det gjorde vi heller ikke.",
+  "Bolden var pumpet til et andet hold."]},
+ {navn:"Processen",id:"processen",farve:"#fff",tekst:"#1b0508",liste:[
+  "Vi er stadig i en proces. En meget lang proces.",
+  "Projektet følger planen. Planen er bare ikke så god.",
+  "Vi bygger op fra bunden. Derfor er vi på vej derned.",
+  "Vi sparer kræfterne til næste sæson.",
+  "Resultatet lyver. Det har det gjort siden august.",
+  "Det er et genopbygningsår. Ligesom alle de andre."]},
+ {navn:"Historien",id:"historien",farve:"#1b0508",tekst:"#fff",liste:[
+  "Vi spillede, som om det var 1999. Det gjorde de andre ikke.",
+  "Vi har vundet 20 mesterskaber. De tæller bare ikke med i år.",
+  "Modstanderen havde respekt for vores historie. De nævnte den efter hvert mål.",
+  "Pokalskabet er så tungt, at det trækker os ned.",
+  "En klub som vores rykker ikke ned. Vi flytter bare.",
+  "Vi har for mange gode minder til at koncentrere os."]},
+ {navn:"De andre",id:"de-andre",farve:"#46b262",tekst:"#1b0508",liste:[
+  "Modstanderen mødte op. Det var meget usportsligt.",
+  "De havde 11 mand på banen hele kampen. Det havde vi ikke regnet med.",
+  "De løb, selvom de ikke havde bolden. Det er jo snyd.",
+  "De ville det mere. Vi ville hjem.",
+  "Det var en taktisk sejr for dem. De scorede flest mål.",
+  "De havde øvet sig. Det synes vi ikke, man skal."]}
+];
+const $=id=>document.getElementById(id),N=HJUL.length,TRIN=360/N;
+let vinkel=0,igang=false,valgt=null,billede=null;
+
+const pkt=(r,g)=>{const a=(g-90)*Math.PI/180;return (300+r*Math.cos(a)).toFixed(1)+' '+(300+r*Math.sin(a)).toFixed(1)};
+$('skive').innerHTML='<circle cx="300" cy="300" r="296" fill="#1b0508"/>'+HJUL.map((h,i)=>{const m=i*TRIN;
+ return '<path d="M300 300L'+pkt(282,m-TRIN/2)+'A282 282 0 0 1 '+pkt(282,m+TRIN/2)+'Z" fill="'+h.farve+'"/><text transform="rotate('+(m-90)+' 300 300) translate(540 300)" text-anchor="end" fill="'+h.tekst+'">'+h.navn+'</text>'}).join('');
+
+const setHash=()=>history.replaceState(null,'','#'+HJUL[valgt[0]].id+'-'+(valgt[1]+1));
+const link=()=>location.origin+location.pathname+location.hash;
+const undskyldning=()=>HJUL[valgt[0]].liste[valgt[1]];
+
+function vis(i,j,rul){
+ valgt=[i,j];
+ $('nr').textContent='Nr. '+(i*10+j+11);
+ $('skyld').textContent=HJUL[i].navn;
+ $('tekst').textContent=undskyldning();
+ $('start').hidden=true;$('hoved').hidden=true;$('svar').hidden=false;
+ $('svar').classList.remove('ny');void $('svar').offsetWidth;$('svar').classList.add('ny');
+ setHash();
+ billede=null;const v=valgt;tegn().then(b=>{if(v===valgt)billede=b});
+ if(rul&&matchMedia('(max-width:860px)').matches)$('svar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+function drej(){
+ if(igang)return;igang=true;
+ let i,j;do{i=Math.floor(Math.random()*N);j=Math.floor(Math.random()*HJUL[i].liste.length)}while(valgt&&valgt[0]===i);
+ const ro=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(matchMedia('(max-width:860px)').matches)document.querySelector('.hjul').scrollIntoView({behavior:ro?'auto':'smooth',block:'center'});
+ document.querySelectorAll('#drej,#igen').forEach(b=>b.disabled=true);
+ const maal=((-i*TRIN+(Math.random()-.5)*TRIN*.7)%360+360)%360;
+ vinkel+=360*5+((maal-vinkel%360)+360)%360;
+ $('skive').style.transform='rotate('+vinkel+'deg)';
+ setTimeout(()=>{igang=false;document.querySelectorAll('#drej,#igen').forEach(b=>b.disabled=false);vis(i,j,true)},ro?50:4300);
+}
+
+// Billedet, som folk deler (1080 x 1350)
+async function tegn(){
+ await Promise.all([document.fonts.load('900 80px Archivo'),document.fonts.load('750 34px Archivo')]);
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ x.fillStyle='#ffd21f';x.fillRect(0,0,1080,1350);
+ x.fillStyle='#1b0508';x.textBaseline='alphabetic';
+ x.font='900 58px Archivo';x.fillText('Undskyldningsgeneratoren',80,130);
+ x.save();x.translate(540,680);x.rotate(-.026);x.translate(-430,-460);
+ x.fillStyle='#fff';x.beginPath();x.moveTo(0,0);x.lineTo(860,0);x.lineTo(860,890);
+ for(let k=0;k<20;k++)x.lineTo(860-43*(k+1),k%2?890:925);
+ x.closePath();x.fill();
+ x.fillStyle='#1b0508';x.font='750 34px Archivo';
+ const linje=(a,b,y)=>{x.textAlign='left';x.fillText(a,60,y);x.textAlign='right';x.fillText(b,800,y);x.textAlign='left'};
+ linje('Kvittering for nederlag',$('nr').textContent,90);linje('Skylden ligger hos',HJUL[valgt[0]].navn,142);
+ linje('Pris','3 point',790);linje('Gælder til','næste kamp',842);
+ x.strokeStyle='#1b0508';x.lineWidth=6;x.setLineDash([22,14]);
+ for(const y of [190,722]){x.beginPath();x.moveTo(60,y);x.lineTo(800,y);x.stroke()}
+ let s=84,linjer;
+ do{s-=4;x.font='900 '+s+'px Archivo';linjer=[''];
+  for(const o of undskyldning().split(' ')){const p=(linjer.at(-1)+' '+o).trim();if(x.measureText(p).width<=740)linjer[linjer.length-1]=p;else linjer.push(o)}
+ }while(linjer.length*s*1.1>460);
+ const y0=456-linjer.length*s*1.1/2+s*.82;
+ linjer.forEach((l,k)=>x.fillText(l,60,y0+k*s*1.1));
+ x.restore();
+ x.fillStyle='#1b0508';x.font='900 46px Archivo';x.fillText('Få din egen på cooked.dk',80,1270);
+ return new Promise(r=>c.toBlob(r,'image/png'));
+}
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
+async function send(){
+ const tekst='"'+undskyldning()+'"',fil=billede&&new File([billede],'undskyldning.png',{type:'image/png'});
+ if(navigator.share){
+  const d={text:tekst+' '+link()};if(fil&&navigator.canShare&&navigator.canShare({files:[fil]}))d.files=[fil];
+  try{await navigator.share(d)}catch(e){if(e.name!=='AbortError')kopier(tekst)}
+ }else kopier(tekst);
+}
+async function kopier(t){try{await navigator.clipboard.writeText(t+' '+link());toast('Undskyldning og link er kopieret.')}catch(e){prompt('Kopiér teksten:',t+' '+link())}}
+async function gem(){const b=billede||await tegn(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='undskyldning.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Billedet er gemt.')}
+
+$('drej').onclick=$('igen').onclick=$('nav').onclick=drej;$('send').onclick=send;$('gem').onclick=gem;
+// Et delt link åbner den samme undskyldning
+const m=location.hash.match(/^#([a-z-]+)-(\d+)$/),fra=m?HJUL.findIndex(h=>h.id===m[1]):-1;
+if(fra>=0&&HJUL[fra].liste[m[2]-1]){vinkel=360-fra*TRIN;$('skive').style.transition='none';$('skive').style.transform='rotate('+vinkel+'deg)';void $('skive').getBoundingClientRect();$('skive').style.transition='';vis(fra,m[2]-1,false)}
+</script>
+</body>
+</html>

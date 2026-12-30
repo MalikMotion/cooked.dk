@@ -69,6 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .head p{font-size:20px;margin-top:16px}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
 .tile{position:relative;overflow:hidden;grid-column:span 2;min-height:330px;border:0;border-radius:20px;padding:28px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink)}
+.tile{text-decoration:none}
 .tile.w{grid-column:span 3;min-height:370px}
 .tile h3{font-size:clamp(25px,2.35vw,31px);line-height:1;position:relative;overflow-wrap:break-word;max-width:100%}
 .tile.w h3{font-size:clamp(25px,3.3vw,42px)}
@@ -179,7 +180,7 @@ dialog :focus-visible{outline-color:var(--mid)}
 <section class="mid"><div class="in band">
  <div class="head"><h2>Vælg din ydmygelse</h2><p>Det er helt gratis at være rival.</p></div>
  <div class="tiles">
-  <button class="tile w t1" onclick="openModal('excuse')"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(9 100 100)"><path fill="#fff" d="M45 10H155V180L141 166 127 180 114 166 100 180 86 166 73 180 59 166 45 180Z"/><path stroke="#1b0508" stroke-width="10" d="M63 40H137M63 64H118M63 88H137M63 112H105"/><path stroke="#d5121e" stroke-width="14" d="M63 140H137"/></g></svg><h3>Undskyldnings&shy;generatoren</h3><p>Find næste forklaring på nederlaget.</p><span class="go">Prøv den</span></button>
+  <a class="tile w t1" href="undskyldning/"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(9 100 100)"><path fill="#fff" d="M45 10H155V180L141 166 127 180 114 166 100 180 86 166 73 180 59 166 45 180Z"/><path stroke="#1b0508" stroke-width="10" d="M63 40H137M63 64H118M63 88H137M63 112H105"/><path stroke="#d5121e" stroke-width="14" d="M63 140H137"/></g></svg><h3>Undskyldnings&shy;generatoren</h3><p>Find næste forklaring på nederlaget.</p><span class="go">Prøv den</span></a>
   <button class="tile w t2" onclick="openModal('denial')"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="#ffd21f"/><path fill="#d5121e" d="M14 66Q100 50 186 66V106Q100 92 14 106Z"/><path d="M62 134Q100 164 138 134" fill="none" stroke="#1b0508" stroke-width="11" stroke-linecap="round"/></svg><h3>Fornægtelses&shy;testen</h3><p>Er top 4 stadig realistisk i dit hoved?</p><span class="go">Tag testen</span></button>
   <button class="tile t3" onclick="openModal('survival')"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#fff"/></g><g transform="rotate(-45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#d5121e"/><rect x="68" y="68" width="64" height="64" fill="#fff"/><g fill="#1b0508"><circle cx="86" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="86" cy="114" r="5"/><circle cx="114" cy="114" r="5"/></g></g></svg><h3>Overlevelses&shy;guiden</h3><p>Gode råd til de næste 21 kampe.</p><span class="go">Få et råd</span></button>
   <button class="tile t4" onclick="openModal('route')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#46b262" d="M93 20H107V200H93Z"/><path fill="#ffd21f" d="M40 32H150L176 56 150 80H40Z"/><path fill="#d5121e" d="M160 92H50L24 116 50 140H160Z"/></svg><h3>Find vej til næste sæson</h3><p>Mulige modstandere. Ruten starter på Old Trafford.</p><span class="go">Se ruten</span></button>
@@ -233,23 +234,12 @@ dialog :focus-visible{outline-color:var(--mid)}
 </dialog>
 <div class="toast" id="toast" role="status" popover="manual"></div>
 <script>
-const excuses=[
-"Dommeren havde tydeligvis en personlig vendetta.",
-"Græsset var for grønt. Det forvirrede drengene.",
-"Vi sparer kræfterne til næste sæson.",
-"Det var en taktisk sejr for modstanderen.",
-"VAR ødelægger fodbolden. Igen.",
-"Vi er stadig i en proces. En meget lang proces.",
-"Der var for meget modvind på Old Trafford.",
-"Spillerne havde tankerne på noget større. Måske Championship."
-];
 const tips=["Lad være med at læse tabellen før morgenkaffen.","Husk: Det er kun 90 minutter. Plus tillægstid. Og hele ugen bagefter.","Prøv at sige 'vi er i en genopbygningsfase' med overbevisning.","Undgå fodboldsnak på arbejdet. Især med Liverpool-fans.","Se kampene med en ven, der holder med et andet hold. Så har I i det mindste noget til fælles."];
 const $=id=>document.getElementById(id);
 $('seg').innerHTML=Array.from({length:38},(_,i)=>'<i'+(i<14?' class="on"':'')+'></i>').join('');
 const shareBtn=(id,label)=>'<button class="btn alt" onclick="shareText($(\''+id+'\').innerText)">'+label+'</button>';
 function openModal(type){
  const title=$('modalTitle'),content=$('modalContent');
- if(type==='excuse'){title.textContent='Undskyldnings\u00adgeneratoren';content.innerHTML='<p>Tryk, før nogen på kontoret spørger.</p><div class="quote" id="generated" aria-live="polite">'+pick(excuses)+'</div><div class="acts"><button class="btn" onclick="renew(\'generated\',excuses)">Giv mig en ny undskyldning</button>'+shareBtn('generated','Send den')+'</div>'}
  if(type==='denial'){title.textContent='Fornægtelses\u00adtesten';content.innerHTML='<div class="quote">Tror du stadig, at top 4 er inden for rækkevidde?</div><div class="acts"><button class="btn" onclick="denialResult(true)">Ja, selvfølgelig</button><button class="btn" onclick="denialResult(false)">Jeg er realist</button></div><div id="result" aria-live="polite"></div>'}
  if(type==='survival'){title.textContent='Overlevelses\u00adguiden';content.innerHTML='<p>Et godt råd ad gangen. Tag det roligt.</p><div class="quote" id="tip" aria-live="polite">'+pick(tips)+'</div><div class="acts"><button class="btn" onclick="renew(\'tip\',tips)">Næste råd</button>'+shareBtn('tip','Send rådet')+'</div>'}
  if(type==='route'){title.textContent='Find vej til næste sæson';content.innerHTML='<p>Mulige modstandere. Ruten starter på Old Trafford, så I kan græde hele vejen.</p><ul class="signs">'+['West Ham','Wolves','West Brom','Southampton','Derby','Cardiff','Blackburn'].map(t=>'<li>'+t+'</li>').join('')+'</ul><p class="small">Satirisk ønskeliste – ikke en prognose for næste sæsons deltagere.</p><div class="acts"><button class="btn" onclick="shareText(&quot;Ruten til næste sæson starter på Old Trafford. West Ham, Wolves, West Brom, Southampton...&quot;)">Del ruten</button></div>'}
