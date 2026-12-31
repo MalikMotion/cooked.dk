@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#0d4b2a">
 <title>Dengang-maskinen | Survival Watch</title>
-<script src="../assets/sprog.js?v=27"></script>
+<script src="../assets/sprog.js?v=28"></script>
 <meta name="description" content="Vælg en sæson, og se, hvor godt det gik United dengang.">
 <meta property="og:title" content="Dengang-maskinen">
 <meta property="og:description" content="Vælg en sæson, og se, hvor godt det gik United dengang.">
@@ -58,11 +58,6 @@ h1{font-size:clamp(34px,7.4vw,88px)}
 .straffe{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);background:#082a18;border-radius:20px;padding:clamp(18px,2.6vw,28px) clamp(18px,3vw,32px);margin-top:32px;font-size:20px;line-height:1.35}
 .straffe[hidden]{display:none}.straffe b{font-weight:900;font-stretch:118%;font-size:clamp(64px,8vw,96px);line-height:.8;letter-spacing:-.05em;color:var(--yellow)}
 .straffe p{max-width:34em}.straffe strong{display:block;font-weight:850}
-.tyv{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);background:#fff;color:var(--ink);border-radius:20px;padding:clamp(18px,2.6vw,28px) clamp(18px,3vw,32px);margin-top:32px}
-.tyv svg{width:clamp(54px,calc(5vw + 40px),104px);flex:none;display:block}
-.tyv q{display:block;font-weight:900;font-stretch:112%;font-size:clamp(20px,calc(3.2vw + 10px),40px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
-.tyv p{margin-top:8px;font-size:20px;line-height:1.35}
-@media(prefers-reduced-motion:no-preference){.tyv .blik{animation:blik 5s ease-in-out infinite}@keyframes blik{0%,38%,100%{transform:translateX(-3px)}46%,88%{transform:translateX(3px)}}}
 .acts{margin-top:28px}
 .acts .btn{background:var(--yellow);color:var(--ink)}.acts .btn:hover{background:#fff}
 .acts .btn.white{background:#fff}.acts .btn.white:hover{background:#fff4c4}
@@ -80,7 +75,6 @@ h1{font-size:clamp(34px,7.4vw,88px)}
   <div class="akse" aria-hidden="true"><span id="foerst"></span><span>Nu</span></div>
   <div class="kort"><div><span id="saeson"></span><b id="dp"></b><span id="de"></span></div><div><span id="nuS">I dag</span><b id="np"></b><span id="ne"></span></div></div>
   <div class="dom"><p id="forskel"></p><div><p id="slutning"></p><p id="joke"></p></div></div>
-  <div class="tyv"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ffd21f"/><path d="M3 40Q50 26 97 40V60Q74 68 50 56 26 68 3 60Z" fill="#1b0508"/><g fill="#fff"><ellipse cx="31" cy="48" rx="11" ry="8"/><ellipse cx="69" cy="48" rx="11" ry="8"/></g><g class="blik" fill="#1b0508"><circle cx="31" cy="48" r="4.5"/><circle cx="69" cy="48" r="4.5"/></g><path d="M34 77Q52 86 68 72" fill="none" stroke="#1b0508" stroke-width="6" stroke-linecap="round"/></svg><div><q lang="en">Comparison is the thief of joy.</q><p id="tyv"></p></div></div>
   <div class="straffe" id="straffe" hidden><b id="straffeN"></b><p><strong id="straffeT"></strong> I 2019/20 fik United 14 straffespark. Det er stadig rekord i Premier League.</p></div>
   <div class="acts"><button class="btn" id="hop">Tilfældigt år</button><button class="btn white" id="send">Send den</button></div>
  </div>
@@ -171,7 +165,6 @@ const TAL=tr([
  {id:'hjoerne',knap:'Hjørnespark',en:'hjørnespark',fl:'hjørnespark',tekst:['{n} flere hjørnespark dengang.','{n} flere hjørnespark i dag. Hjørneflaget er i topform.','Lige mange hjørnespark. Flaget husker dem alle.']},
  {id:'gule',knap:'Gule kort',en:'gult kort',fl:'gule kort',tekst:['{n} flere gule kort dengang.','{n} flere gule kort i dag. Det er da en slags statistik.','Lige mange gule kort. Dommeren er i det mindste stabil.']}
 ]);
-const TYVEN=['Tyven er fundet. Det var {aar}, og den tog {n} point.','{aar} nægter sig skyldig. Der mangler stadig {n} point.','Politiet efterlyser {aar}. Den løb med {n} point og al glæden.','{aar} var gerningsmanden. {n} point er væk, og forsvaret så ingenting.'];
 const INGEN_TAL=tr('Vi har ikke tallene fra dengang. De starter i 2000/01.');
 const AAR=Object.keys(S).map(Number),$=id=>document.getElementById(id);
 let nu={point:{v:17,k:18}},valgt=1998,tal=TAL[0];
@@ -203,9 +196,6 @@ function vis(a){
  $('forskel').textContent=!n.k?tr('Sæsonen er ikke begyndt. United er stadig ubesejret.'):d===null?INGEN_TAL:fyld(tal.tekst[f>0?0:f<0?1:2],{n:Math.abs(f)}).replace(/^1 flere (sejre|gule kort|rene bure)/,(_,o)=>'1 '+{sejre:'sejr','gule kort':'gult kort','rene bure':'rent bur'}[o]+' mere').replace(/^1 flere (\S+)/,'1 $1 mere');
  $('slutning').textContent=tr(k===42?'Dengang sluttede United som nummer {nr} med {p} point i 42 kampe':'Dengang sluttede United som nummer {nr} med {p} point',{nr:ENGELSK?nummer(plads):plads,p:slut})+(p.length?tr(' og vandt {pokaler}.',{pokaler:og(p)}):'.');
  $('joke').textContent=JOKES[a];
- // Tyven går altid efter point, uanset hvilket tal der sammenlignes
- const t=efter(a,'point',nu.point.k)-nu.point.v;
- $('tyv').textContent=tr(t>0?TYVEN[AAR.indexOf(a)%TYVEN.length]:t<0?'Men {aar} er uskyldig. Dengang var der endnu mindre at stjæle.':'Tyven fra {aar} gik tomhændet hjem. Der er præcis lige lidt glæde i begge sæsoner.',{aar:navn(a),n:t}).replace(/\b1 points/,'1 point');
 }
 function vaelg(id){const t=TAL.find(t=>t.id===id);if(t&&nu[id]){tal=t;tegn()}}
 const gem=()=>history.replaceState(null,'','#'+valgt+(tal===TAL[0]?'':'-'+tal.id));

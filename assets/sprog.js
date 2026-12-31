@@ -30,7 +30,7 @@ function sprogSide(rod=document.body){
 const deleLink=()=>{const u=new URL(location.href);u.searchParams.delete('lang');return u.href};
 if(ENGELSK){
  document.documentElement.lang='en';document.documentElement.classList.add('sprog-vent');
- document.write('<style>.sprog-vent body{visibility:hidden}</style><script src="'+new URL('en.js?v=27',document.currentScript.src).href+'"><\/script>');
+ document.write('<style>.sprog-vent body{visibility:hidden}</style><script src="'+new URL('en.js?v=28',document.currentScript.src).href+'"><\/script>');
 }
 if(SPROGVALG)document.addEventListener('click',e=>{
  const a=e.target.closest?.('a[href]');if(!a||a.hreflang||a.getAttribute('href')[0]==='#')return;
