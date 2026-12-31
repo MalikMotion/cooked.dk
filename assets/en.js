@@ -758,4 +758,6 @@ const EN={
 "Undskyldningen er godkendt. Dommeren sukker.":"Excuse accepted. The referee sighs.",
 "Undskyldningen er godkendt. Det var den sidste i dag.":"Excuse accepted. That was the last one today.",
 "Når du bruger en undskyldning":"When you use an excuse",
-"I Flyv fra ansvaret har du tre undskyldninger om dagen. Din browser husker datoen, og hvor mange du har brugt. Det bliver på din enhed og bliver slettet, når du åbner spillet en anden dag.":"In Fly from Blame you get three excuses a day. Your browser remembers the date and how many you have used. It stays on your device and is deleted when you open the game on another day."};
+"I Flyv fra ansvaret har du tre undskyldninger om dagen. Din browser husker datoen, og hvor mange du har brugt. Det bliver på din enhed og bliver slettet, når du åbner spillet en anden dag.":"In Fly from Blame you get three excuses a day. Your browser remembers the date and how many you have used. It stays on your device and is deleted when you open the game on another day.",
+"Slå lyden fra":"Turn sound off",
+"Slå lyden til":"Turn sound on"};

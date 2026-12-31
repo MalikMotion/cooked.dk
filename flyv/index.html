@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Flyv fra ansvaret | Survival Watch</title>
-<script src="../assets/sprog.js?v=9"></script>
+<script src="../assets/sprog.js?v=10"></script>
 <meta name="description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
 <meta property="og:title" content="Flyv fra ansvaret">
 <meta property="og:description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
@@ -37,6 +37,9 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 /* Stregen og gulvet tegnes på lærredet, så bolden kan falde igennem. Skiltet gør plads til den. */
 .skilt>*{transition:opacity .2s}.skilt.ned>*{opacity:0}
 #slut,#tavle{max-height:calc(100% - 16px);overflow:auto}
+#lyd{position:absolute;top:10px;right:10px;z-index:0;width:46px;height:46px;display:grid;place-items:center;padding:0;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#lyd .off,#lyd.stille .on{display:none}#lyd.stille .off{display:inline}
+#bane .kort{z-index:1}
 .kort .btn.gul{background:var(--yellow);color:var(--ink)}
 .kort #brugt{font-weight:750}
 /* Lave skærme: knapperne kommer før navnefeltet, så man altid kan spille videre uden at rulle */
@@ -69,6 +72,7 @@ footer{padding-block:28px}
  <div class="ramme">
   <canvas id="c" tabindex="0" role="img" aria-label="Spillebane. Tryk på skærmen eller mellemrum for at flyve op."></canvas>
   <div class="bane" id="bane">
+   <button id="lyd" type="button" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6a8.4 8.4 0 0 1 0 12"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
    <div class="kort" id="start"><h1>Flyv fra ansvaret.</h1><p id="regler">Tryk for at flyve op. Hver mur er en undskyldning. Rammer du den, er det din.</p><div class="acts"><button class="btn red" id="spil">Flyv</button><button class="btn" id="setop">Top 10</button></div></div>
    <div class="kort" id="slut" hidden><h2 id="ramte"></h2><p id="fork"></p><p id="sml"></p>
     <form id="gem"><label for="navnet">Skriv dig på tavlen</label><div><input id="navnet" maxlength="16" placeholder="Kælenavn" autocomplete="nickname" enterkeyhint="done" required><button class="btn">Gem</button></div><p id="gemsvar" role="status"></p></form>
@@ -84,6 +88,7 @@ footer{padding-block:28px}
 <div class="toast" id="toast" role="status" hidden></div>
 <script>sprogSide()</script>
 <script src="../assets/undskyldninger.js?v=2"></script>
+<script src="../assets/lyd.js?v=1"></script>
 <script>
 // Kommentar til resultatet: den første linje, hvor man har højst så mange point. {p} = point
 const DOMME=tr([
@@ -139,11 +144,11 @@ function visUndskyldning(){const n=ANTAL-brugte();$('brug').hidden=!n;$('brugt')
 function brugUndskyldning(){
  const n=brugte();if(tilstand!=='slut'||n>=ANTAL)return visUndskyldning();
  husk=idag()+':'+(n+1);try{localStorage.setItem(NAVN,husk)}catch(e){}
- start(point);toast(tr(['Undskyldningen er godkendt.','Undskyldningen er godkendt. Dommeren sukker.','Undskyldningen er godkendt. Det var den sidste i dag.'][n]));
+ LYD.vaek();start(point);LYD.spil('godkendt');toast(tr(['Undskyldningen er godkendt.','Undskyldningen er godkendt. Dommeren sukker.','Undskyldningen er godkendt. Det var den sidste i dag.'][n]));
 }
 brugte();
 function start(fra=0){
- maal();point=fra;mure=[];b.vy=0;b.y=H*.42;landet=false;gnister=[];lys=[];fest=9;ansigt=foerAnsigt=sidsteAnsigt='';ansigtTid=-1;ansigtAlder=9;nuFart=maalFart()*(fra?.8:1);iver=itraek=0;yeahAlder=9;snor={u:0,v:0,fri:true};$('skilt').classList.remove('ned');nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
+ LYD.vaek(); maal();point=fra;mure=[];b.vy=0;b.y=H*.42;landet=false;gnister=[];lys=[];fest=9;ansigt=foerAnsigt=sidsteAnsigt='';ansigtTid=-1;ansigtAlder=9;nuFart=maalFart()*(fra?.8:1);iver=itraek=0;yeahAlder=9;snor={u:0,v:0,fri:true};$('skilt').classList.remove('ned');nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
  $('start').hidden=$('slut').hidden=$('tavle').hidden=true;$('gem').hidden=false;$('gemsvar').textContent=VILKAAR;tilstand='spiller';skilt();flap();c.focus({preventScroll:true});scrollTo(0,0);
 }
 // Hoppet: bolden strækker sig og sender luft ud. iver stiger for hvert tryk og falder hurtigt igen,
@@ -154,7 +159,7 @@ const YEAH=.95; // sekunder: ned i knæ, en vandret omgang og et stræk
 function blid(l,u){const i=l.findIndex(k=>k[0]>=u);if(i<1)return l[i<0?l.length-1:0][1];const[a,f]=l[i-1],[b,t]=l[i],q=(u-a)/(b-a);return f+(t-f)*q*q*(3-2*q)}
 const KLEM=[[0,0],[.12,-.24],[.3,.12],[.46,-.14],[.58,.24],[.7,0],[1,0]],DREJ=[[0,0],[.08,0],[.48,Math.PI*2],[1,Math.PI*2]];
 function flap(){
- b.vy=-H*.74;iver=Math.min(7,iver+1);itraek=hopAlder<.4?itraek+1:1;hopAlder=0;if(itraek===5){b.vy*=1.25;yeahAlder=0;skift('jubel',YEAH+.3)}const vild=Math.max(0,iver-2)/5;hopKraft=.13+vild*.2;if(rolig.matches)return;
+ b.vy=-H*.74;iver=Math.min(7,iver+1);itraek=hopAlder<.4?itraek+1:1;hopAlder=0;if(itraek===5){b.vy*=1.25;yeahAlder=0;skift('jubel',YEAH+.3)}itraek===5?LYD.spil('yeah'):LYD.spil('hop',iver-1);const vild=Math.max(0,iver-2)/5;hopKraft=.13+vild*.2;if(rolig.matches)return;
  for(let i=0;i<3+vild*7;i++){const a=Math.PI/2+(Math.random()-.5)*(1+vild*2),v=H*(.16+Math.random()*.16)*(1+vild);gnister.push({t:'p',x:b.x-r*.2,y:b.y+r*.9,vx:Math.cos(a)*v-fart()*.5,vy:Math.sin(a)*v,l:.45,m:.45,f:'#fff',s:r*(.16+Math.random()*.16)})}
  if(iver>3)for(let i=0;i<vild*12;i++){const a=Math.random()*Math.PI*2,v=H*(.35+vild*.4);gnister.push({t:'g',x:b.x+Math.cos(a)*r,y:b.y+Math.sin(a)*r,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5,m:.5,f:i%2?'#d5121e':'#ffd21f'})}
  if(iver>4)gnister.push({t:'o',x:b.x,y:b.y,vx:-fart()*.5,vy:0,l:.4,m:.4,f:iver>6?'#d5121e':'#fff'});
@@ -186,12 +191,12 @@ async function seTop(){
 }
 async function gem(e){
  e.preventDefault();const knap=$('gem').querySelector('button'),n=$('navnet').value.trim();if(!n)return;knap.disabled=true;$('gemsvar').textContent=tr('Skriver dig på.');
- try{const d=await kald('flyv_gem',{navn:n,point});if(tilstand!=='slut')return;$('gem').hidden=true;$('tavlesvar').textContent=d.point>point?tr('Du har klaret {n} før, så det er det, der tæller.',{n:d.point}):'';tilTavle('slut');visTavle(d,d)}
+ try{const d=await kald('flyv_gem',{navn:n,point});if(tilstand!=='slut')return;LYD.spil('tavle');$('gem').hidden=true;$('tavlesvar').textContent=d.point>point?tr('Du har klaret {n} før, så det er det, der tæller.',{n:d.point}):'';tilTavle('slut');visTavle(d,d)}
  catch(f){$('gemsvar').textContent=f.message==='navn'?tr('Det navn kommer ikke på holdkortet. Prøv et andet med bogstaver og tal.'):tr('Tavlen svarer ikke lige nu. Det gør forsvaret heller ikke.')}
  knap.disabled=false;
 }
 function taber(q){
- tilstand='falder';ryst=.3;if(q)b.vy=Math.min(b.vy,-H*.3);snor.fri=false;bedst=Math.max(bedst,point);
+ tilstand='falder';LYD.spil(q?'ramt':'bund');ryst=.3;if(q)b.vy=Math.min(b.vy,-H*.3);snor.fri=false;bedst=Math.max(bedst,point);
  navn=q?(q.k.navn==='VAR'?'VAR':q.k.navn.toLowerCase()):tr('bunden');
  $('ramte').textContent=tr('Du ramte {navn}.',{navn});$('fork').textContent=q?q.t:tr('Det har klubben også prøvet.');
  const s=[modUnited()||DOMME.find(d=>point<=d[0])[1].replace('{p}',point)];
@@ -203,7 +208,7 @@ function taber(q){
 function fald(dt){
  if(!landet){
   b.vy+=H*2.35*dt;b.y+=b.vy*dt;
-  if(!snor.fri){snor.u=Math.max(0,b.y+r-H);if(snor.u>T+r*1.1){snor.fri=true;snor.v=0;tekstTid=0;$('skilt').classList.add('ned')}}
+  if(!snor.fri){snor.u=Math.max(0,b.y+r-H);if(snor.u>T+r*1.1){snor.fri=true;snor.v=0;tekstTid=0;LYD.spil('ned');$('skilt').classList.add('ned')}}
   if(b.y>=hvile()){b.y=hvile();if(b.vy>H*.35)b.vy*=-.22;else{b.vy=0;landet=true;setTimeout(()=>{if(tilstand!=='falder')return;tilstand='slut';visUndskyldning();$('slut').hidden=false;$('igen').focus({preventScroll:true})},450)}}
  }
  if(snor.fri){tekstTid+=dt;if(rolig.matches)snor.u=0;else{snor.v+=(-900*snor.u-7*snor.v)*dt;snor.u+=snor.v*dt}}
@@ -219,7 +224,7 @@ function trin(dt){
   const nx=Math.max(q.x,Math.min(b.x,q.x+w)),top=q.y-q.h/2,bund=q.y+q.h/2,rr=r*.86;
   if(Math.hypot(nx-b.x,Math.min(b.y,top)-b.y)<rr||Math.hypot(nx-b.x,Math.max(b.y,bund)-b.y)<rr)return taber(q);
   if(!q.set&&q.x+w*.4<b.x){q.set=true;const n=ANSIGTER.filter(a=>a!==sidsteAnsigt);skift(n[Math.random()*n.length|0],1.15)}
-  if(!q.forbi&&q.x+w<b.x-r){q.forbi=true;point++;skilt();if(point%RYK===0)fejr()}
+  if(!q.forbi&&q.x+w<b.x-r){q.forbi=true;point++;skilt();LYD.spil('maal',point-1);if(point%RYK===0)fejr()}
  }
  if(b.y>H-r)taber(null);
 }
@@ -269,12 +274,13 @@ function ansigtet(a,t=.35){
 // Festen, når farten stiger: konfetti, fyrværkeri og to romerlys på stregen. Den tegnes bag murene, så man stadig kan se vejen.
 const FEST=['#d5121e','#ffd21f','#fff','#1b0508','#14663a'],farve=()=>FEST[Math.random()*FEST.length|0];
 function fejr(){
+ LYD.spil('fart');
  skift('stjerner',2);fest=0;if(rolig.matches)return;
  for(let i=0;i<Math.min(90,W/6);i++)gnister.push({t:'k',x:Math.random()*W,y:-Math.random()*H*.35-10,vx:(Math.random()-.5)*60,vy:H*(.25+Math.random()*.3),l:3.2,f:farve(),s:5+Math.random()*6,d:Math.random()*6});
  for(let i=0;i<4;i++)lys.push({t:'f',om:.15+i*.45,x:W*(.2+.65*((i*.37+.35)%1)),y:H*(.14+Math.random()*.3)});
  for(const k of[.52,.86])lys.push({t:'r',x:W*k,alder:0,skud:0});
 }
-function brag(px,py,n,v){const f=farve(),g=farve();for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=v*(i%2?1:.62);gnister.push({t:'g',x:px,y:py,vx:Math.cos(a)*k,vy:Math.sin(a)*k,l:.9,m:.9,f:i%2?f:g})}}
+function brag(px,py,n,v){LYD.spil('brag');const f=farve(),g=farve();for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=v*(i%2?1:.62);gnister.push({t:'g',x:px,y:py,vx:Math.cos(a)*k,vy:Math.sin(a)*k,l:.9,m:.9,f:i%2?f:g})}}
 function festen(dt){
  fest+=dt;
  for(const q of lys){
@@ -329,6 +335,8 @@ function tegn(dt){
  festen(tilstand==='start'||document.querySelector('dialog[open]')?0:dt);for(const q of mure){mur(q);maalnet(q)}x.restore();streg();nedrykning();bold();
 }
 function loekke(t){const dt=Math.min((t-sidst)/1000||0,1/30);sidst=t;if(tilstand!=='start'&&!document.querySelector('dialog[open]'))trin(dt);tegn(dt);requestAnimationFrame(loekke)}
+$('lyd').onclick=()=>{const v=LYD.til;LYD.stille(v);if(!v){LYD.vaek();LYD.spil('maal')}$('lyd').classList.toggle('stille',v);$('lyd').setAttribute('aria-label',tr(v?'Slå lyden til':'Slå lyden fra'));if(tilstand==='spiller')c.focus({preventScroll:true})};
+c.addEventListener('pointerup',LYD.vaek);
 c.addEventListener('pointerdown',e=>{e.preventDefault();if(tilstand==='spiller')flap()});
 c.addEventListener('keydown',e=>{if([' ','Enter','ArrowUp'].includes(e.key)){e.preventDefault();if(!e.repeat&&tilstand==='spiller')flap()}});
 $('spil').onclick=$('igen').onclick=$('flyvigen').onclick=()=>start();$('brug').onclick=brugUndskyldning;$('gem').onsubmit=gem;$('setop').onclick=seTop;
