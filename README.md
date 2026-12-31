@@ -24,3 +24,6 @@ Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linj
 ## Hybrisbeviset
 `hybris/` er Runes idé til de dage, hvor United vinder. Citaterne står i `TRIN` i `hybris/index.html`, delt op i fem trin.
 Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilføjes i trinnet "Saml siden" i `opdater.yml`.
+
+## Tudekiks
+`assets/tudekiks.js` viser boksen på forsiden. Tekster og de to svar står øverst i filen. Den gemmer intet og sætter ingen cookies.
