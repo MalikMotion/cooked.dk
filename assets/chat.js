@@ -1,10 +1,24 @@
-/* Falsk live chat. Botten har kun tre svar og gentager dem i samme rækkefølge.
+/* Falsk live chat. Første svar er altid FOERST. Derefter kommer SVAR i tilfældig rækkefølge,
+   og ingen bliver gentaget, før alle har været brugt.
    Intet bliver sendt eller gemt: beskederne findes kun i browseren, til siden lukkes. */
 (()=>{
+const FOERST='Har du prøvet at slukke og tænde igen?';
 const SVAR=[
  'Tak for din besked. Vi er midt i en proces og beder dig have tålmodighed.',
- 'Har du prøvet at slukke for kampen og tænde igen?',
- 'Du er nummer {plads} i køen. Det er United også.'
+ 'Du er nummer {plads} i køen. Det er United også.',
+ 'Jeg stiller dig videre til en kollega. Han holder desværre med Liverpool.',
+ 'Det kan jeg godt forstå. Det kan alle vi andre også.',
+ 'Jeg har kigget på din sag. Den ligner de sidste mange sæsoner.',
+ 'Din henvendelse er vigtig for os. Forsvaret er ikke.',
+ 'Vi kan desværre ikke refundere en sæson, der allerede er åbnet.',
+ 'Beklager, jeg faldt lige i staver. Jeg sad og så kampen.',
+ 'Jeg har sendt dit spørgsmål til VAR. Regn med svar til foråret.',
+ 'Har du overvejet håndbold?',
+ 'Det problem kender vi godt. Det spiller hver weekend.',
+ 'Kan du beskrive fejlen? Skriv gerne alle elleve navne.',
+ 'Garantien udløb i 2013.',
+ 'Vil du vurdere samtalen fra 1 til 5? United fik 0.',
+ 'Jeg er kun en robot, men det gør faktisk også ondt på mig.'
 ];
 const FORSLAG=['Rykker vi ned?','Hvornår bliver det bedre?','Må jeg tale med et menneske?'];
 
@@ -50,7 +64,7 @@ const lc=document.createElement('div');lc.className='lc';
 lc.innerHTML=`<button class="lc-aabn" type="button" aria-expanded="false"><span class="lc-prik"></span>Live chat</button>
 <section class="lc-boks" role="dialog" aria-label="Live chat" hidden>
  <div class="lc-top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ffd21f"/><path d="M36 36V48M64 36V48M30 70Q50 54 70 70" fill="none" stroke="#1b0508" stroke-width="7" stroke-linecap="round"/><path d="M8 48A42 42 0 0 1 92 48" fill="none" stroke="#1b0508" stroke-width="7"/><rect x="1" y="42" width="15" height="26" rx="7" fill="#1b0508"/><rect x="84" y="42" width="15" height="26" rx="7" fill="#1b0508"/></svg>
-  <div><b>Fan-support</b><span>Svarer altid. Altid det samme.</span></div><button class="lc-luk" type="button" aria-label="Luk chatten">×</button></div>
+  <div><b>Fan-support</b><span>Svarer altid. Hjælper aldrig.</span></div><button class="lc-luk" type="button" aria-label="Luk chatten">×</button></div>
  <div class="lc-log" role="log" aria-live="polite" tabindex="0" aria-label="Samtalen"></div>
  <div class="lc-forslag"></div>
  <form class="lc-skriv"><input type="text" maxlength="300" placeholder="Skriv dit spørgsmål" aria-label="Skriv dit spørgsmål" autocomplete="off" enterkeyhint="send"><button>Send</button></form>
@@ -58,7 +72,16 @@ lc.innerHTML=`<button class="lc-aabn" type="button" aria-expanded="false"><span 
 </section>`;
 document.body.append(lc);
 const q=s=>lc.querySelector(s),aabn=q('.lc-aabn'),boks=q('.lc-boks'),log=q('.lc-log'),felt=q('input'),forslag=q('.lc-forslag');
-let nr=0,koe=0,igang=false;
+let koe=0,igang=false,bunke=[],sidste=FOERST,startet=false;
+function naeste(){
+ if(!startet){startet=true;return FOERST}
+ if(!bunke.length){
+  bunke=[...(sidste===FOERST?[]:[FOERST]),...SVAR];
+  for(let i=bunke.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bunke[i],bunke[j]]=[bunke[j],bunke[i]]}
+  if(bunke.at(-1)===sidste)bunke.unshift(bunke.pop()); // heller ikke to ens i overgangen
+ }
+ return sidste=bunke.pop();
+}
 // Uniteds placering læses fra tabellen på siden, så svaret følger stillingen
 const plads=()=>document.querySelector('.row.me span')?.textContent||'17';
 const ned=()=>{log.scrollTop=log.scrollHeight};
@@ -67,7 +90,7 @@ function svar(){
  if(igang||!koe)return;igang=true;koe--;
  setTimeout(()=>{
   const s=document.createElement('div');s.className='lc-b lc-bot lc-skriver';s.setAttribute('aria-hidden','true');s.innerHTML='<i></i><i></i><i></i>';log.append(s);ned();
-  setTimeout(()=>{s.remove();boble(SVAR[nr++%SVAR.length].replace('{plads}',plads()),'bot');igang=false;svar()},1200);
+  setTimeout(()=>{s.remove();boble(naeste().replace('{plads}',plads()),'bot');igang=false;svar()},1200);
  },350);
 }
 function send(tekst){tekst=tekst.trim();if(!tekst)return;boble(tekst,'mig');koe++;svar()}
