@@ -313,6 +313,7 @@ dialog :focus-visible{outline-color:var(--mid)}
  <div class="dh"><h3 id="modalTitle">En lille hjælp</h3><button class="x" onclick="closeModal()" aria-label="Luk">×</button></div><div id="modalContent"></div>
 </dialog>
 <div class="toast" id="toast" role="status" popover="manual"></div>
+<script src="assets/kampdag.js"></script>
 <script>
 const tips=["Lad være med at læse tabellen før morgenkaffen.","Husk: Det er kun 90 minutter. Plus tillægstid. Og hele ugen bagefter.","Prøv at sige 'vi er i en genopbygningsfase' med overbevisning.","Undgå fodboldsnak på arbejdet. Især med Liverpool-fans.","Se kampene med en ven, der holder med et andet hold. Så har I i det mindste noget til fælles."];
 const $=id=>document.getElementById(id);
@@ -409,20 +410,21 @@ function visKampe(k){
 }
 function tik(){
  if(!kampe)return;
- const nu=Date.now(),saet=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v},to=n=>String(n).padStart(2,'0');
+ const nu=kampdagTid(kampe),saet=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v},to=n=>String(n).padStart(2,'0');
  const sidst=kampe.seneste?Date.parse(kampe.seneste.start):0;
  // Første kamp, der hverken er afgjort eller for gammel til, at vi stadig venter på resultatet
  const k=kampe.naeste.find(x=>Date.parse(x.start)>sidst&&nu-Date.parse(x.start)<GIV_OP);
+ const K=kampdag(k,kampe.seneste,nu); // særlige tekster på kampdage, ellers null
  if(!k){$('ned').hidden=true;saet('kampT','Endelig fred.');saet('hvem','Ingen flere ligakampe på programmet.');saet('naar','Nyd roen. Den varer ikke ved.');return}
  const start=new Date(k.start),rest=start-nu;
  $('ned').hidden=rest<=0;saet('hvem',opstilling(k).join(' – '));
  if(rest>0){
   const sek=Math.floor(rest/1e3),d=Math.floor(sek/86400),t=Math.floor(sek/3600)%24;
-  saet('kampT','Næste nedtur om');saet('nD',to(d));saet('nDt',d===1?'dag':'dage');saet('nT',to(t));saet('nTt',t===1?'time':'timer');saet('nM',to(Math.floor(sek/60)%60));saet('nS',to(sek%60));
+  saet('kampT',K?.kampT||'Næste nedtur om');saet('nD',to(d));saet('nDt',d===1?'dag':'dage');saet('nT',to(t));saet('nTt',t===1?'time':'timer');saet('nM',to(Math.floor(sek/60)%60));saet('nS',to(sek%60));
   const dag=start.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long',...TZ});
-  saet('naar','Premier League, '+dag+(k.fast?' kl.\u00a0'+start.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',...TZ}):'. Tidspunktet er ikke fastlagt.'));
- }else if(-rest<SPILLETID){saet('kampT','Det sker lige nu.');saet('naar','Kampen er i gang. Hold øje med din United-vens puls.')}
- else{saet('kampT','Vi venter på dommen.');saet('naar','Resultatet er på vej. Øv dig på undskyldningen imens.')}
+  saet('naar',K?.naar||'Premier League, '+dag+(k.fast?' kl.\u00a0'+start.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',...TZ}):'. Tidspunktet er ikke fastlagt.'));
+ }else if(-rest<SPILLETID){saet('kampT',K?.kampT||'Det sker lige nu.');saet('naar',K?.naar||'Kampen er i gang. Hold øje med din United-vens puls.')}
+ else{saet('kampT',K?.kampT||'Vi venter på dommen.');saet('naar',K?.naar||'Resultatet er på vej. Øv dig på undskyldningen imens.')}
 }
 setInterval(tik,1000);
 if(location.protocol!=='file:'){hentStilling();setInterval(hentStilling,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hentStilling()})}

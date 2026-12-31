@@ -70,3 +70,7 @@ Under pointgrafen er der en slider med en bold (`assets/pointgraf.js`). Den føl
 ## Ikon og fejlside
 
 Ikonet er tegnet i `assets/ikon.svg`. `favicon.ico` og `assets/ikon-180.png` (hjemmeskærm på iPhone) er lavet ud fra det. `404.html` vises for alle forkerte links. Forklaringerne står i `FORKLARINGER` nederst i filen.
+
+## Kampdag
+
+`assets/kampdag.js` giver forsiden en særlig udgave på dage, hvor United spiller i Premier League. Den følger kun uret: før kampen, den sidste time, under kampen, pausen, ventetiden og efter resultatet. Målene kendes ikke undervejs. Teksterne står øverst i filen. Se den på en anden dag med `/?kampdag=foer`, `lige`, `under`, `pause`, `venter` eller `efter`.
