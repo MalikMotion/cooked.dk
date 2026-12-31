@@ -16,3 +16,11 @@ Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk
 
 ## Den falske live chat
 `assets/chat.js` svarer altid med de samme tre beskeder i samme rækkefølge. Ret dem i `SVAR` øverst i filen. Intet bliver sendt eller gemt.
+
+## Næste kamp og jokes
+Samme job henter Uniteds ligakampe (kun Premier League). `kampe` i `stilling.json` styrer nedtællingen og dommen over den seneste kamp.
+Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linje til en liste, så kommer den med i rotationen.
+
+## Hybrisbeviset
+`hybris/` er Runes idé til de dage, hvor United vinder. Citaterne står i `TRIN` i `hybris/index.html`, delt op i fem trin.
+Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilføjes i trinnet "Saml siden" i `opdater.yml`.

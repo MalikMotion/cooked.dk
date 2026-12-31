@@ -51,6 +51,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .friend{max-width:none;margin-top:12px}
 .hero .pos{display:none}
 
+/* Kamp */
+.kamp{background:var(--red);color:#fff}
+.kamp .in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,6vw,90px);align-items:center;padding-block:clamp(48px,6vw,84px)}
+.kamp h2{font-size:clamp(32px,4.2vw,54px)}
+.ned{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(16px,2.6vw,38px);margin-top:28px}
+.ned b{display:block;font-weight:900;font-stretch:112%;font-size:clamp(46px,7vw,92px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ned span{display:block;margin-top:10px;font-weight:850;font-size:17px;line-height:1.2}
+.hvem{margin-top:28px;font-weight:850;font-size:clamp(21px,2.3vw,28px);line-height:1.2}
+.naar{margin-top:8px}
+.dom{background:var(--yellow);color:var(--ink);border-radius:20px;padding:clamp(24px,3vw,36px)}
+.dom .res{font-weight:850;line-height:1.3;text-wrap:balance}
+.dom blockquote{margin:16px 0 24px;font-weight:900;font-stretch:108%;font-size:clamp(25px,2.6vw,34px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word}
+.dom .acts .btn{background:var(--ink);color:#fff}
+.dom .acts .btn:hover{background:#4a1118}
+.dom .acts .btn.alt{background:#fff;color:var(--ink)}
+.dom .acts .btn.alt:hover{background:#ffeea3}
+.dom :focus-visible{outline-color:var(--ink)}
+
 /* Tal */
 .surface{background:var(--turf);color:var(--ink)}
 .surface .band{padding-top:clamp(32px,4vw,56px)}
@@ -81,6 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .t1{background:var(--yellow)}.t2{background:#fff}.t3{background:#a6e0a9}
 .t4{background:var(--floor);color:#fff}.t4 .go{background:#fff;color:var(--ink)}
 .t5{background:var(--red);color:#fff}
+.t6{background:var(--surface)}.tile.fuld{grid-column:1/-1;min-height:270px}.tile.fuld svg{right:28px}
 
 /* Tabel */
 .deep{background:var(--deep)}
@@ -116,6 +135,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 footer{padding-block:40px;font-size:16px;color:#b5d3bd}
 
 /* Dialog */
+[hidden]{display:none!important}
 dialog{width:min(620px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:22px;padding:clamp(24px,5vw,40px);background:#fff;color:var(--ink)}
 dialog[open]{animation:pop .28s cubic-bezier(.2,.8,.3,1.15)}
 @keyframes pop{from{transform:translateY(40px);opacity:0}}
@@ -143,10 +163,13 @@ dialog :focus-visible{outline-color:var(--mid)}
  .hero h1 span{display:block}
  .wash{flex:none;height:min(76vw,420px);min-height:0}
  .note,.friend{max-width:21em;margin-inline:auto;text-wrap:balance}
+ .kamp .in{grid-template-columns:1fr}
+ .ned{grid-template-columns:repeat(4,1fr);justify-content:stretch;gap:8px}
+ .ned b{font-size:min(12.5vw,92px)}
  .stats{grid-template-columns:1fr 1fr}.stat:first-child{grid-column:span 2}
  .stat:first-child b{font-size:29vw}
- .tile,.tile.w{grid-column:span 6;min-height:290px}
- .tile svg,.tile.w svg{width:180px;height:180px}
+ .tile,.tile.w,.tile.fuld{grid-column:span 6;min-height:290px}
+ .tile svg,.tile.w svg{width:180px;height:180px}.tile.fuld svg{right:-18px;width:160px;height:160px}
  .track{grid-template-columns:1fr}
  .track>div:first-child{position:static}
  .tape{margin-inline:calc(var(--gut)*-.6)}
@@ -168,6 +191,15 @@ dialog :focus-visible{outline-color:var(--mid)}
  <div class="in copy"><h1><span id="t1">A season</span> <span id="t2">to forget.</span></h1><p class="sub" id="under">17 games. 21 to survive.</p><p class="note">En kærlig service til United-fans. Og en ganske særlig fornøjelse for alle andre.</p><button class="btn" onclick="shareSite()">Del med en ven</button><p class="friend">Lad din United-ven få et kærligt spark i nakken.</p></div>
 </header>
 <main>
+<section class="kamp" id="kamp" aria-labelledby="kampT" hidden><div class="in">
+ <div><h2 id="kampT">Næste nedtur om</h2>
+  <div class="ned" id="ned" role="timer" aria-labelledby="kampT">
+   <div><b id="nD">0</b><span id="nDt">dage</span></div><div><b id="nT">00</b><span id="nTt">timer</span></div><div><b id="nM">00</b><span>min.</span></div><div><b id="nS">00</b><span>sek.</span></div>
+  </div>
+  <p class="hvem" id="hvem"></p><p class="naar" id="naar"></p></div>
+ <div class="dom" id="dom"><p class="res" id="res"></p><blockquote id="joke" aria-live="polite"></blockquote>
+  <div class="acts"><button class="btn" onclick="shareText($('res').textContent+'. '+$('joke').textContent)">Send den</button><button class="btn alt" onclick="nyJoke()">En til</button><a class="btn alt" id="undsk" href="undskyldning/">Find en undskyldning</a><a class="btn alt" id="post" href="hybris/">Pump egoet op</a></div></div>
+</div></section>
 <section class="surface" aria-label="Sæsonen i tal"><div class="in band">
  <div class="stats">
   <div class="stat"><b id="ppk">0,82</b><span>point pr. kamp</span><small id="ppkS">31-point season?</small></div>
@@ -185,6 +217,7 @@ dialog :focus-visible{outline-color:var(--mid)}
   <button class="tile t3" onclick="openModal('survival')"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#fff"/></g><g transform="rotate(-45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#d5121e"/><rect x="68" y="68" width="64" height="64" fill="#fff"/><g fill="#1b0508"><circle cx="86" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="86" cy="114" r="5"/><circle cx="114" cy="114" r="5"/></g></g></svg><h3>Overlevelses&shy;guiden</h3><p id="raad">Gode råd til de næste 21 kampe.</p><span class="go">Få et råd</span></button>
   <button class="tile t4" onclick="openModal('route')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#46b262" d="M93 20H107V200H93Z"/><path fill="#ffd21f" d="M40 32H150L176 56 150 80H40Z"/><path fill="#d5121e" d="M160 92H50L24 116 50 140H160Z"/></svg><h3>Find vej til næste sæson</h3><p>Mulige modstandere. Ruten starter på Old Trafford.</p><span class="go">Se ruten</span></button>
   <button class="tile t5" onclick="openModal('hug')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#fff" d="M100 176C20 122 14 84 24 58 38 24 82 24 100 60 118 24 162 24 176 58 186 84 180 122 100 176Z"/><path fill="none" stroke="#1b0508" stroke-width="10" stroke-linecap="round" d="M66 84V92M134 84V92M78 124Q100 106 122 124"/></svg><h3>Send en krammer</h3><p>Til din stakkels United-ven.</p><span class="go">Send omsorg</span></button>
+  <a class="tile w fuld t6" id="sejr" href="hybris/"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(8 100 100)"><path fill="#ffd21f" d="M100 176C44 150 14 112 14 76 14 32 50 0 100 0S186 32 186 76C186 112 156 150 100 176ZM100 168L114 192H86Z"/><path d="M76 62V76M124 62V76M68 100Q100 130 132 100" fill="none" stroke="#1b0508" stroke-width="10" stroke-linecap="round"/></g></svg><h3>Hybris&shy;beviset</h3><p id="sejrT">Til de sjældne dage, hvor United vinder.</p><span class="go">Pump egoet op</span></a>
  </div>
 </div></section>
 
@@ -290,10 +323,61 @@ function visStilling(d){
  saet('stregen',streg);saet('tx',T.tx);saet('ok',T.ok);saet('okS',T.okS);
  const ny=[],el=(klasse,...b)=>{const e=document.createElement('li');e.className=klasse;for(const[tag,v]of b){const c=document.createElement(tag);c.textContent=v;e.append(c)}ny.push(e)};
  for(const h of hold){if(h.plads===18)el('tape',['span','Nedrykningsstregen']);el('row'+(h.united?' me':h.plads>17?' under':''),['span',h.plads],['span',h.navn],['b',h.point])}
+ visKampe(d.kampe);
  $('liga').replaceChildren(...ny);
  saet('tj','Stillingen tjekket '+dato.toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Copenhagen'})+' kl. '+dato.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Copenhagen'}));
 }
 async function hentStilling(){try{const r=await fetch('stilling.json?t='+Date.now(),{cache:'no-store'});if(r.ok)visStilling(await r.json())}catch(e){/* behold det, der allerede vises */}}
+
+/* ---------- Næste kamp og dommen over den seneste ----------
+   d.kampe = {seneste, naeste[]} fra stilling.json. Kun Premier League.
+   {m} = modstander, {s} = resultat med Uniteds mål først, {g} = Uniteds mål. Tilføj gerne flere. */
+const JOKES={
+ stortNederlag:["{s}. Det ligner et klokkeslæt, men det er desværre et resultat.","{m} holdt op med at juble over målene. Af høflighed.","United-fans gik tidligt hjem. Også dem, der så kampen i egen sofa.","Nu er målscoren også et problem. Velkommen til, målscore."],
+ nederlag:["{m} sagde pænt tak for de tre point. United er begyndt at pakke dem ind.","United tabte kun {s}. Ordet \"kun\" er på overarbejde i denne sæson.","Det positive er, at der nu er én kamp mindre at tabe.","United var næstbedst på banen. Det er en podieplads.","Der var mange gode ting at tage med. {m} tog de tre point.","Det er en proces. Den er bare ved at være meget lang.","Skriv ikke til din United-ven i aften. Ring.","VAR undersøger stadig, om United dukkede op."],
+ nulnul:["0-0. Halvfems minutter, du aldrig får igen.","United holdt målet rent og underholdningen ude.","0-0 mod {m}. Aftenens vinder blev alle, der så noget andet."],
+ uafgjort:["Ét point er også et point. Sig det højt, til det virker.","United tabte ikke. Fejr det med måde.","Begge hold fik ét point. Kun det ene var stolt af det.","Uafgjort er fodboldens svar på \"vi må ses en dag\".","Ét point mod {m}. I denne sæson hedder det topform.","{s}. Ingen tabte. Det føles bare sådan."],
+ sejr:["United vandt. Vi beklager ulejligheden og er tilbage efter næste kamp.","Tre point. Snakken om top 4 begynder om tre, to, en …","United slog {m}. Fejlen er meldt og bliver undersøgt.","De vandt {s}. Pas på din United-ven nu. Det er håbet, der gør ondt.","\"United er tilbage\" er hermed sagt for 400. gang.","Selv et ur, der er gået i stå, viser rigtigt to gange i døgnet.","Din United-ven ringer til dig i dag. Du behøver ikke tage den."],
+ storSejr:["{s}. Vi har ringet til {m} for at høre, om alt er okay.","United scorede {g} mål. Så er der vist ikke flere til resten af sæsonen.","{s}. Vi holder et minuts stilhed for alle os andre."]
+};
+const TZ={timeZone:'Europe/Copenhagen'},SPILLETID=135*6e4,GIV_OP=24*36e5;
+let kampe=null,jokeNr=0,visteKamp='';
+const opstilling=k=>k.hjemme?['Man. United',k.modstander]:[k.modstander,'Man. United'];
+function jokeListe(k){const f=k.for-k.imod;return JOKES[f<=-3?'stortNederlag':f<0?'nederlag':f>=3?'storSejr':f>0?'sejr':k.for?'uafgjort':'nulnul']}
+function visJoke(){const k=kampe.seneste,l=jokeListe(k);$('joke').textContent=l[((k.runde||0)+jokeNr)%l.length].replaceAll('{m}',k.modstander).replaceAll('{s}',k.for+'-'+k.imod).replaceAll('{g}',k.for)}
+function nyJoke(){jokeNr++;visJoke()}
+function visKampe(k){
+ if(!k||!Array.isArray(k.naeste))return;
+ kampe=k;const s=k.seneste;$('dom').hidden=!s;
+ if(s){
+  if(s.start!==visteKamp){visteKamp=s.start;jokeNr=0}
+  const[h,u]=opstilling(s),maal=s.hjemme?[s.for,s.imod]:[s.imod,s.for];
+  $('res').textContent=h+' '+maal[0]+'-'+maal[1]+' '+u+', '+new Date(s.start).toLocaleDateString('da-DK',{day:'numeric',month:'long',...TZ}).replace(' ','\u00a0');
+  const vandt=s.for>s.imod;$('undsk').hidden=vandt;$('post').hidden=!vandt;
+  // Efter en sejr rykker hybrisbeviset øverst i kortene
+  $('sejrT').textContent=vandt?'United slog '+s.modstander+'. Krisen er officielt afblæst.':'Til de sjældne dage, hvor United vinder.';
+  const b=$('sejr'),p=b.parentNode;vandt?p.prepend(b):p.append(b);visJoke();
+ }
+ $('kamp').hidden=false;tik();
+}
+function tik(){
+ if(!kampe)return;
+ const nu=Date.now(),saet=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v},to=n=>String(n).padStart(2,'0');
+ const sidst=kampe.seneste?Date.parse(kampe.seneste.start):0;
+ // Første kamp, der hverken er afgjort eller for gammel til, at vi stadig venter på resultatet
+ const k=kampe.naeste.find(x=>Date.parse(x.start)>sidst&&nu-Date.parse(x.start)<GIV_OP);
+ if(!k){$('ned').hidden=true;saet('kampT','Endelig fred.');saet('hvem','Ingen flere ligakampe på programmet.');saet('naar','Nyd roen. Den varer ikke ved.');return}
+ const start=new Date(k.start),rest=start-nu;
+ $('ned').hidden=rest<=0;saet('hvem',opstilling(k).join(' – '));
+ if(rest>0){
+  const sek=Math.floor(rest/1e3),d=Math.floor(sek/86400),t=Math.floor(sek/3600)%24;
+  saet('kampT','Næste nedtur om');saet('nD',d);saet('nDt',d===1?'dag':'dage');saet('nT',to(t));saet('nTt',t===1?'time':'timer');saet('nM',to(Math.floor(sek/60)%60));saet('nS',to(sek%60));
+  const dag=start.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long',...TZ});
+  saet('naar','Premier League, '+dag+(k.fast?' kl.\u00a0'+start.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',...TZ}):'. Tidspunktet er ikke fastlagt.'));
+ }else if(-rest<SPILLETID){saet('kampT','Det sker lige nu.');saet('naar','Kampen er i gang. Hold øje med din United-vens puls.')}
+ else{saet('kampT','Vi venter på dommen.');saet('naar','Resultatet er på vej. Øv dig på undskyldningen imens.')}
+}
+setInterval(tik,1000);
 if(location.protocol!=='file:'){hentStilling();setInterval(hentStilling,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hentStilling()})}
 </script>
 <script src="assets/chat.js" defer></script>

@@ -15,7 +15,7 @@
   },
   {
    "plads": 3,
-   "navn": "Brighton Hove",
+   "navn": "Brighton",
    "kampe": 18,
    "point": 34
   },
@@ -122,5 +122,31 @@
    "kampe": 18,
    "point": 13
   }
- ]
+ ],
+ "kampe": {
+  "seneste": {
+   "start": "2026-12-30T19:30:00Z",
+   "runde": 18,
+   "hjemme": true,
+   "modstander": "Sunderland",
+   "for": 2,
+   "imod": 0
+  },
+  "naeste": [
+   {
+    "start": "2027-01-02T12:30:00Z",
+    "runde": 19,
+    "hjemme": false,
+    "modstander": "Brighton",
+    "fast": true
+   },
+   {
+    "start": "2027-01-07T20:00:00Z",
+    "runde": 20,
+    "hjemme": true,
+    "modstander": "Newcastle",
+    "fast": true
+   }
+  ]
+ }
 }

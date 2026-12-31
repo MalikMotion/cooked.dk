@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d5121e">
+<title>Hybrisbeviset | Survival Watch</title>
+<meta name="description" content="United vandt. Pump egoet op, og få bevis på, at krisen er afblæst.">
+<meta property="og:title" content="Hybrisbeviset">
+<meta property="og:description" content="United vandt. Pump egoet op, og få bevis på, at krisen er afblæst.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cooked.dk/hybris/">
+<meta property="og:image" content="https://cooked.dk/assets/hybris.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/side.css">
+<style>
+.spil{background:var(--red);color:#fff;border-bottom:18px solid #fff;overflow:hidden}
+.spil :focus-visible{outline-color:#fff}
+.scene{display:grid;grid-template-columns:1fr minmax(0,520px);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(12px,2vw,28px) clamp(48px,6vw,80px);min-height:min(800px,calc(100svh - 90px))}
+h1{font-size:clamp(42px,6.4vw,88px)}
+.intro{font-size:20px;margin-top:20px;max-width:24em}
+#pump{font-size:22px;padding:20px 36px;background:var(--yellow);color:var(--ink)}
+#pump:hover{background:#fff}
+#knap{margin-top:28px}
+.ballon{pointer-events:none}.ballon svg *{pointer-events:auto}
+.ballon svg{display:block;width:100%;max-height:min(680px,calc(100svh - 120px));overflow:visible;cursor:pointer}
+#bal{transform-origin:260px 486px;transform:scale(.3);transition:transform .55s cubic-bezier(.2,1.9,.4,1)}
+#haandtag{transition:transform .14s}
+.ned #haandtag{transform:translateY(34px)}
+.t5 #ryst{animation:ryst .16s linear infinite}
+@keyframes ryst{0%,100%{transform:translate(2px,0)}50%{transform:translate(-2px,1px)}}
+.bang #ryst,#brag{display:none}
+.bang #brag{display:block;transform-origin:260px 250px;animation:brag .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes brag{from{transform:scale(.2)}}
+.felter{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin-top:26px;text-align:left}
+.felter label{font-weight:750;font-size:16px}
+.felter input{display:block;width:100%;margin-top:6px;border:0;border-radius:12px;padding:14px;font:inherit;font-size:17px;color:var(--ink);background:#fff}
+.hvem{font-weight:850;font-size:18px;line-height:1.25;margin-top:20px;overflow-wrap:anywhere}
+.kort{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(24px,3vw,34px);max-width:520px}
+.linje{display:flex;justify-content:space-between;gap:16px;font-weight:750;font-size:16px;line-height:1.3}
+.linje+.linje{margin-top:6px}
+.kort blockquote{margin:10px 0 20px;font-weight:900;font-size:clamp(27px,3vw,38px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.maaler{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;height:16px;margin-top:14px}
+.maaler i{background:#ead9da;border-radius:3px}.maaler i.on{background:var(--red)}
+#svar .acts{margin-top:18px}
+#jord p{font-weight:850;font-size:clamp(20px,2.2vw,26px);line-height:1.25;margin-top:18px;max-width:22em}
+@media(max-width:860px){
+ .scene{grid-template-columns:1fr;gap:20px;min-height:0;justify-items:center;text-align:center;padding-top:0}
+ .tekst{display:contents}
+ .hoved{order:1}.ballon{order:2;width:min(300px,78%)}#knap{order:3;margin:0}#svar{order:4;width:100%}#jord{order:1}
+ .ballon svg{max-height:44svh}
+ .hoved:not([hidden])~#knap{margin-top:0}
+ .scene:has(#hoved:not([hidden])) .ballon{margin-top:-120px}
+ .felter{position:relative;z-index:1}
+ .intro{margin-inline:auto;font-size:18px}.felter{margin-top:18px}
+ .kort{margin-inline:auto;text-align:left}#svar .acts{justify-content:center}#jord p{margin-inline:auto}
+}
+</style>
+</head>
+<body>
+<main class="spil">
+ <div class="in">
+  <div class="top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
+  <div class="scene">
+   <div class="tekst">
+    <div class="hoved" id="hoved"><h1>Krisen er afblæst!</h1><p class="intro" id="intro">Pump egoet op, og få dit officielle hybrisbevis. Det bliver vildere for hvert pump.</p>
+     <div class="felter"><label>Navn på United-fan<input id="navn" maxlength="24" autocomplete="off" placeholder="F.eks. Kasper"></label><label>Hvem slog de?<input id="mod" maxlength="28" autocomplete="off" placeholder="Valgfrit"></label></div></div>
+    <div id="svar" aria-live="polite" hidden>
+     <div class="kort">
+      <p class="linje"><span id="trin"></span><span id="nr"></span></p><div class="maaler" id="maaler" aria-hidden="true"></div>
+      <p class="hvem" id="hvem"></p><blockquote id="tekst"></blockquote>
+      <p class="linje"><span>Aktuel stime</span><span id="stime"></span></p>
+      <p class="linje"><span>Guldchance</span><span id="chance"></span></p>
+      <p class="linje"><span>Gælder til</span><span>næste kamp</span></p>
+     </div>
+     <div class="acts"><button class="btn" id="send">Send det</button><button class="btn white" id="gem">Gem som billede</button></div>
+    </div>
+    <div id="jord" aria-live="polite" hidden><h1>Så gik der hul.</h1><p id="fakta"></p></div>
+    <div id="knap"><button class="btn" id="pump">Pump</button></div>
+   </div>
+   <div class="ballon" id="ballon"><svg viewBox="0 0 520 680" role="img" aria-label="En ballon med et smil på en pumpe">
+    <path d="M260 492V590" stroke="#1b0508" stroke-width="12"/>
+    <g id="ryst"><g id="bal"><path fill="#ffd21f" d="M260 466C120 400 40 310 40 208 40 88 136 4 260 4S480 88 480 208C480 310 400 400 260 466Z"/><path fill="#ffd21f" d="M260 456L228 492H292Z"/><path d="M104 160Q122 96 176 68" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/><path d="M196 190V226M324 190V226M176 286Q260 366 344 286" fill="none" stroke="#1b0508" stroke-width="20" stroke-linecap="round"/></g></g>
+    <g id="brag"><path fill="#ffd21f" d="M260 20L304 142 414 74 380 196 510 206 402 276 478 386 350 350 340 482 260 378 172 478 170 350 40 380 122 276 10 200 140 190 108 72 218 142Z"/><text x="260" y="284" text-anchor="middle" font-weight="900" font-size="98" letter-spacing="-5" fill="#1b0508">BANG</text></g>
+    <g id="haandtag"><path d="M260 540V600M204 540H316" stroke="#fff" stroke-width="20" stroke-linecap="round"/></g>
+    <rect x="222" y="584" width="76" height="76" fill="#1b0508"/><rect x="164" y="654" width="192" height="22" rx="6" fill="#1b0508"/></svg></div>
+  </div>
+ </div>
+</main>
+<footer class="in">Satire lavet til venligt drilleri. <a href="../">Se hele Survival Watch</a></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+// Ret, tilføj eller slet citater her. Rækkefølgen bruges i delte links, så tilføj nye nederst i en liste.
+const TRIN=[
+ {navn:"Let optimisme",liste:[
+  "Hvis man kun tæller sejrene, har vi ikke tabt en eneste kamp.",
+  "Det var ikke held. Det var næsten en plan.",
+  "Nu begynder det at ligne noget. Jeg ved bare ikke hvad.",
+  "Man kan godt mærke, at de andre hold er blevet nervøse.",
+  "Undskyld på forhånd til alle i gruppechatten. Jeg bliver fuldstændig ulidelig resten af ugen.",
+  "Jeg siger ikke, at vi er tilbage. Jeg siger det bare meget højt."]},
+ {navn:"Høj puls",liste:[
+  "Top 4 er ikke et mål. Det er et minimum.",
+  "Hvem er Manchester City? Aldrig hørt om dem. Byen er rød igen!",
+  "Glem alt, hvad jeg sagde i sidste uge om at sælge hele holdet. Byg en statue af træneren i morgen!",
+  "Tabellen begynder endelig at give mening. Vi gav bare de andre et forspring for spændingens skyld.",
+  "Nedrykning? Det ord har jeg aldrig hørt før.",
+  "Vi er kun otte sejre fra at have vundet otte kampe mere."]},
+ {navn:"Storhedsvanvid",liste:[
+  "Kan vi ikke bare få pokalen nu, så de andre hold slipper for at spilde deres tid?",
+  "Vi vinder ligaen med 14 point. Jeg har regnet på det uden lommeregner.",
+  "Jeg har aldrig tvivlet på projektet. Real Madrid ryster i bukserne lige nu.",
+  "Old Trafford er blevet for lille. Vi skal bruge Sjælland.",
+  "Taget på Old Trafford lækker kun, fordi himlen gerne vil se med.",
+  "Jeg har allerede bestilt flybilletter til Champions League-finalen næste år. Vi er ustoppelige!"]},
+ {navn:"Uden jordforbindelse",liste:[
+  "Fodbold blev opfundet, så United kunne få noget at lave.",
+  "Jeg har givet hele kontoret fri i morgen. Jeg er ikke chef.",
+  "FN har bedt os om at vinde lidt mindre.",
+  "Vi stiller op til VM som klub. Brasilien har allerede meldt afbud.",
+  "Fra i dag tæller vores mål dobbelt. Det føles rigtigt.",
+  "Min søn skal hedde Old Trafford. Min datter også."]},
+ {navn:"Lige før det brister",liste:[
+  "Universet udvider sig for at få plads til vores pokaler.",
+  "NASA kan se vores form fra rummet. De har bedt os om at dæmpe den.",
+  "Om tusind år begynder tidsregningen med denne kamp.",
+  "Tyngdekraften gælder stadig for United. Men kun på udebane.",
+  "Dinosaurerne uddøde, fordi de ikke kunne holde ventetiden ud.",
+  "Solen drejer om os nu. Den spurgte selv."]}
+];
+const STIME=["Ubesejret siden sidst","72 timer uden krise","Ustoppelig siden i går","100 % sejre i dag"];
+const CHANCE=["98,4 %","99,8 %","99,9 %","100 % (matematisk sikret)","112 %"];
+const $=id=>document.getElementById(id),STR=[.3,.46,.62,.78,.92,1.06];
+let valgt=null,niveau=0,billede=null,fakta='Det var én kamp.';
+const sidst={};let stime='';
+// Navnet bliver i browseren og på billedet. Det kommer ikke med i linket.
+const overskrift=()=>{const n=$('navn').value.trim()||'United-fanen',o=$('mod').value.trim();return o?n+' afblæser krisen efter sejr over '+o:'Guldfest-tilladelse til '+n};
+const link=()=>location.origin+location.pathname+location.hash;
+const skala=n=>$('bal').style.transform='scale('+STR[n]+')';
+
+function vis(i,j){
+ valgt=[i,j];niveau=i+1;sidst[i]=j;
+ $('trin').textContent=TRIN[i].navn;$('nr').textContent='Trin '+niveau+' af 5';
+ $('maaler').innerHTML=TRIN.map((_,k)=>'<i'+(k<=i?' class="on"':'')+'></i>').join('');
+ $('tekst').textContent=TRIN[i].liste[j];$('hvem').textContent=overskrift();
+ stime=STIME[(i+j)%STIME.length];$('stime').textContent=stime;$('chance').textContent=CHANCE[i];
+ $('hoved').hidden=$('jord').hidden=true;$('svar').hidden=false;
+ $('ballon').classList.remove('bang');$('ballon').classList.toggle('t5',niveau===5);skala(niveau);
+ $('pump').textContent=niveau===5?'Pump alligevel':'Pump mere';
+ history.replaceState(null,'','#'+niveau+'-'+(j+1));
+ billede=null;const v=valgt;tegn().then(b=>{if(v===valgt)billede=b});
+}
+function brag(){
+ niveau=0;valgt=null;$('svar').hidden=true;$('jord').hidden=false;$('fakta').textContent=fakta;
+ $('ballon').classList.remove('t5');$('ballon').classList.add('bang');skala(0);$('pump').textContent='Pump forfra';
+ history.replaceState(null,'',location.pathname);
+}
+function pump(){
+ $('ballon').classList.add('ned');setTimeout(()=>$('ballon').classList.remove('ned'),150);
+ if(niveau===5)return brag();
+ const l=TRIN[niveau].liste;let j;do{j=Math.floor(Math.random()*l.length)}while(l.length>1&&j===sidst[niveau]);
+ vis(niveau,j);
+}
+
+// Billedet, som folk deler (1080 x 1350)
+async function tegn(){
+ const [i,j]=valgt;
+ await Promise.all([document.fonts.load('900 80px Archivo'),document.fonts.load('750 34px Archivo')]);
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ x.fillStyle='#d5121e';x.fillRect(0,0,1080,1350);
+ // Ballonen vokser med trinnet og stikker op bag kortet
+ const s=.62+.13*i;x.save();x.translate(790,560);x.scale(s,s);x.translate(-260,-466);
+ x.fillStyle='#ffd21f';x.fill(new Path2D('M260 466C120 400 40 310 40 208 40 88 136 4 260 4S480 88 480 208C480 310 400 400 260 466Z'));
+ x.lineCap='round';x.lineWidth=20;x.strokeStyle='#1b0508';x.stroke(new Path2D('M196 130V166M324 130V166M176 216Q260 296 344 216'));x.restore();
+ x.fillStyle='#fff';x.beginPath();x.roundRect(80,470,920,690,36);x.fill();
+ x.fillStyle='#fff';x.font='900 60px Archivo';x.fillText('Krisen er',80,130);x.fillText('afblæst!',80,194);
+ x.fillStyle='#1b0508';x.font='750 34px Archivo';
+ const linje=(a,b,y)=>{x.textAlign='left';x.fillText(a,140,y);x.textAlign='right';x.fillText(b,940,y);x.textAlign='left'};
+ linje(TRIN[i].navn,'Trin '+(i+1)+' af 5',560);linje('Aktuel stime',stime,998);linje('Guldchance',CHANCE[i],1050);linje('Gælder til','næste kamp',1102);
+ x.font='850 34px Archivo';const hl=[''];for(const o of overskrift().split(' ')){const p=(hl.at(-1)+' '+o).trim();if(x.measureText(p).width<=800)hl[hl.length-1]=p;else hl.push(o)}
+ hl.slice(0,2).forEach((t,k)=>x.fillText(t,140,664+k*42));
+ for(let k=0;k<5;k++){x.fillStyle=k<=i?'#d5121e':'#ead9da';x.fillRect(140+k*162,586,152,20)}
+ x.fillStyle='#1b0508';let st=80,l;
+ do{st-=4;x.font='900 '+st+'px Archivo';l=[''];
+  for(const o of TRIN[i].liste[j].split(' ')){const p=(l.at(-1)+' '+o).trim();if(x.measureText(p).width<=800)l[l.length-1]=p;else l.push(o)}
+ }while(l.length*st*1.08>215);
+ const y0=834-l.length*st*1.08/2+st*.8;l.forEach((t,k)=>x.fillText(t,140,y0+k*st*1.08));
+ x.fillStyle='#fff';x.font='900 46px Archivo';x.fillText('Få dit eget bevis på cooked.dk',80,1262);
+ return new Promise(r=>c.toBlob(r,'image/png'));
+}
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
+async function send(){
+ const tekst='"'+TRIN[valgt[0]].liste[valgt[1]]+'"',fil=billede&&new File([billede],'hybrisbevis.png',{type:'image/png'});
+ if(navigator.share){
+  const d={text:tekst+' '+link()};if(fil&&navigator.canShare&&navigator.canShare({files:[fil]}))d.files=[fil];
+  try{await navigator.share(d)}catch(e){if(e.name!=='AbortError')kopier(tekst)}
+ }else kopier(tekst);
+}
+async function kopier(t){try{await navigator.clipboard.writeText(t+' '+link());toast('Citat og link er kopieret.')}catch(e){prompt('Kopiér teksten:',t+' '+link())}}
+async function gem(){const b=billede||await tegn(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hybrisbevis.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Billedet er gemt.')}
+
+
+$('pump').onclick=$('ballon').onclick=pump;$('send').onclick=send;$('gem').onclick=gem;
+
+// Resultat, næste modstander og placering kommer fra stilling.json. Uden den virker alt andet stadig.
+async function hent(){
+ try{
+  const d=await(await fetch('../stilling.json?t='+Date.now(),{cache:'no-store'})).json(),k=d.kampe,s=k&&k.seneste,TZ={timeZone:'Europe/Copenhagen'};
+  if(s&&s.for>s.imod){$('intro').textContent='United slog '+s.modstander+' '+s.for+'-'+s.imod+'. Pump egoet op, og få dit officielle hybrisbevis. Det bliver vildere for hvert pump.';if(!$('mod').value)$('mod').value=s.modstander}
+  const u=d.hold.find(h=>h.united),n=k&&k.naeste.find(x=>Date.parse(x.start)>Date.now()),dele=['Det var én kamp.'];
+  // Vis kun placeringen, hvis tabellen er hentet efter den seneste kamp
+  if(s&&Date.parse(d.tjekket)>Date.parse(s.start)+2*36e5)dele.push('United er nr. '+u.plads+' med '+u.point+' point.');
+  if(n)dele.push('Næste gang venter '+n.modstander+', '+new Date(n.start).toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long',...TZ})+'.');
+  fakta=dele.join(' ');if(!$('jord').hidden)$('fakta').textContent=fakta;
+ }catch(e){}
+}
+hent();
+// Et delt link åbner det samme citat
+const m=location.hash.match(/^#([1-5])-(\d+)$/);
+if(m&&TRIN[m[1]-1].liste[m[2]-1])vis(m[1]-1,m[2]-1);
+</script>
+</body>
+</html>
