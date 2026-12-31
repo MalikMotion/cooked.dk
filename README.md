@@ -39,3 +39,7 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 
 ## Dengang-maskinen
 `dengang/index.html`. Tallene (`S`) er beregnet af `scripts/dengang.py` ud fra public domain-data fra [football-datasets](https://github.com/datasets/football-datasets). Jokes står i `JOKES`, én pr. sæson. Når en sæson er slut, skal den tilføjes i `S`, `JOKES` og `POKALER`.
+
+## Slutlinjen
+
+Den gule linje nederst på forsiden ("It's going to be okay.") kommer ét ord ad gangen, tvivlen kommer bagefter, og det sidste ord skrider til sidst. Teksterne ligger i `index.html` ved `ok` og `okS` og skifter med Uniteds placering. Animationen starter forfra, hver gang man ruller ned til den, og er slået fra for folk, der har bedt om mindre bevægelse.

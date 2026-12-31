@@ -144,14 +144,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#mJa{transition:none}}
 
 /* Dage */
-.days{display:grid;gap:44px;margin-top:48px}
-.day b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(76px,18.5vw,250px);line-height:.8;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
-.day:last-child b{color:var(--surface);font-size:clamp(56px,11vw,150px)}
+.days{display:grid;gap:48px;margin-top:48px}
+.day b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(76px,22vw,200px);line-height:.75;letter-spacing:-.055em;margin-left:-.035em;font-variant-numeric:tabular-nums}
+.day:last-child b{color:var(--surface)}
+#numbers h2{margin-left:-.05em}
+@media(min-width:900px){.days{grid-template-columns:auto auto;justify-content:space-between;gap:48px}.day b{font-size:min(14.4vw,192px)}}
 .day span{display:block;margin-top:20px;font-size:20px;line-height:1.35}
 .floor{background:var(--floor)}
 .okay{padding-block:clamp(80px,12vw,170px) 40px}
 .okay h2{font-size:clamp(42px,9vw,120px);color:var(--yellow)}
-.okay p{font-size:22px;margin-top:22px}
+.okay p{font-size:22px;margin-top:clamp(30px,4vw,48px)}
+.okay span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+.okay.klar span{opacity:0}
+.okay.vis h2 span{animation:ord .45s cubic-bezier(.2,.8,.3,1) calc(var(--i)*.13s) both}
+.okay.vis h2 .sidst{transform-origin:0 85%;animation:ord .45s cubic-bezier(.2,.8,.3,1) calc(var(--i)*.13s) both,slip 1.7s ease-in-out 3.7s forwards}
+.okay.vis p span{animation:tvivl .5s ease-out calc(1.2s + var(--i)*.85s) both}
+@keyframes ord{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+@keyframes tvivl{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes slip{0%{transform:none}28%{transform:rotate(11deg)}48%{transform:rotate(3deg)}66%{transform:rotate(8.5deg)}83%{transform:rotate(5deg)}100%{transform:rotate(6.5deg)}}
+}
 footer{padding-block:40px;font-size:16px;color:#b5d3bd}
 
 /* Dialog */
@@ -287,7 +299,7 @@ dialog :focus-visible{outline-color:var(--mid)}
   <div class="day"><b id="leagueDays">–</b><span>dage siden seneste engelske mesterskab<br>(22. april 2013)</span></div>
   <div class="day"><b id="trophyDays">–</b><span>dage siden seneste store trofæ<br>(25. maj 2024)</span></div>
  </div>
- <div class="okay"><h2 id="ok">It's going to be okay.</h2><p id="okS">Probably. Maybe. Let's see.</p></div>
+ <div class="okay" id="slut"><h2 id="ok">It's going to be okay.</h2><p id="okS">Probably. Maybe. Let's see.</p></div>
 </div></section>
 </main>
 <footer class="in">Manchester United Survival Watch. Made for friendly rivalry.</footer>
@@ -350,7 +362,7 @@ function visStilling(d){
  saet('til',t);saet('tilS',t===0?'Så er det slut':t===1?'1 chance endnu':t+' chancer endnu');
  saet('raad',t===0?'Gode råd til sommerferien.':t===1?'Gode råd til den sidste kamp.':'Gode råd til de næste '+t+' kampe.');
  saet('pt',u.point+' / 38 point');$('seg').setAttribute('aria-label',u.point+' af 38 point');tegnBar(u.point);
- saet('stregen',streg);saet('tx',T.tx);saet('ok',T.ok);saet('okS',T.okS);
+ saet('stregen',streg);saet('tx',T.tx);slutlinje(T.ok,T.okS);
  const ny=[],el=(klasse,...b)=>{const e=document.createElement('li');e.className=klasse;for(const[tag,v]of b){const c=document.createElement(tag);c.textContent=v;e.append(c)}ny.push(e)};
  for(const h of hold){if(h.plads===18)el('tape',['span','Nedrykningsstregen']);el('row'+(h.united?' me':h.plads>17?' under':''),['span',h.plads],['span',h.navn],['b',h.point])}
  visKampe(d.kampe);
@@ -409,6 +421,24 @@ function tik(){
 }
 setInterval(tik,1000);
 if(location.protocol!=='file:'){hentStilling();setInterval(hentStilling,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hentStilling()})}
+</script>
+<script>
+/* Slutlinjen: ordene kommer ét ad gangen, tvivlen bagefter, og til sidst skrider det sidste ord. */
+function slutlinje(ok,okS){
+ const boks=document.getElementById('slut'),h=document.getElementById('ok'),p=document.getElementById('okS');
+ if(boks.dataset.t===ok+okS)return;
+ boks.dataset.t=ok+okS;
+ const del=(el,dele)=>el.replaceChildren(...dele.flatMap((t,i)=>{const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i);return i?[' ',s]:[s]}));
+ del(h,ok.split(' '));h.lastElementChild.className='sidst';
+ del(p,okS.split(/(?<=[.?!]) /));
+}
+(()=>{
+ const boks=document.getElementById('slut');
+ slutlinje(document.getElementById('ok').textContent,document.getElementById('okS').textContent);
+ if(!('IntersectionObserver' in window))return;
+ boks.classList.add('klar');
+ new IntersectionObserver(e=>{const x=e[e.length-1];if(x.intersectionRatio>=.5)boks.classList.add('vis');else if(!x.isIntersecting)boks.classList.remove('vis')},{threshold:[0,.5]}).observe(boks);
+})();
 </script>
 <script src="assets/mester.js" defer></script>
 <script src="assets/chat.js?v=3" defer></script>
