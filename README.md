@@ -64,3 +64,5 @@ Kan et tal ikke hentes, bliver det seneste stående, og mangler det helt, kan de
 ## Menuen
 
 `assets/menu.js` sætter knappen "Menu" øverst til højre på alle sider. Navne, jokes og links står i listerne `FUNKTIONER`, `FORSIDE` og `SKAB` øverst i filen. Links som `/#guide`, `/#krammer` og `/#chat` åbner den rigtige boks på forsiden. Spillene holder pause, mens menuen er åben.
+
+Under pointgrafen er der en slider med en bold (`assets/pointgraf.js`). Den følger grafens x-akse og stopper ved den seneste spillede kamp.
