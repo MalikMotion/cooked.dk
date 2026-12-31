@@ -1,8 +1,11 @@
 /* Falsk live chat. De foreslåede spørgsmål har hver sit faste svar (FORSLAG).
    Skriver man selv, er første svar altid FOERST. Derefter kommer SVAR i tilfældig rækkefølge,
    og ingen bliver gentaget, før alle har været brugt.
-   Intet bliver sendt eller gemt: beskederne findes kun i browseren, til siden lukkes. */
+   Fra anden besked kan man vælge at tale med en rigtig AI (supabase/functions/chat). Intet bliver sendt,
+   før man har sagt ja. Siger man nej, eller svarer AI'en ikke, tager de faste svar over.
+   Siden gemmer ingen beskeder: de findes kun i browseren, til siden lukkes. */
 (()=>{
+const AI='https://qxwkheltezzkdjsavqxh.supabase.co/functions/v1/chat',NOEGLE='sb_publishable_S7Q7n16mKS4AhNzht7044Q_onhXsmIS';
 const FOERST=tr('Har du prøvet at slukke og tænde igen?');
 const SVAR=tr([
  'Tak for din besked. Vi er midt i en proces og beder dig have tålmodighed.',
@@ -61,6 +64,10 @@ stil.textContent=`
 .lc-skriv button{background:#d5121e;color:#fff;font-weight:850;border-radius:12px;padding:11px 18px}
 .lc-skriv button:hover{background:#a90b15}
 .lc-smaat{margin:0;padding:0 14px 12px;font-size:14px;color:#5a4548}
+.lc-ja{align-self:flex-start;display:flex;flex-wrap:wrap;gap:8px}
+.lc-ja button{background:#ffd21f;color:#1b0508;font-weight:750;padding:11px 14px;border-radius:12px}
+.lc-ja button+button{background:#fff;box-shadow:inset 0 0 0 2px #1b0508}
+.lc-ja button:hover{background:#a6e0a9}
 @media(max-width:500px){.lc{right:12px;bottom:12px}.lc-aabn{padding:14px 18px;font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){.lc *{animation:none!important}}`;
 document.head.append(stil);
@@ -77,7 +84,7 @@ lc.innerHTML=`<button class="lc-aabn" type="button" aria-expanded="false"><span 
 </section>`;
 sprogSide(lc);document.body.append(lc);
 const q=s=>lc.querySelector(s),aabn=q('.lc-aabn'),boks=q('.lc-boks'),log=q('.lc-log'),felt=q('input'),forslag=q('.lc-forslag');
-let koe=[],igang=false,bunke=[],sidste=FOERST,startet=false;
+let koe=[],igang=false,ai=null,samtale=[],bunke=[],sidste=FOERST,startet=false;
 function naeste(){
  if(!startet){startet=true;return FOERST}
  if(!bunke.length){
@@ -91,14 +98,33 @@ function naeste(){
 const plads=()=>document.querySelector('.row.me span')?.textContent||'17';
 const ned=()=>{log.scrollTop=log.scrollHeight};
 const boble=(tekst,hvem)=>{const p=document.createElement('p');p.className='lc-b lc-'+hvem;p.textContent=tekst;log.append(p);ned()};
-function svar(){
- if(igang||!koe.length)return;igang=true;const fast=koe.shift();
- setTimeout(()=>{
-  const s=document.createElement('div');s.className='lc-b lc-bot lc-skriver';s.setAttribute('aria-hidden','true');s.innerHTML='<i></i><i></i><i></i>';log.append(s);ned();
-  setTimeout(()=>{s.remove();boble((fast||naeste()).replace('{plads}',plads()),'bot');igang=false;svar()},1200);
- },350);
+const vent=ms=>new Promise(r=>setTimeout(r,ms));
+// Spørger kun én gang. Beskeden bliver først sendt, når man har sagt ja.
+function spoerg(){
+ boble(tr('Vil du tale med en rigtig AI? Så sender vi det, du skriver her, til en AI hos Cloudflare. Ingen gemmer det, men skriv ikke noget privat.'),'bot');
+ return new Promise(r=>{
+  const d=document.createElement('div');d.className='lc-ja';
+  for(const [t,v] of [['Ja, send det',true],['Nej, giv mig den falske',false]]){const b=document.createElement('button');b.type='button';b.textContent=tr(t);b.onclick=()=>{d.remove();if(matchMedia('(hover:hover)').matches)felt.focus({preventScroll:true});r(v)};d.append(b)}
+  log.append(d);ned();
+ });
 }
-function send(tekst,fast){tekst=tekst.trim();if(!tekst)return;boble(tekst,'mig');koe.push(fast);svar()}
+async function spoergAI(tekst){
+ samtale.push(tekst);
+ try{
+  const r=await fetch(AI,{method:'POST',headers:{apikey:NOEGLE,'Content-Type':'application/json'},body:JSON.stringify({sprog:ENGELSK?'en':'da',beskeder:samtale.slice(-7)}),signal:AbortSignal.timeout(15000)});
+  if(!r.ok)throw 0;const {svar}=await r.json();samtale.push(svar);return svar;
+ }catch(e){samtale.pop();return null}
+}
+async function svar(){
+ if(igang||!koe.length)return;igang=true;const {tekst,fast}=koe.shift();
+ await vent(350);
+ // Første svar er altid FOERST. Derefter bliver man spurgt, om man vil have den rigtige AI.
+ if(!fast&&startet&&ai===null){ai=await spoerg();if(ai)q('.lc-smaat').textContent=tr('Satire. Svarene kommer fra en AI og kan være forkerte.')}
+ const s=document.createElement('div');s.className='lc-b lc-bot lc-skriver';s.setAttribute('aria-hidden','true');s.innerHTML='<i></i><i></i><i></i>';log.append(s);ned();
+ const [t]=await Promise.all([!fast&&startet&&ai?spoergAI(tekst):null,vent(1200)]);
+ s.remove();boble(t||(fast||naeste()).replace('{plads}',plads()),'bot');igang=false;svar();
+}
+function send(tekst,fast){tekst=tekst.trim();if(!tekst)return;boble(tekst,'mig');koe.push({tekst,fast});svar()}
 function vis(aaben){boks.hidden=!aaben;aabn.hidden=aaben;aabn.setAttribute('aria-expanded',aaben);if(aaben){ned();if(matchMedia('(hover:hover)').matches)felt.focus();else q('.lc-luk').focus({preventScroll:true})}else aabn.focus({preventScroll:true})}
 for(const t of FORSLAG){const b=document.createElement('button');b.type='button';b.textContent=t.spm;b.onclick=()=>{b.remove();if(!forslag.children.length)forslag.hidden=true;send(t.spm,t.svar)};forslag.append(b)}
 q('form').onsubmit=e=>{e.preventDefault();send(felt.value);felt.value=''};

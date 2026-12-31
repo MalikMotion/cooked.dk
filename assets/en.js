@@ -705,4 +705,8 @@ const EN={
 "1 stemme i alt.":"1 vote in total.",
 "{n} stemmer i alt.":"{n} votes in total.",
 "Spørg en ven":"Ask a friend",
-"{p} % siger, at United er cooked. Hvad siger du?":"{p}% say United are cooked. What do you say?"};
+"{p} % siger, at United er cooked. Hvad siger du?":"{p}% say United are cooked. What do you say?",
+"Vil du tale med en rigtig AI? Så sender vi det, du skriver her, til en AI hos Cloudflare. Ingen gemmer det, men skriv ikke noget privat.":"Want to talk to a real AI? Then we send what you write here to an AI at Cloudflare. Nobody stores it, but don't write anything private.",
+"Ja, send det":"Yes, send it",
+"Nej, giv mig den falske":"No, give me the fake one",
+"Satire. Svarene kommer fra en AI og kan være forkerte.":"Satire. The answers come from an AI and may be wrong."};
