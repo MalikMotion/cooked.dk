@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Flyv fra ansvaret | Survival Watch</title>
-<script src="../assets/sprog.js?v=5"></script>
+<script src="../assets/sprog.js?v=6"></script>
 <meta name="description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
 <meta property="og:title" content="Flyv fra ansvaret">
 <meta property="og:description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
@@ -20,11 +20,12 @@
 <style>
 .spil{background:var(--light)}
 .top{padding-block:18px}
-.ramme{display:flex;flex-direction:column;height:clamp(470px,calc(100svh - 58px),800px);max-width:900px;margin-inline:auto}
-.bane{position:relative;flex:1;min-height:0;overflow:hidden}
+.ramme{position:relative;display:flex;flex-direction:column;height:clamp(470px,calc(100svh - 58px),800px);max-width:900px;margin-inline:auto}
+.bane{position:relative;flex:1;min-height:0;pointer-events:none}
+.kort{pointer-events:auto}
 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.tape{height:24px;background:repeating-linear-gradient(120deg,var(--yellow) 0 18px,var(--ink) 18px 36px)}
-.skilt{background:var(--floor);color:#fff;display:flex;align-items:center;gap:18px;height:112px;padding:0 20px}
+.tape{height:24px;pointer-events:none}
+.skilt{position:relative;color:#fff;display:flex;align-items:center;gap:18px;height:112px;padding:0 20px}
 .skilt b{color:var(--yellow);font-weight:900;font-stretch:118%;font-size:60px;line-height:1;letter-spacing:-.05em;min-width:1.1em;flex:none;text-align:center;font-variant-numeric:tabular-nums}
 .skilt span{font-weight:750;font-size:clamp(17px,2.6vw,22px);line-height:1.25;text-wrap:balance}
 .kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 32px));background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(20px,4vw,30px)}
@@ -33,6 +34,8 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .kort p{margin-top:12px;font-size:18px;line-height:1.4}
 .kort .acts{margin-top:20px}
 .kort .btn{padding:16px 20px}
+/* Stregen og gulvet tegnes på lærredet, så bolden kan falde igennem. Skiltet gør plads til den. */
+.skilt>*{transition:opacity .2s}.skilt.ned>*{opacity:0}
 #fork{font-weight:850;font-size:20px;line-height:1.25}
 footer{padding-block:28px}
 @media(max-width:480px){.skilt{gap:14px;padding:0 16px}.skilt b{font-size:46px}.kort .btn{padding:14px 13px;font-size:16px}.kort .acts{gap:8px;margin-top:16px}.kort p{font-size:17px;margin-top:10px}#fork{font-size:18px}}
@@ -45,13 +48,13 @@ footer{padding-block:28px}
 <main class="spil">
  <div class="in top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
  <div class="ramme">
+  <canvas id="c" tabindex="0" role="img" aria-label="Spillebane. Tryk på skærmen eller mellemrum for at flyve op."></canvas>
   <div class="bane" id="bane">
-   <canvas id="c" tabindex="0" role="img" aria-label="Spillebane. Tryk på skærmen eller mellemrum for at flyve op."></canvas>
    <div class="kort" id="start"><h1>Flyv fra ansvaret.</h1><p id="regler">Tryk for at flyve op. Hver mur er en undskyldning. Rammer du den, er det din.</p><div class="acts"><button class="btn red" id="spil">Flyv</button></div></div>
    <div class="kort" id="slut" hidden><h2 id="ramte"></h2><p id="fork"></p><p id="sml"></p><div class="acts"><button class="btn red" id="igen">Prøv igen</button><button class="btn" id="udfordr">Udfordr en ven</button></div></div>
   </div>
-  <div class="tape"></div>
-  <div class="skilt"><b id="p">0</b><span id="u">Næste undskyldning vises her.</span></div>
+  <div class="tape" id="tape"></div>
+  <div class="skilt" id="skilt"><b id="p">0</b><span id="u">Næste undskyldning vises her.</span></div>
  </div>
 </main>
 <footer class="in">Satire lavet til venligt drilleri. Prøv også <a href="../spil/">Hold United oppe</a> eller <a href="../undskyldning/">undskyldningshjulet</a>.</footer>
@@ -68,16 +71,19 @@ const DOMME=tr([
  [1e9,'Du slap forbi {p} undskyldninger. Så langt har ingen træner fløjet.']
 ]);
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),bane=$('bane');
-let W=0,H=0,r=22,tilstand='start',point=0,bedst=0,sidst=0,ryst=0,mure=[],bunke=[],b={x:0,y:0,vy:0},navn='',tid=0;
+let W=0,H=0,r=22,tilstand='start',point=0,bedst=0,sidst=0,ryst=0,mure=[],bunke=[],b={x:0,y:0,vy:0},navn='',landet=false,T=24,S=112,snor={u:0,v:0,fri:true},tekstTid=0;
+const rolig=matchMedia('(prefers-reduced-motion:reduce)');
 const m=location.hash.match(/^#(\d{1,4})$/),ven=m?+m[1]:null;
 if(ven!==null)$('regler').textContent=tr('Din ven klarede {n}. Tryk for at flyve op. Hver mur er en undskyldning. Rammer du den, er det din.',{n:ven});
 
 const fart=()=>H*(.36+Math.min(point,40)*.003),hul=()=>H*(.37-Math.min(point,30)*.003),bredde=()=>Math.max(56,Math.min(84,H*.13)),afstand=()=>H*.82;
 function maal(){
- const d=Math.min(devicePixelRatio||1,2),gH=H;W=bane.clientWidth;H=bane.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+ const d=Math.min(devicePixelRatio||1,2),gH=H;W=bane.clientWidth;H=bane.clientHeight;T=$('tape').offsetHeight;S=$('skilt').offsetHeight;c.width=W*d;c.height=(H+T+S)*d;x.setTransform(d,0,0,d,0,0);
  r=Math.max(19,H*.045);b.x=Math.min(W*.27,220);
- if(gH){const k=H/gH;b.y*=k;b.vy*=k;for(const q of mure){q.y*=k;q.h*=k;q.x=b.x+(q.x-b.x)*k}}else b.y=H*.86;
+ if(gH){const k=H/gH;b.y*=k;b.vy*=k;for(const q of mure){q.y*=k;q.h*=k;q.x=b.x+(q.x-b.x)*k}if(landet)b.y=hvile()}else b.y=H*.86;
 }
+// Her ligger bolden, når den er rykket ned: lige under stregen
+const hvile=()=>H+T+Math.min(S/2,r+14);
 // Alle undskyldninger bruges, før nogen kommer igen
 function traek(){
  if(!bunke.length){bunke=HJUL.flatMap(h=>h.liste.map(t=>({k:h,t})));for(let i=bunke.length;i>1;){const j=Math.random()*i--|0;[bunke[i],bunke[j]]=[bunke[j],bunke[i]]}}
@@ -90,23 +96,31 @@ function nyMur(px){
 const naeste=()=>mure.find(q=>!q.forbi);
 const skilt=()=>{$('p').textContent=point;$('u').textContent=naeste().t};
 function start(){
- maal();point=0;mure=[];b.y=H*.42;tid=0;nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
+ maal();point=0;mure=[];b.y=H*.42;landet=false;snor={u:0,v:0,fri:true};$('skilt').classList.remove('ned');nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
  $('start').hidden=$('slut').hidden=true;tilstand='spiller';skilt();flap();c.focus({preventScroll:true});scrollTo(0,0);
 }
 const flap=()=>{b.vy=-H*.74};
 function taber(q){
- tilstand='falder';ryst=.3;b.vy=Math.min(b.vy,-H*.3);bedst=Math.max(bedst,point);
+ tilstand='falder';ryst=.3;if(q)b.vy=Math.min(b.vy,-H*.3);snor.fri=false;bedst=Math.max(bedst,point);
  navn=q?(q.k.navn==='VAR'?'VAR':q.k.navn.toLowerCase()):tr('bunden');
  $('ramte').textContent=tr('Du ramte {navn}.',{navn});$('fork').textContent=q?q.t:tr('Det har klubben også prøvet.');
  const s=[DOMME.find(d=>point<=d[0])[1].replace('{p}',point)];
  if(ven!==null)s.push(point>ven?tr('Din ven klarede kun {n}.',{n:ven}):point===ven?tr('Præcis lige så mange som din ven.'):tr('Din ven klarede {n}.',{n:ven}));
  if(bedst>point)s.push(tr('Dit bedste indtil nu er {n}.',{n:bedst}));
  $('sml').textContent=s.join(' ');
- setTimeout(()=>{tilstand='slut';$('slut').hidden=false;$('igen').focus({preventScroll:true})},750);
+}
+// Bolden trykker stregen ned, til den giver slip. Så svirper stregen tilbage, og bolden lander under den.
+function fald(dt){
+ if(!landet){
+  b.vy+=H*2.35*dt;b.y+=b.vy*dt;
+  if(!snor.fri){snor.u=Math.max(0,b.y+r-H);if(snor.u>T+r*1.1){snor.fri=true;snor.v=0;tekstTid=0;$('skilt').classList.add('ned')}}
+  if(b.y>=hvile()){b.y=hvile();if(b.vy>H*.35)b.vy*=-.22;else{b.vy=0;landet=true;setTimeout(()=>{if(tilstand!=='falder')return;tilstand='slut';$('slut').hidden=false;$('igen').focus({preventScroll:true})},450)}}
+ }
+ if(snor.fri){tekstTid+=dt;if(rolig.matches)snor.u=0;else{snor.v+=(-900*snor.u-7*snor.v)*dt;snor.u+=snor.v*dt}}
 }
 function trin(dt){
+ if(tilstand!=='spiller')return fald(dt);
  b.vy+=H*2.35*dt;b.y+=b.vy*dt;
- if(tilstand!=='spiller'){b.y=Math.min(b.y,H-r);return}
  if(b.y<r){b.y=r;b.vy=Math.max(b.vy,0)}
  const v=fart()*dt,w=bredde();for(const q of mure)q.x-=v;
  if(mure[0].x<-w)mure.shift();
@@ -119,12 +133,23 @@ function trin(dt){
  if(b.y>H-r)taber(null);
 }
 function mur(q){
- const w=bredde(),top=q.y-q.h/2,bund=q.y+q.h/2;x.fillStyle=q.k.farve;x.fillRect(q.x,-9,w,top+9);x.fillRect(q.x,bund,w,H-bund+9);
+ const w=bredde(),top=q.y-q.h/2,bund=q.y+q.h/2;x.fillStyle=q.k.farve;x.fillRect(q.x,-9,w,top+9);x.fillRect(q.x,bund,w,H-bund+T+r*1.2);
  // Navnet skrives på det længste stykke
  const l=Math.max(top,H-bund),y=top>H-bund?top/2:(bund+H)/2;
  x.save();x.translate(q.x+w/2,y);x.rotate(-Math.PI/2);x.fillStyle=q.k.tekst;x.textAlign='center';x.textBaseline='middle';
  let f=w*.46;x.font='900 '+f+'px Archivo';const tb=x.measureText(q.k.navn).width;if(tb>l-24){f*=(l-24)/tb;x.font='900 '+f+'px Archivo'}
  x.fillText(q.k.navn,0,f*.06);x.restore();
+}
+// Hvert hul er et mål. Nettet følger med bolden et stykke og svirper tilbage, når den er igennem.
+function maalnet(q){
+ const w=bredde(),top=q.y-q.h/2,bund=q.y+q.h/2,n=4,raekker=Math.max(6,Math.round(q.h/17)),M=r*1.1;
+ const skub=(sx,y)=>{if(rolig.matches||y<=top||y>=bund)return 0;const o=b.x+r-sx;if(o<=0||o>M*9)return 0;const a=o<M?o:M*Math.exp(-(o-M)/(M*1.6))*Math.cos((o-M)/(M*.45)),d=(y-b.y)/(r*1.7);return a*Math.exp(-d*d)*Math.sin(Math.PI*(y-top)/q.h)};
+ const pt=(i,j)=>{const sx=q.x+w*i/n,y=top+q.h*j/raekker;return[sx+skub(sx,y),y]};
+ x.strokeStyle='#fff';x.lineWidth=2;x.lineCap='round';x.beginPath();
+ for(let i=1;i<=n;i++)for(let j=0;j<=raekker;j++)j?x.lineTo(...pt(i,j)):x.moveTo(...pt(i,j));
+ for(let j=1;j<raekker;j++)for(let i=0;i<=n;i++)i?x.lineTo(...pt(i,j)):x.moveTo(...pt(i,j));
+ x.stroke();
+ for(const y of[top-10,bund]){x.fillStyle='#1b0508';x.fillRect(q.x-7,y-3,w+14,16);x.fillStyle='#fff';x.fillRect(q.x-4,y,w+8,10)}
 }
 function bold(){
  const trist=tilstand==='falder'||tilstand==='slut';x.save();x.translate(b.x,b.y);x.rotate(tilstand==='start'?0:Math.max(-.4,Math.min(.7,b.vy/H*.5)));
@@ -133,12 +158,26 @@ function bold(){
  if(trist){x.moveTo(-r*.05,r*.5);x.quadraticCurveTo(r*.27,r*.18,r*.6,r*.5)}else{x.moveTo(-r*.05,r*.32);x.quadraticCurveTo(r*.27,r*.62,r*.6,r*.32)}
  x.stroke();x.restore();
 }
-function tegn(dt){
- x.save();x.clearRect(-9,-9,W+18,H+18);
- if((ryst-=dt)>0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)x.translate((Math.random()-.5)*9,(Math.random()-.5)*9);
- mure.forEach(mur);bold();x.restore();
+// Hvor langt stregen er trykket ned ved px. Den er blødest lige under bolden.
+const bue=px=>{const d=(px-b.x)/(r*2.6);return snor.u*Math.exp(-d*d)};
+function streg(){
+ const kant=(fra,til,y)=>{for(let i=0;i<=6;i++){const px=fra+(til-fra)*i/6;x.lineTo(px,H+y+bue(px))}};
+ x.fillStyle='#082a18';x.beginPath();x.moveTo(-8,H+T+S);for(let px=-8;px<=W+8;px+=8)x.lineTo(px,H+2+bue(px));x.lineTo(W+8,H+T+S);x.fill();
+ x.fillStyle='#ffd21f';x.beginPath();for(let px=-8;px<=W+8;px+=8)x.lineTo(px,H+bue(px));for(let px=W+8;px>=-8;px-=8)x.lineTo(px,H+T+bue(px));x.fill();
+ x.fillStyle='#1b0508';const sk=T*.577;for(let s=-41.6;s<W+20;s+=41.6){x.beginPath();kant(s+sk,s+sk+20.8,0);kant(s+20.8,s,T);x.fill()}
 }
-function loekke(t){const dt=Math.min((t-sidst)/1000||0,1/30);sidst=t;if((tilstand==='spiller'||tilstand==='falder')&&!document.querySelector('dialog[open]'))trin(dt);tegn(dt);requestAnimationFrame(loekke)}
+function nedrykning(){
+ if(!$('skilt').classList.contains('ned'))return;
+ const t=tr('Nedrykning'),fra=b.x+r+18,plads=W-fra-18;let f=Math.min(S*.5,64);x.font='900 '+f+'px Archivo';const br=x.measureText(t).width;if(br>plads){f*=plads/br;x.font='900 '+f+'px Archivo'}
+ const k=rolig.matches?1:Math.min(1,tekstTid/.45),e=1-(1-k)**3;
+ x.fillStyle='#ffd21f';x.textAlign='left';x.textBaseline='middle';x.fillText(t,fra+(W-fra+20)*(1-e),hvile()+f*.06);
+}
+function tegn(dt){
+ x.save();x.clearRect(0,0,W,H+T+S);
+ if((ryst-=dt)>0&&!rolig.matches)x.translate((Math.random()-.5)*9,(Math.random()-.5)*9);
+ for(const q of mure){mur(q);maalnet(q)}x.restore();streg();nedrykning();bold();
+}
+function loekke(t){const dt=Math.min((t-sidst)/1000||0,1/30);sidst=t;if(tilstand!=='start'&&!document.querySelector('dialog[open]'))trin(dt);tegn(dt);requestAnimationFrame(loekke)}
 c.addEventListener('pointerdown',e=>{e.preventDefault();if(tilstand==='spiller')flap()});
 c.addEventListener('keydown',e=>{if([' ','Enter','ArrowUp'].includes(e.key)){e.preventDefault();if(!e.repeat&&tilstand==='spiller')flap()}});
 $('spil').onclick=$('igen').onclick=start;

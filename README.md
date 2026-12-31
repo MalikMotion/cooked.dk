@@ -32,7 +32,7 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 `spil/index.html`. Dommene står i `DOMME` og hændelserne i `HAENDELSER` øverst i scriptet. Links som `spil/#23` udfordrer en ven til at slå 23 point.
 
 ## Flyv fra ansvaret
-`flyv/index.html`. Flappy-spil, hvor hver mur er en undskyldning. Teksterne ligger i `assets/undskyldninger.js` og deles med undskyldningshjulet. Links som `flyv/#12` udfordrer en ven.
+`flyv/index.html`. Flappy-spil, hvor hver mur er en undskyldning. Teksterne ligger i `assets/undskyldninger.js` og deles med undskyldningshjulet. Links som `flyv/#12` udfordrer en ven. Hullerne er mål med net (`maalnet`). Taber man, falder bolden gennem nedrykningsstregen (`fald`, `streg`), og ordet Nedrykning glider ind.
 
 ## Bliver United mestre i år?
 `assets/mester.js`. "Ja" flytter sig altid. Hvert forsøg giver en ny kommentar fra `DRILLERI` øverst i filen. Linket `/#mester` går direkte til spørgsmålet.
