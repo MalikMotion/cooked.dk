@@ -136,7 +136,7 @@ function tegn(dt){
  x.fillStyle=F.roed;x.font='900 30px Archivo';plus=plus.filter(p=>(p.t+=dt)<.7);for(const p of plus){x.globalAlpha=1-p.t/.7;x.fillText('+1',p.x,p.y-12-p.t*50)}
  x.restore();
 }
-function loekke(t){const dt=Math.min((t-sidst)/1000||0,1/30);sidst=t;if(tilstand==='spiller')trin(dt);tegn(dt);requestAnimationFrame(loekke)}
+function loekke(t){const dt=Math.min((t-sidst)/1000||0,1/30);sidst=t;if(tilstand==='spiller'&&!document.querySelector('dialog[open]'))trin(dt);tegn(dt);requestAnimationFrame(loekke)}
 
 // Bolden kan først sparkes igen, når den er næsten oppe og vende. Ellers kunne man bare hamre løs.
 const klar=()=>tilstand==='spiller'&&frys<=0&&b.vy>-gulv*.25;
@@ -151,5 +151,6 @@ document.fonts.load('900 24px Archivo');requestAnimationFrame(loekke);
 fetch('../stilling.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{united=d.hold.find(h=>h.united).point}).catch(()=>{});
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
+<script src="../assets/menu.js" defer></script>
 </body>
 </html>

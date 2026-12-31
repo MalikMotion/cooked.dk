@@ -60,3 +60,7 @@ Kan et tal ikke hentes, bliver det seneste stående, og mangler det helt, kan de
 ## Pointgrafen
 
 "Kampen mod de 38 point" på forsiden viser Uniteds point kamp for kamp mod ét point pr. kamp. Den ligger i `assets/pointgraf.js` og bruger `saeson.forloeb` i `stilling.json`, så den følger selv med efter hver kamp.
+
+## Menuen
+
+`assets/menu.js` sætter knappen "Menu" øverst til højre på alle sider. Navne, jokes og links står i listerne `FUNKTIONER`, `FORSIDE` og `SKAB` øverst i filen. Links som `/#guide`, `/#krammer` og `/#chat` åbner den rigtige boks på forsiden. Spillene holder pause, mens menuen er åben.
