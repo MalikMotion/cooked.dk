@@ -668,4 +668,12 @@ const EN={
 "\"Ja\" flytter sig hver gang":"\"Yes\" moves every time",
 "Man giver op og trykker nej":"You give up and press no",
 "Der er ingen anden vej videre":"There's no other way forward",
-"\"Prøv igen\" går tilbage til spørgsmålet. Svaret er det samme.":"\"Try again\" goes back to the question. The answer is the same."};
+"\"Prøv igen\" går tilbage til spørgsmålet. Svaret er det samme.":"\"Try again\" goes back to the question. The answer is the same.",
+"Tøjet er i brug. Desværre.":"The kit is in use. Unfortunately.",
+"Lånt ud til kampen. Vi forventer det beskidt retur.":"Out on loan for the match. We expect it back dirty.",
+"Trøjen er på banen. Spillerne er på vej.":"The shirt is on the pitch. The players are on their way.",
+"Kommer tilbage efter kampen. Måske uden point.":"Back after the match. Possibly without points.",
+"Vaskes ved 40 grader. Skammen går ikke af.":"Wash at 40 degrees. The shame won't come out.",
+"Alt tøjet er til kamp. Målmanden glemte handskerne.":"All the kit is at the match. The keeper forgot his gloves.",
+"Snoren er tom. Det er pokalskabet også.":"The line is empty. So is the trophy cabinet.",
+"Hold snoren fri. Der bliver brug for mange lommetørklæder.":"Keep the line clear. We'll need it for all the hankies."};
