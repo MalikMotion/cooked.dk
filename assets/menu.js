@@ -5,6 +5,7 @@
 const TITEL=tr('Hvor gør det ondt?');
 const PUNKTER=tr([
  ['Forsiden','#top'],
+ ['Er United cooked?','#afstemning'],
  ['Undskyldnings\u00adgeneratoren','undskyldning/'],
  ['Fornægtelses\u00adtesten','#test'],
  ['Hold United oppe','spil/'],
@@ -16,7 +17,7 @@ const PUNKTER=tr([
  ['Hybris\u00adbeviset','hybris/'],
  ['Sidekort','sidekort/']]);
 const SKAB=tr(['Trofæskabet','Lukket for rengøring.','Stadig lukket.','Der er kun støv herinde.','Støvet vil være alene.','Okay. Og en kop kaffe.']);
-const STEDER=['top','kamp','stilling','pointgraf','mester','numbers','chat']; // steder på forsiden, man kan linke til
+const STEDER=['top','kamp','stilling','pointgraf','afstemning','mester','numbers','chat']; // steder på forsiden, man kan linke til
 const BOKSE={test:'denial',guide:'survival',rute:'route',krammer:'hug'};
 
 const rod=new URL('..',document.currentScript.src),forside=location.pathname===rod.pathname||location.pathname===rod.pathname+'index.html';

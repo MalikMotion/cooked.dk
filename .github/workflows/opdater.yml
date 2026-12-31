@@ -41,6 +41,14 @@ jobs:
           git commit -m "Ny stilling"
           git push || echo "::warning::Stillingen blev ikke gemt i repoet, men siden opdateres stadig."
 
+      # En gratis database går i dvale efter en uge uden besøg. Det her holder den vågen
+      - name: Læs afstemningen
+        continue-on-error: true
+        run: |
+          curl -fsS -m 20 -X POST -H "Content-Type: application/json" -d '{}' \
+            -H "apikey: $(sed -n "s/.*NOEGLE='\([^']*\)'.*/\1/p" assets/afstemning.js | head -1)" \
+            "$(sed -n "s/.*DB='\([^']*\)'.*/\1/p" assets/afstemning.js | head -1)/rest/v1/rpc/resultat"
+
       - name: Saml siden
         run: |
           mkdir _site

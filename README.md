@@ -84,3 +84,9 @@ Mens kampen er i gang (også i pausen), er tøjsnoren tom, og der hænger en sed
 ## Dansk og engelsk
 
 `assets/sprog.js` vælger sproget: `?lang=da` eller `?lang=en` i adressen vinder, ellers dansk ved dansk tidszone og engelsk i resten af verden. Der bruges ingen cookies, ingen sporing og ingen opslag af IP-adresser. De danske tekster står i koden, og de engelske står i `assets/en.js` med den danske tekst som nøgle. Rettes en dansk tekst, skal nøglen i `en.js` rettes, ellers vises den danske tekst også på engelsk. Skriv `sprogMangler` i browserens konsol på en engelsk side for at se tekster uden oversættelse.
+
+## Afstemningen
+
+"Er United cooked?" ligger i `assets/afstemning.js`. Stemmerne tælles i Supabase-projektet "cooked.dk" (gratis plan). `scripts/afstemning.sql` er hele databasen: den gemmer kun et antal pr. dag og svar. Nøglen i koden er offentlig og kan kun stemme og læse resultatet. Siden husker ikke, hvem der har stemt, så man kan stemme igen ved næste besøg. Det timelige job læser resultatet, så databasen ikke går i dvale.
+
+Nulstil stemmerne i Supabase med `delete from privat.stemmer;`.
