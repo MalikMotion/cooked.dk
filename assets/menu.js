@@ -29,13 +29,15 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .mn-knap:hover i:after{transform:scaleX(.5)}
 .mn-fast{position:fixed;z-index:19;top:16px;right:max(var(--gut),calc((100vw - 1240px)/2 + var(--gut)))}
 .mn-hoejre{flex:none;display:flex;align-items:center;gap:14px}
-.mn-sprog{display:flex;border-radius:12px;background:#fff;box-shadow:0 0 0 4px #1b0508;overflow:hidden}
-.mn-sprog a{display:grid;place-items:center;min-width:48px;padding:12px 10px;box-sizing:border-box;font:850 18px/1.2 Archivo,Arial,sans-serif;color:#1b0508;text-decoration:none;transition:background .15s}
+.mn-sprog{display:flex;border-radius:12px;background:#1b0508;box-shadow:0 0 0 4px #1b0508;overflow:hidden}
+.mn-flag{display:none;width:28px;height:20px;border-radius:3px;flex:none}
+.mn-sprog [aria-current] .mn-flag{display:block}
+.mn-sprog a{background:#fff;display:flex;gap:8px;align-items:center;justify-content:center;min-width:48px;padding:12px 10px;box-sizing:border-box;font:850 18px/1.2 Archivo,Arial,sans-serif;color:#1b0508;text-decoration:none;transition:background .15s}
 .mn-sprog a:hover{background:#ffd21f}
 .mn-sprog [aria-current],.mn-sprog [aria-current]:hover{background:#1b0508;color:#fff;cursor:default}
 .mn-sprog a:focus-visible{outline:4px solid #d5121e;outline-offset:-4px}
 .mn-top .back{display:none}
-.hero .mn-top{text-align:left;padding-right:calc(var(--gut) + 252px)}
+.hero .mn-top{text-align:left;padding-right:calc(var(--gut) + 288px)}
 .mn{position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding:20px clamp(20px,5vw,32px) 28px;background:#fff;color:#1b0508;font:850 21px/1.2 Archivo,Arial,sans-serif;overflow-y:auto;overscroll-behavior:contain}
 .mn::backdrop{background:rgba(27,5,8,.6)}
 .mn-hoved{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
@@ -47,7 +49,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .mn [aria-current]{color:#d5121e}
 @media(hover:hover){.mn li>:hover{color:#d5121e}}
 .mn :focus-visible{outline:4px solid #1b0508;outline-offset:2px;border-radius:4px}
-@media(max-width:640px){.mn-knap{padding:11px 15px;font-size:17px}.mn-hoejre{gap:12px}.mn-sprog a{padding:11px 9px;font-size:17px}.mn-sprog [aria-current]{display:none}.hero .mn-top{padding-right:calc(var(--gut) + 186px)}}
+@media(max-width:640px){.mn-knap{padding:11px 15px;font-size:17px}.mn-hoejre{gap:12px}.mn-sprog a{padding:11px 9px;font-size:17px}.mn-sprog [aria-current],.mn-sprog a span{display:none}.mn-sprog a .mn-flag{display:block}.hero .mn-top{padding-right:calc(var(--gut) + 186px)}}
 @media(max-width:360px){.hero .mn-top{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){.mn[open]{animation:mn-ind .24s cubic-bezier(.2,.8,.3,1)}.mn[open]::backdrop{animation:mn-toning .24s}}
 @keyframes mn-ind{from{transform:translateX(60px);opacity:0}}
@@ -58,9 +60,13 @@ const knap=document.createElement('button');
 knap.type='button';knap.className='mn-knap';knap.setAttribute('aria-haspopup','dialog');
 knap.innerHTML='<i aria-hidden="true"></i>Menu';
 // Sprogvælgeren ved siden af menuknappen. Selve valget sker i sprog.js
+const FLAG={
+ da:'<svg class="mn-flag" viewBox="0 0 28 20" aria-hidden="true"><path fill="#d5121e" d="M0 0H28V20H0Z"/><path fill="#fff" d="M8 0H12V20H8ZM0 8H28V12H0Z"/></svg>',
+ en:'<svg class="mn-flag" viewBox="0 0 28 20" aria-hidden="true"><path fill="#1d2f6f" d="M0 0H28V20H0Z"/><path stroke="#fff" stroke-width="4" d="M0 0 28 20M28 0 0 20"/><path stroke="#d5121e" stroke-width="1.6" d="M0 0 28 20M28 0 0 20"/><path fill="#fff" d="M10.5 0H17.5V20H10.5ZM0 6.5H28V13.5H0Z"/><path fill="#d5121e" d="M12 0H16V20H12ZM0 8H28V12H0Z"/></svg>'};
 const vaelger=document.createElement('nav');vaelger.className='mn-sprog';vaelger.setAttribute('aria-label',ENGELSK?'Language':'Sprog');
 for(const [kode,navn,kort] of [['da','Dansk','DA'],['en','English','EN']]){
- const a=document.createElement('a');a.hreflang=a.lang=kode;a.textContent=kort;a.setAttribute('aria-label',navn);
+ const a=document.createElement('a');a.hreflang=a.lang=kode;a.innerHTML=FLAG[ENGELSK?'en':'da']+'<span>'+kort+'</span>'; // flaget er altid det nuværende sprog
+ a.setAttribute('aria-label',navn);
  if((kode==='en')===ENGELSK)a.setAttribute('aria-current','true');
  const adresse=()=>{const u=new URL(location.href);u.searchParams.set('lang',kode);return u.href};a.href=adresse();
  a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey){a.href=adresse();return}e.preventDefault();if(!a.hasAttribute('aria-current')){const ny=adresse();location.href=ny}};

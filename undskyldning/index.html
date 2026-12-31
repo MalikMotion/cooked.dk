@@ -156,6 +156,6 @@ const m=location.hash.match(/^#([a-z-]+)-(\d+)$/),fra=m?HJUL.findIndex(h=>h.id==
 if(fra>=0&&HJUL[fra].liste[m[2]-1]){vinkel=360-fra*TRIN;$('skive').style.transition='none';$('skive').style.transform='rotate('+vinkel+'deg)';void $('skive').getBoundingClientRect();$('skive').style.transition='';vis(fra,m[2]-1,false)}
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
-<script src="../assets/menu.js?v=4" defer></script>
+<script src="../assets/menu.js?v=5" defer></script>
 </body>
 </html>
