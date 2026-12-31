@@ -59,7 +59,7 @@ Kan et tal ikke hentes, bliver det seneste stående, og mangler det helt, kan de
 
 ## Pointgrafen
 
-"Kampen mod de 38 point" på forsiden viser Uniteds point kamp for kamp mod ét point pr. kamp. Den ligger i `assets/pointgraf.js` og bruger `saeson.forloeb` i `stilling.json`, så den følger selv med efter hver kamp.
+"Kampen mod de 38 point" på forsiden viser Uniteds point kamp for kamp mod ét point pr. kamp. Den ligger i `assets/pointgraf.js` og bruger `saeson.forloeb` i `stilling.json`, så den følger selv med efter hver kamp. Kurven er grøn for vundne, gul for uafgjorte og rød for tabte kampe (`UDFALD`).
 
 ## Menuen
 
