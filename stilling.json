@@ -132,6 +132,14 @@
    "for": 2,
    "imod": 0
   },
+  "sejr": {
+   "start": "2026-12-30T19:30:00Z",
+   "runde": 18,
+   "hjemme": true,
+   "modstander": "Sunderland",
+   "for": 2,
+   "imod": 0
+  },
   "naeste": [
    {
     "start": "2027-01-02T12:30:00Z",

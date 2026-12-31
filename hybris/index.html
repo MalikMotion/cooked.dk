@@ -206,7 +206,12 @@ $('pump').onclick=$('ballon').onclick=pump;$('send').onclick=send;$('gem').oncli
 async function hent(){
  try{
   const d=await(await fetch('../stilling.json?t='+Date.now(),{cache:'no-store'})).json(),k=d.kampe,s=k&&k.seneste,TZ={timeZone:'Europe/Copenhagen'};
-  if(s&&s.for>s.imod){$('intro').textContent='United slog '+s.modstander+' '+s.for+'-'+s.imod+'. Pump egoet op, og få dit officielle hybrisbevis. Det bliver vildere for hvert pump.';if(!$('mod').value)$('mod').value=s.modstander}
+  const v=k&&(k.sejr||(s&&s.for>s.imod?s:null));
+  if(v){
+   const dato=new Date(v.start).toLocaleDateString('da-DK',{day:'numeric',month:'long',...TZ});
+   $('intro').textContent=(s&&v.start===s.start?'United slog '+v.modstander+' '+v.for+'-'+v.imod:'Seneste sejr: '+v.for+'-'+v.imod+' over '+v.modstander+' den '+dato)+'. Pump egoet op, og få dit officielle hybrisbevis. Det bliver vildere for hvert pump.';
+   if(!$('mod').value)$('mod').value=v.modstander;
+  }
   const u=d.hold.find(h=>h.united),n=k&&k.naeste.find(x=>Date.parse(x.start)>Date.now()),dele=['Det var én kamp.'];
   // Vis kun placeringen, hvis tabellen er hentet efter den seneste kamp
   if(s&&Date.parse(d.tjekket)>Date.parse(s.start)+2*36e5)dele.push('United er nr. '+u.plads+' med '+u.point+' point.');

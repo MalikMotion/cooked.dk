@@ -50,15 +50,19 @@ async function hentKampe() {
     const hjemme = k.homeTeam.id === UNITED;
     return { start: k.utcDate, runde: k.matchday, hjemme, modstander: kortNavn(hjemme ? k.awayTeam : k.homeTeam) };
   };
-  const spillet = alle.filter(k => ['FINISHED', 'AWARDED'].includes(k.status)
-    && Number.isInteger(k.score?.fullTime?.home) && Number.isInteger(k.score?.fullTime?.away)).at(-1);
+  const spillede = alle
+    .filter(k => ['FINISHED', 'AWARDED'].includes(k.status)
+      && Number.isInteger(k.score?.fullTime?.home) && Number.isInteger(k.score?.fullTime?.away))
+    .map(k => {
+      const { home, away } = k.score.fullTime, s = kort(k);
+      return { ...s, for: s.hjemme ? home : away, imod: s.hjemme ? away : home };
+    });
   const naeste = alle
     .filter(k => ['SCHEDULED', 'TIMED', 'IN_PLAY', 'PAUSED'].includes(k.status) && Date.now() - new Date(k.utcDate) < 864e5)
     .slice(0, 4)
     .map(k => ({ ...kort(k), fast: k.status !== 'SCHEDULED' })); // SCHEDULED = tidspunktet er ikke fastlagt endnu
-  if (!spillet) return { seneste: null, naeste };
-  const { home, away } = spillet.score.fullTime, s = kort(spillet);
-  return { seneste: { ...s, for: s.hjemme ? home : away, imod: s.hjemme ? away : home }, naeste };
+  // sejr = den seneste vundne ligakamp i sæsonen. Bruges af hybrisbeviset, også efter et nederlag.
+  return { seneste: spillede.at(-1) ?? null, sejr: spillede.findLast(k => k.for > k.imod) ?? null, naeste };
 }
 let kampe = gammel.kampe;
 try { kampe = await hentKampe(); } catch (fejl) { console.log(`::warning::Kampene blev ikke hentet (${fejl.message}). De seneste bliver stående.`); }
