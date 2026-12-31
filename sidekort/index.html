@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/ikon-180.png">
+<meta name="theme-color" content="#a6e0a9">
+<title>Sidekort | Survival Watch</title>
+<meta name="description" content="Alle sider på Survival Watch, og hvordan man kommer dertil.">
+<meta property="og:title" content="Sidekort til Survival Watch">
+<meta property="og:description" content="Alle sider, og hvordan man kommer dertil.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cooked.dk/sidekort/">
+<link rel="stylesheet" href="../assets/side.css">
+<style>
+body{background:var(--light)}
+h1{font-size:clamp(44px,7.4vw,100px)}
+h2{font-size:clamp(32px,4.6vw,60px)}
+h3{margin:0 0 16px;font-weight:900;font-stretch:112%;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.intro{font-weight:750;font-size:clamp(19px,2vw,24px);line-height:1.3;margin-top:16px;max-width:30em}
+.afsnit{padding-block:clamp(40px,6vw,76px)}
+.ind{padding-top:clamp(20px,4vw,44px)}
+ul,ol{list-style:none;margin:0;padding:0}
+a.k,.boks{display:grid;min-width:0;grid-template-columns:minmax(80px,122px) minmax(0,1fr);gap:14px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:10px;text-decoration:none;box-sizing:border-box;transition:box-shadow .15s}
+a.k:hover{box-shadow:0 0 0 4px var(--ink)}
+.k img{display:block;width:100%;height:auto;border-radius:9px}
+.k b{display:block;font-weight:900;font-size:19px;line-height:1.12;letter-spacing:-.01em}
+.k small{display:block;font-size:16px;line-height:1.3;margin-top:4px}
+.gul{background:var(--yellow)}
+.stor{display:block!important;padding:14px!important}
+.stor span{display:block;padding:14px 6px 6px}
+.stor b{font-size:30px}
+.ink{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-weight:850;font-size:18px;line-height:1.2;text-align:center}
+.ink small{display:block;font-weight:500;font-size:16px;margin-top:3px}
+.roed{background:var(--red)!important;color:#fff!important}
+/* Pile: en streg med spids. Retningen følger --d */
+.pil{display:block;position:relative;height:4px;background:var(--ink);border-radius:2px}
+.pil:after{content:"";position:absolute;right:-2px;top:-7px;border:9px solid transparent;border-left:14px solid var(--ink);border-right:0}
+.ned{width:4px;height:44px;margin:0 auto}
+.ned:after{right:auto;top:auto;left:-7px;bottom:-2px;border:9px solid transparent;border-top:14px solid var(--ink);border-bottom:0}
+.gren ul{display:grid;gap:14px;position:relative}
+.gren li{position:relative;padding-left:44px}
+.gren li .pil{position:absolute;left:2px;top:calc(50% - 2px);width:36px}
+.gren li:before{content:"";position:absolute;left:0;top:-14px;bottom:0;width:4px;background:var(--ink)}
+.gren li:last-child:before{bottom:calc(50% - 2px);border-radius:0 0 2px 2px}
+.maerke{font-weight:800;font-size:16px;line-height:1.25}
+.midt{display:flex;flex-direction:column}
+.gren{margin-top:40px}
+.fejl{margin:40px 0}
+.kort{margin-top:32px}
+.k span{min-width:0}
+footer,footer a{color:var(--ink)}
+@media(max-width:359px){a.k{grid-template-columns:52px minmax(0,1fr);gap:10px}.k b{font-size:16.5px}}
+@media(max-width:1239px){.gren h3{padding-left:0}.maerke{display:none}.midt{max-width:560px}.gren,.fejl{max-width:560px}.kun-bred{display:none!important}}
+@media(min-width:1240px){
+ .kort{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,1fr);column-gap:152px;align-items:center;margin-top:20px}
+ .gren{margin:0;position:relative}
+ .gren h3{position:absolute;bottom:100%;left:0;margin-bottom:18px}
+ .gren ul{grid-auto-rows:1fr;gap:18px}
+ .gren li{padding:0;display:grid}
+ .gren li:before{left:-78px;top:-18px}
+ .gren li .pil{left:-76px;width:70px}
+ .gren li:first-child:before{top:calc(50% - 2px)}
+ .v{order:-1}
+ .v li:before{left:auto;right:-78px}
+ .v li .pil{left:auto;right:-76px;transform:rotate(180deg)}
+ .gren li,.loekke li{grid-template-columns:minmax(0,1fr)}.gren a.k{grid-template-columns:82px minmax(0,1fr);gap:10px}.gren .k b{font-size:16.5px}
+ .midt{position:relative}
+ .midt .stamme{position:absolute;top:calc(50% - 2px);height:4px;width:78px;background:var(--ink)}
+ .midt .stamme.a{right:100%}.midt .stamme.b{left:100%}
+ .stamme .maerke{position:absolute;left:4px;width:70px;bottom:10px;text-align:center;font-size:16px;line-height:1.1}
+ .over,.under{position:absolute;left:0;right:0}.over{bottom:100%}.under{top:100%}
+ .kort{padding-block:84px 40px}
+ .fejl{display:none}
+}
+.under .pil.ned{transform:rotate(180deg)}
+.menuen{background:var(--mid);color:#fff}
+.menuen .in{padding-block:36px}
+.menuen h2{font-size:clamp(26px,3vw,38px)}
+.menuen p{margin-top:10px;max-width:48em}
+/* Kampdagen som en løkke */
+.dag{background:var(--deep);color:#fff}
+.dag .pil{background:#fff}.dag .pil:after{border-left-color:#fff}
+.loekke{display:grid;margin-top:32px;max-width:560px}
+.loekke em{display:flex;align-items:center;gap:16px;height:58px;padding-left:34px;font-style:normal;font-weight:800;font-size:17px;line-height:1.2}
+.loekke em .pil{width:4px;height:42px;flex:none}
+.loekke em .pil:after{right:auto;top:auto;left:-7px;bottom:-2px;border:9px solid transparent;border-top:14px solid #fff;border-bottom:0}
+@media(min-width:1240px){
+ .loekke{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:84px 92px}
+ .loekke li{position:relative;display:grid}
+ .loekke a.k{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ .loekke a.k span{padding:0 6px 6px}
+ .t5{grid-area:2/4}.t6{grid-area:2/3}.t7{grid-area:2/2}.t8{grid-area:2/1}
+ .loekke em{position:absolute;left:100%;top:50%;width:92px;height:0;padding:0;display:block;text-align:center;font-size:16px;line-height:1.15}
+ .loekke em .pil{width:74px;height:4px;margin:-2px 9px 0}
+ .loekke em .pil:after{left:auto;bottom:auto;right:-2px;top:-7px;border:9px solid transparent;border-left:14px solid #fff;border-right:0}
+ .loekke em span{position:absolute;left:4px;right:4px;bottom:14px}
+ .t5 em,.t6 em,.t7 em{left:auto;right:100%}
+ .t5 .pil,.t6 .pil,.t7 .pil{transform:rotate(180deg)}
+ .t4 em,.t8 em{left:0;top:100%;width:100%;height:84px}
+ .t4 em .pil,.t8 em .pil{position:absolute;left:calc(50% - 31px);top:40px;width:62px;margin:0;transform:rotate(90deg)}
+ .t8 em{top:auto;bottom:100%}.t8 em .pil{transform:rotate(-90deg)}
+ .t4 em span,.t8 em span{left:calc(50% + 18px);right:0;bottom:auto;top:32px;text-align:left}
+}
+.smaa{display:grid;gap:22px}
+@media(min-width:1240px){.smaa{grid-template-columns:1fr 1fr}}
+.maskine{background:#d8f3da;border-radius:22px;padding:clamp(20px,3vw,34px)}
+.trin{display:grid;gap:10px;justify-items:start}
+.trin li{background:#fff;border-radius:12px;padding:13px 18px;font-weight:850;font-size:18px;line-height:1.25}
+.trin li small{display:block;font-weight:500;font-size:16px}
+.trin li.gaa{background:none;padding:0 0 0 22px;display:flex;gap:14px;align-items:center;font-size:16px;font-weight:750}
+.trin .ned{margin:0;height:38px}
+.igen{margin-top:14px;font-weight:750}
+</style>
+</head>
+<body>
+<main>
+ <div class="in top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
+ <div class="in ind"><h1>Find rundt i krisen.</h1><p class="intro">Alle sider, og hvordan man kommer dertil. Tryk på en kasse for at gå derhen.</p>
+  <div class="kort">
+   <div class="midt">
+    <div class="over"><div class="ink">Du skriver cooked.dk<small>eller får linket af en ven</small></div><i class="pil ned"></i></div>
+    <span class="stamme a kun-bred"><span class="maerke">Åbner en boks</span></span><span class="stamme b kun-bred"><span class="maerke">Åbner en side</span></span>
+    <a class="k stor" href="../"><img src="img/forside.webp" alt="" width="560" height="358" loading="lazy"><span><b>Forsiden</b><small>Nedtælling, tabel, pointgraf og alle kortene</small></span></a>
+    <div class="under kun-bred"><i class="pil ned"></i><a class="k roed" href="../rykket-ned"><img src="img/fejl.webp" alt="" width="560" height="358" loading="lazy"><span><b>Fejlsiden</b><small>Hertil kommer man med et forkert link</small></span></a></div>
+   </div>
+   <div class="gren v"><h3>Bokse på forsiden</h3><ul>
+    <li><i class="pil"></i><a class="k " href="../#test"><img src="img/test.webp" alt="" width="560" height="358" loading="lazy"><span><b>Fornægtelses&shy;testen</b><small>Kortet på forsiden</small></span></a></li>
+    <li><i class="pil"></i><a class="k " href="../#guide"><img src="img/guide.webp" alt="" width="560" height="358" loading="lazy"><span><b>Overlevelses&shy;guiden</b><small>Kortet på forsiden</small></span></a></li>
+    <li><i class="pil"></i><a class="k " href="../#rute"><img src="img/rute.webp" alt="" width="560" height="358" loading="lazy"><span><b>Find vej til næste sæson</b><small>Kortet på forsiden</small></span></a></li>
+    <li><i class="pil"></i><a class="k " href="../#krammer"><img src="img/krammer.webp" alt="" width="560" height="358" loading="lazy"><span><b>Send en krammer</b><small>Kortet på forsiden</small></span></a></li>
+    <li><i class="pil"></i><a class="k " href="../#chat"><img src="img/chat.webp" alt="" width="560" height="358" loading="lazy"><span><b>Live chat</b><small>Den gule knap nederst til højre</small></span></a></li>
+   </ul></div>
+   <div class="gren"><h3>Egne sider</h3><ul>
+    <li><i class="pil"></i><a class="k " href="../undskyldning/"><img src="img/undskyldning.webp" alt="" width="560" height="358" loading="lazy"><span><b>Undskyldnings&shy;generatoren</b><small>Kortet på forsiden, eller når United ikke har vundet</small></span></a></li>
+    <li><i class="pil"></i><a class="k " href="../spil/"><img src="img/spil.webp" alt="" width="560" height="358" loading="lazy"><span><b>Hold United oppe</b><small>Kortet på forsiden, eller fra Flyv fra ansvaret</small></span></a></li>
+    <li><i class="pil"></i><a class="k " href="../flyv/"><img src="img/flyv.webp" alt="" width="560" height="358" loading="lazy"><span><b>Flyv fra ansvaret</b><small>Kortet på forsiden</small></span></a></li>
+    <li><i class="pil"></i><a class="k " href="../dengang/"><img src="img/dengang.webp" alt="" width="560" height="358" loading="lazy"><span><b>Dengang-maskinen</b><small>Kortet på forsiden</small></span></a></li>
+    <li><i class="pil"></i><a class="k " href="../hybris/"><img src="img/hybris.webp" alt="" width="560" height="358" loading="lazy"><span><b>Hybrisbeviset</b><small>Kortet på forsiden, eller når United har vundet</small></span></a></li>
+   </ul></div>
+   <div class="fejl"><h3>Hvis linket er forkert</h3><a class="k roed" href="../rykket-ned"><img src="img/fejl.webp" alt="" width="560" height="358" loading="lazy"><span><b>Fejlsiden</b><small>Herfra kan man gå til forsiden</small></span></a></div>
+  </div>
+ </div>
+ <section class="menuen"><div class="in"><h2>Menuen er en genvej.</h2><p>Den ligger øverst til højre på alle sider og går direkte til forsiden, de fem sider, boksene og dette kort. Kun live chatten skal man selv finde på forsiden. Trofæskabet står også i menuen, men det er lukket for rengøring.</p></div></section>
+ <section class="dag"><div class="in afsnit"><h2>Når United spiller.</h2><p class="intro">Så skifter forsiden udseende efter uret. Tryk for at se hver udgave.</p>
+  <ol class="loekke">
+   <li class="t1"><a class="k " href="../"><img src="img/forside.webp" alt="" width="560" height="358" loading="lazy"><span><b>Normal</b><small>Nedtælling til næste kamp</small></span></a><em><i class="pil"></i><span>Kl. 00.00</span></em></li>
+   <li class="t2"><a class="k gul" href="../?kampdag=foer"><img src="img/foer.webp" alt="" width="560" height="358" loading="lazy"><span><b>Før kampen</b><small>Match day. Stay calm.</small></span></a><em><i class="pil"></i><span>1 time før</span></em></li>
+   <li class="t3"><a class="k gul" href="../?kampdag=lige"><img src="img/lige.webp" alt="" width="560" height="358" loading="lazy"><span><b>Sidste time</b><small>Too late to hide.</small></span></a><em><i class="pil"></i><span>Kampstart</span></em></li>
+   <li class="t4"><a class="k gul" href="../?kampdag=under"><img src="img/under.webp" alt="" width="560" height="358" loading="lazy"><span><b>1. halvleg</b><small>Don't look now.</small></span></a><em><i class="pil"></i><span>Efter ca. 47 min.</span></em></li>
+   <li class="t5"><a class="k gul" href="../?kampdag=pause"><img src="img/pause.webp" alt="" width="560" height="358" loading="lazy"><span><b>Pausen</b><small>Half time. Breathe.</small></span></a><em><i class="pil"></i><span>Efter ca. 62 min.</span></em></li>
+   <li class="t6"><a class="k gul" href="../?kampdag=under"><img src="img/under.webp" alt="" width="560" height="358" loading="lazy"><span><b>2. halvleg</b><small>Samme bekymringer</small></span></a><em><i class="pil"></i><span>Efter ca. 112 min.</span></em></li>
+   <li class="t7"><a class="k gul" href="../?kampdag=venter"><img src="img/venter.webp" alt="" width="560" height="358" loading="lazy"><span><b>Vi venter</b><small>Is it over yet?</small></span></a><em><i class="pil"></i><span>Resultatet er hentet</span></em></li>
+   <li class="t8"><a class="k gul" href="../?kampdag=efter"><img src="img/efter.webp" alt="" width="560" height="358" loading="lazy"><span><b>Efter kampen</b><small>Sejr, uafgjort og nederlag har hver sin overskrift</small></span></a><em><i class="pil"></i><span>Ved midnat</span></em></li>
+  </ol></div></section>
+ <section><div class="in afsnit smaa">
+  <div class="maskine"><h3>I de to spil</h3><ol class="trin"><li>Start<small>Regler og en knap</small></li><li class="gaa"><i class="pil ned"></i>Tryk på knappen</li><li>I gang<small>Holder pause, når menuen er åben</small></li><li class="gaa"><i class="pil ned"></i>Det går galt</li><li>Slut<small>Point og &quot;Udfordr en ven&quot;</small></li></ol><p class="igen">&quot;Prøv igen&quot; går tilbage til &quot;I gang&quot;.</p></div>
+  <div class="maskine"><h3>Bliver United mestre i år?</h3><ol class="trin"><li>Spørgsmålet<small>&quot;Ja&quot; flytter sig hver gang</small></li><li class="gaa"><i class="pil ned"></i>Man giver op og trykker nej</li><li>Korrekt.<small>Der er ingen anden vej videre</small></li></ol><p class="igen">&quot;Prøv igen&quot; går tilbage til spørgsmålet. Svaret er det samme.</p></div>
+ </div></section>
+</main>
+<footer class="in">Satire lavet til venligt drilleri. <a href="../">Se hele Survival Watch</a></footer>
+<script src="../assets/menu.js?v=3" defer></script>
+</body>
+</html>

@@ -13,7 +13,8 @@ const PUNKTER=[
  ['Overlevelses\u00adguiden','#guide'],
  ['Find vej til næste sæson','#rute'],
  ['Send en krammer','#krammer'],
- ['Hybris\u00adbeviset','hybris/']];
+ ['Hybris\u00adbeviset','hybris/'],
+ ['Sidekort','sidekort/']];
 const SKAB=['Trofæskabet','Lukket for rengøring.','Stadig lukket.','Der er kun støv herinde.','Støvet vil være alene.','Okay. Og en kop kaffe.'];
 const STEDER=['top','kamp','stilling','pointgraf','mester','numbers','chat']; // steder på forsiden, man kan linke til
 const BOKSE={test:'denial',guide:'survival',rute:'route',krammer:'hug'};

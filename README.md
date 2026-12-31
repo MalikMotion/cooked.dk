@@ -74,3 +74,7 @@ Ikonet er tegnet i `assets/ikon.svg`. `favicon.ico` og `assets/ikon-180.png` (hj
 ## Kampdag
 
 `assets/kampdag.js` giver forsiden en særlig udgave på dage, hvor United spiller i Premier League. Den følger kun uret: før kampen, den sidste time, under kampen, pausen, ventetiden og efter resultatet. Målene kendes ikke undervejs. Teksterne står øverst i filen. Se den på en anden dag med `/?kampdag=foer`, `lige`, `under`, `pause`, `venter` eller `efter`.
+
+## Sidekort
+
+`sidekort/` viser alle sider og bokse, hvordan man kommer dertil, og hvordan forsiden skifter på en kampdag. Kortet er skrevet i hånden: ret det, når en side eller funktion kommer til. Billederne ligger i `sidekort/img/`.
