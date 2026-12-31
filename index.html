@@ -64,6 +64,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ned span{display:block;margin-top:10px;font-weight:850;font-size:17px;line-height:1.2}
 .hvem{margin-top:28px;font-weight:850;font-size:clamp(21px,2.3vw,28px);line-height:1.2}
 .naar{margin-top:8px}
+.sted{display:flex;align-items:center;gap:9px;margin-top:10px;font-weight:850}.sted[hidden]{display:none}.sted svg{width:17px;height:20px;flex:none}
 .dom{background:var(--yellow);color:var(--ink);border-radius:20px;padding:clamp(24px,3vw,36px)}
 .dom .res{font-weight:850;line-height:1.3;text-wrap:balance}
 .dom blockquote{margin:16px 0 24px;font-weight:900;font-stretch:108%;font-size:clamp(25px,2.6vw,34px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word}
@@ -252,7 +253,7 @@ dialog :focus-visible{outline-color:var(--mid)}
   <div class="ned" id="ned" role="timer" aria-labelledby="kampT">
    <div><b id="nD">00</b><span id="nDt">dage</span></div><div><b id="nT">00</b><span id="nTt">timer</span></div><div><b id="nM">00</b><span>min.</span></div><div><b id="nS">00</b><span>sek.</span></div>
   </div>
-  <p class="hvem" id="hvem"></p><p class="naar" id="naar"></p></div>
+  <p class="hvem" id="hvem"></p><p class="naar" id="naar"></p><p class="sted" id="stedL" hidden><svg viewBox="0 0 20 24" aria-hidden="true"><path fill="#ffd21f" d="M10 0a10 10 0 0 0-10 10c0 7 10 14 10 14s10-7 10-14A10 10 0 0 0 10 0Z"/><circle cx="10" cy="10" r="3.8" fill="#1b0508"/></svg><span id="sted"></span></p></div>
  <div class="dom" id="dom"><p class="res" id="res"></p><blockquote id="joke" aria-live="polite"></blockquote>
   <div class="acts"><button class="btn" onclick="shareText($('res').textContent+'. '+$('joke').textContent)">Send den</button><button class="btn alt" onclick="nyJoke()">En til</button><a class="btn alt" id="undsk" href="undskyldning/">Find en undskyldning</a><a class="btn alt" id="post" href="hybris/">Pump egoet op</a><a class="btn alt" href="kogebog/">Lav dagens ret</a></div></div>
 </div></section>
@@ -432,7 +433,7 @@ function visKampe(k){
  if(s){
   if(s.start!==visteKamp){visteKamp=s.start;jokeNr=0}
   const[h,u]=opstilling(s),maal=s.hjemme?[s.for,s.imod]:[s.imod,s.for];
-  $('res').textContent=h+' '+maal[0]+'-'+maal[1]+' '+u+', '+new Date(s.start).toLocaleDateString(SPROGKODE,{day:'numeric',month:'long',...TZ}).replace(' ','\u00a0');
+  $('res').textContent=h+' '+maal[0]+'-\u2060'+maal[1]+' '+u+', '+new Date(s.start).toLocaleDateString(SPROGKODE,{day:'numeric',month:'long',...TZ}).replace(' ','\u00a0')+(s.sted?', '+s.sted:'');
   $('retT').textContent=tr('Dagens ret efter {s} mod {m}: {ret}.',{s:s.for+'-'+s.imod,m:s.modstander,ret:retFor(s.for,s.imod).navn});
   const vandt=s.for>s.imod;$('undsk').hidden=vandt;$('post').hidden=!vandt;
   // Efter en sejr rykker hybrisbeviset øverst i kortene
@@ -448,6 +449,7 @@ function tik(){
  // Første kamp, der hverken er afgjort eller for gammel til, at vi stadig venter på resultatet
  const k=kampe.naeste.find(x=>Date.parse(x.start)>sidst&&nu-Date.parse(x.start)<GIV_OP);
  const K=kampdag(k,kampe.seneste,nu); // særlige tekster på kampdage, ellers null
+ $('stedL').hidden=!k?.sted;if(k?.sted)saet('sted',k.sted);
  if(!k){$('ned').hidden=true;saet('kampT',tr('Endelig fred.'));saet('hvem',tr('Ingen flere ligakampe på programmet.'));saet('naar',tr('Nyd roen. Den varer ikke ved.'));return}
  const start=new Date(k.start),rest=start-nu;
  $('ned').hidden=rest<=0;saet('hvem',opstilling(k).join(' – '));

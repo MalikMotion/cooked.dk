@@ -12,6 +12,9 @@ const UNITED = 66; // Manchester Uniteds id hos football-data.org
 const kortNavn = t => NAVNE[t?.id] ?? t?.shortName ?? t?.name;
 const NAVNE = { 66: 'Man. United', 65: 'Man. City', 351: 'Nottingham Forest', 397: 'Brighton' }; // egne navne: id -> navn
 
+// Stadion, hvor football-data.org har et gammelt navn (tjekket 31-12-2026 hos premierleague.com)
+const STADION = { 62: 'Hill Dickinson Stadium', 67: 'St James\' Park', 322: 'MKM Stadium', 349: 'Portman Road', 351: 'City Ground', 397: 'American Express Stadium', 402: 'Gtech Community Stadium' };
+
 const behold = grund => { console.log(`::warning::${grund} Den seneste stilling bliver stående.`); process.exit(0); };
 
 const token = process.env.FOOTBALL_DATA_TOKEN;
@@ -45,11 +48,10 @@ const gammel = JSON.parse(await readFile(FIL, 'utf8').catch(() => '{}'));
 async function hentStadion() {
   const svar = await fetch(URL_HOLD, { headers: { 'X-Auth-Token': token }, signal: AbortSignal.timeout(20000) });
   if (!svar.ok) throw new Error(`football-data.org svarede ${svar.status}`);
-  return Object.fromEntries(((await svar.json()).teams ?? []).map(t => [t.id, t.venue]));
+  return Object.fromEntries(((await svar.json()).teams ?? []).map(t => [t.id, STADION[t.id] ?? t.venue]));
 }
-let stadion = {};
+let stadion = STADION;
 try { stadion = await hentStadion(); } catch (fejl) { console.log(`::warning::Stadion blev ikke hentet (${fejl.message}).`); }
-console.log(`::notice::Stadion: ${hold.map((h, i) => `${tabel[i].team.id} ${h.navn}=${stadion[tabel[i].team.id]}`).join('; ')}`);
 
 // Kampene er ekstra: kan de ikke hentes, opdateres tabellen stadig, og de seneste kampe bliver stående.
 async function hentKampe() {
@@ -63,7 +65,6 @@ async function hentKampe() {
     const hjemme = k.homeTeam.id === UNITED, sted = k.venue || stadion[k.homeTeam.id];
     return { start: k.utcDate, runde: k.matchday, hjemme, modstander: kortNavn(hjemme ? k.awayTeam : k.homeTeam), ...(sted && { sted }) };
   };
-  console.log(`::notice::Stadion ved kampene: ${alle.filter(k => k.venue).length} af ${alle.length}. ${alle.find(k => k.venue)?.venue}`);
   const spillede = alle
     .filter(k => ['FINISHED', 'AWARDED'].includes(k.status)
       && Number.isInteger(k.score?.fullTime?.home) && Number.isInteger(k.score?.fullTime?.away))
