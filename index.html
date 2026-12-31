@@ -296,4 +296,5 @@ function visStilling(d){
 async function hentStilling(){try{const r=await fetch('stilling.json?t='+Date.now(),{cache:'no-store'});if(r.ok)visStilling(await r.json())}catch(e){/* behold det, der allerede vises */}}
 if(location.protocol!=='file:'){hentStilling();setInterval(hentStilling,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hentStilling()})}
 </script>
+<script src="assets/chat.js" defer></script>
 </body></html>

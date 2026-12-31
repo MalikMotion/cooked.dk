@@ -13,3 +13,6 @@ Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk
 - **Forside:** `index.html`. Find `TEKSTER` for de tre sæt tekster: `over`, `nede` og `sikker`.
 - **Undskyldninger:** listen øverst i scriptet i `undskyldning/index.html`.
 - **Ny underside:** føj også mappen til trinnet "Saml siden" i `opdater.yml`, ellers bliver den ikke udgivet.
+
+## Den falske live chat
+`assets/chat.js` svarer altid med de samme tre beskeder i samme rækkefølge. Ret dem i `SVAR` øverst i filen. Intet bliver sendt eller gemt.
