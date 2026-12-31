@@ -49,7 +49,7 @@ const EN={
 "14 af 38 point":"14 of 38 points",
 "{n} af 38 point":"{n} of 38 points",
 "Vælg din ydmygelse":"Choose your humiliation",
-"Det er helt gratis at være rival.":"Being a rival is completely free.",
+"Det er helt gratis.":"It's completely free.",
 "Undskyldningsgeneratoren":"The Excuse Generator",
 "Find næste forklaring på nederlaget.":"Find the next explanation for the defeat.",
 "Prøv den":"Try it",
