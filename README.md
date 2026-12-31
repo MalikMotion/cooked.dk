@@ -55,4 +55,8 @@ Man kan vælge mellem point, sejre, mål, mål imod, rene bure, hjørnespark og 
 - Point, sejre, mål, mål imod, rene bure og mål på straffespark kommer fra football-data.org.
 - Hjørnespark og gule kort kommer fra https://github.com/datasets/football-datasets og kan være et par dage bagud. Derfor har de deres eget antal kampe.
 
-Kan et tal ikke hentes, bliver det seneste stående, og mangler det helt, skjules knappen.
+Kan et tal ikke hentes, bliver det seneste stående, og mangler det helt, kan det ikke vælges i listen.
+
+## Pointgrafen
+
+"Kampen mod de 38" på forsiden viser Uniteds point kamp for kamp mod ét point pr. kamp. Den ligger i `assets/pointgraf.js` og bruger `saeson.forloeb` i `stilling.json`, så den følger selv med efter hver kamp.

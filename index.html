@@ -239,6 +239,7 @@ dialog :focus-visible{outline-color:var(--mid)}
   <div class="stat"><b id="til">21</b><span>kampe tilbage</span><small id="tilS">21 chancer endnu</small></div>
  </div>
  <div class="prog"><p><span>Survival progress</span><span id="pt">14 / 38 point</span></p><div class="seg" id="seg" role="img" aria-label="14 af 38 point"></div></div>
+ <div id="pointgraf" hidden></div>
 </div></section>
 
 <section class="mid"><div class="in band">
@@ -369,7 +370,7 @@ function visStilling(d){
  $('liga').replaceChildren(...ny);
  saet('tj','Stillingen tjekket '+dato.toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Copenhagen'})+' kl. '+dato.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Copenhagen'}));
 }
-async function hentStilling(){try{const r=await fetch('stilling.json?t='+Date.now(),{cache:'no-store'});if(r.ok)visStilling(await r.json())}catch(e){/* behold det, der allerede vises */}}
+async function hentStilling(){try{const r=await fetch('stilling.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();visStilling(d);window.saesonData=d.saeson;window.pointgraf?.(d.saeson)}}catch(e){/* behold det, der allerede vises */}}
 
 /* ---------- Næste kamp og dommen over den seneste ----------
    d.kampe = {seneste, naeste[]} fra stilling.json. Kun Premier League.
@@ -440,6 +441,7 @@ function slutlinje(ok,okS){
  new IntersectionObserver(e=>{const x=e[e.length-1];if(x.intersectionRatio>=.5)boks.classList.add('vis');else if(!x.isIntersecting)boks.classList.remove('vis')},{threshold:[0,.5]}).observe(boks);
 })();
 </script>
+<script src="assets/pointgraf.js" defer></script>
 <script src="assets/mester.js" defer></script>
 <script src="assets/chat.js?v=3" defer></script>
 <script src="assets/tudekiks.js" defer></script>
