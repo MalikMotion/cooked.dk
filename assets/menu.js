@@ -12,6 +12,7 @@ const PUNKTER=tr([
  ['Flyv fra ansvaret','flyv/'],
  ['Kør turen selv','koer/'],
  ['Dengang-maskinen','dengang/'],
+ ['Kogebogen','kogebog/'],
  ['Overlevelses\u00adguiden','#guide'],
  ['Find vej til næste sæson','#rute'],
  ['Send en krammer','#krammer'],

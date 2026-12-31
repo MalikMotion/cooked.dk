@@ -1,7 +1,7 @@
 /* Små bevægelser, når en tekst skifter. Bruges på alle sider.
    Tilføj et element ved at skrive dets id i en af listerne. */
 (()=>{
-const SAET='#joke,#res,#kampT,#naar,#sejrT,#mTekst,#tip,#hugText,#result,#forskel,#slutning,#fakta,#pt,#dom,#ramte,#fork,#u,.tk b,.toast'; // toner ind og glider op
+const SAET='#joke,#res,#kampT,#naar,#sejrT,#retT,#urTekst,#mTekst,#tip,#hugText,#result,#forskel,#slutning,#fakta,#pt,#dom,#ramte,#fork,#u,.tk b,.toast'; // toner ind og glider op
 const TAL='#nD,#nT,#nM,#saeson,#dp,#np,#p'; // hopper kort uden at tone
 const FREM='#mSvar,#besked,#start,#slut,.toast'; // kommer frem
 const ro=matchMedia('(prefers-reduced-motion:reduce)');

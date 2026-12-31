@@ -98,6 +98,10 @@ Nulstil stemmerne i Supabase med `delete from privat.stemmer;`.
 ## Privatliv
 `privatliv/index.html` fortæller, hvad GitHub og Supabase registrerer. Ret den, hver gang siden begynder at sende eller gemme noget nyt.
 
+### Kogebogen
+
+`kogebog/index.html`. Uniteds seneste kamp i Premier League vælger retten. Hvilken ret der hører til hvilket resultat, står i `RETTER` og `retFor` i `assets/ret.js`, som også bruges på forsiden. Opskrifter og jokes står i `OPSKRIFTER`, tegningerne i `TEGNING`, og æggeurets kommentarer i `SNAK` og `SLUT`. Opskrifterne skal kunne laves rigtigt, så ret mængder, tider og `ur` (minutter) med omtanke. `ekstra` er den ingrediens, målene bestemmer mængden af. `/kogebog/#suppe` åbner en bestemt ret.
+
 ### Køresimulatoren
 
 `koer/index.html` og `assets/koer.js`. Man kører fra Old Trafford til en af næste sæsons udebaner i rigtig tid. Byer og køretid står i `RUTE` i `assets/rutekort.js` (tid fra rome2rio.com, slået op 31-12-2026).

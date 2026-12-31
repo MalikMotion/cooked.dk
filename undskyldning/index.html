@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#ffd21f">
 <title>Undskyldningsgeneratoren | Survival Watch</title>
-<script src="../assets/sprog.js?v=21"></script>
+<script src="../assets/sprog.js?v=22"></script>
 <meta name="description" content="Drej hjulet, og få en undskyldning for det seneste nederlag. Send den til din United-ven.">
 <meta property="og:title" content="Undskyldningsgeneratoren">
 <meta property="og:description" content="Drej hjulet, og få en undskyldning for det seneste nederlag.">
@@ -156,6 +156,6 @@ const m=location.hash.match(/^#([a-z-]+)-(\d+)$/),fra=m?HJUL.findIndex(h=>h.id==
 if(fra>=0&&HJUL[fra].liste[m[2]-1]){vinkel=360-fra*TRIN;$('skive').style.transition='none';$('skive').style.transform='rotate('+vinkel+'deg)';void $('skive').getBoundingClientRect();$('skive').style.transition='';vis(fra,m[2]-1,false)}
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
-<script src="../assets/menu.js?v=8" defer></script>
+<script src="../assets/menu.js?v=9" defer></script>
 </body>
 </html>
