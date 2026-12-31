@@ -15,7 +15,7 @@ Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk
 - **Ny underside:** føj også mappen til trinnet "Saml siden" i `opdater.yml`, ellers bliver den ikke udgivet.
 
 ## Den falske live chat
-`assets/chat.js` svarer altid med `FOERST` først og derefter tilfældigt fra `SVAR`, uden gentagelser før alle er brugt. Ret dem øverst i filen. Intet bliver sendt eller gemt.
+`assets/chat.js` giver de tre foreslåede spørgsmål hver sit faste svar (`FORSLAG`). Skriver man selv, kommer `FOERST` først og derefter tilfældigt fra `SVAR`, uden gentagelser før alle er brugt. Ret dem øverst i filen. Intet bliver sendt eller gemt.
 
 ## Næste kamp og jokes
 Samme job henter Uniteds ligakampe (kun Premier League). `kampe` i `stilling.json` styrer nedtællingen og dommen over den seneste kamp.

@@ -1,4 +1,5 @@
-/* Falsk live chat. Første svar er altid FOERST. Derefter kommer SVAR i tilfældig rækkefølge,
+/* Falsk live chat. De foreslåede spørgsmål har hver sit faste svar (FORSLAG).
+   Skriver man selv, er første svar altid FOERST. Derefter kommer SVAR i tilfældig rækkefølge,
    og ingen bliver gentaget, før alle har været brugt.
    Intet bliver sendt eller gemt: beskederne findes kun i browseren, til siden lukkes. */
 (()=>{
@@ -20,7 +21,11 @@ const SVAR=[
  'Vil du vurdere samtalen fra 1 til 5? United fik 0.',
  'Jeg er kun en robot, men det gør faktisk også ondt på mig.'
 ];
-const FORSLAG=['Rykker vi ned?','Hvornår bliver det bedre?','Må jeg tale med et menneske?'];
+const FORSLAG=[
+ {spm:'Rykker vi ned?',svar:'Nej da. Vi skifter bare til en liga med flere kampe.'},
+ {spm:'Hvornår bliver det bedre?',svar:'I 1999. Du er lidt sent på den.'},
+ {spm:'Må jeg tale med et menneske?',svar:'Alle vores mennesker er gået hjem. De gik ved 0-2.'}
+];
 
 const stil=document.createElement('style');
 stil.textContent=`
@@ -72,7 +77,7 @@ lc.innerHTML=`<button class="lc-aabn" type="button" aria-expanded="false"><span 
 </section>`;
 document.body.append(lc);
 const q=s=>lc.querySelector(s),aabn=q('.lc-aabn'),boks=q('.lc-boks'),log=q('.lc-log'),felt=q('input'),forslag=q('.lc-forslag');
-let koe=0,igang=false,bunke=[],sidste=FOERST,startet=false;
+let koe=[],igang=false,bunke=[],sidste=FOERST,startet=false;
 function naeste(){
  if(!startet){startet=true;return FOERST}
  if(!bunke.length){
@@ -87,15 +92,15 @@ const plads=()=>document.querySelector('.row.me span')?.textContent||'17';
 const ned=()=>{log.scrollTop=log.scrollHeight};
 const boble=(tekst,hvem)=>{const p=document.createElement('p');p.className='lc-b lc-'+hvem;p.textContent=tekst;log.append(p);ned()};
 function svar(){
- if(igang||!koe)return;igang=true;koe--;
+ if(igang||!koe.length)return;igang=true;const fast=koe.shift();
  setTimeout(()=>{
   const s=document.createElement('div');s.className='lc-b lc-bot lc-skriver';s.setAttribute('aria-hidden','true');s.innerHTML='<i></i><i></i><i></i>';log.append(s);ned();
-  setTimeout(()=>{s.remove();boble(naeste().replace('{plads}',plads()),'bot');igang=false;svar()},1200);
+  setTimeout(()=>{s.remove();boble((fast||naeste()).replace('{plads}',plads()),'bot');igang=false;svar()},1200);
  },350);
 }
-function send(tekst){tekst=tekst.trim();if(!tekst)return;boble(tekst,'mig');koe++;svar()}
+function send(tekst,fast){tekst=tekst.trim();if(!tekst)return;boble(tekst,'mig');koe.push(fast);svar()}
 function vis(aaben){boks.hidden=!aaben;aabn.hidden=aaben;aabn.setAttribute('aria-expanded',aaben);if(aaben){ned();if(matchMedia('(hover:hover)').matches)felt.focus();else q('.lc-luk').focus({preventScroll:true})}else aabn.focus({preventScroll:true})}
-for(const t of FORSLAG){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{b.remove();if(!forslag.children.length)forslag.hidden=true;send(t)};forslag.append(b)}
+for(const t of FORSLAG){const b=document.createElement('button');b.type='button';b.textContent=t.spm;b.onclick=()=>{b.remove();if(!forslag.children.length)forslag.hidden=true;send(t.spm,t.svar)};forslag.append(b)}
 q('form').onsubmit=e=>{e.preventDefault();send(felt.value);felt.value=''};
 aabn.onclick=()=>vis(true);q('.lc-luk').onclick=()=>vis(false);
 boks.addEventListener('keydown',e=>{if(e.key==='Escape')vis(false)});
