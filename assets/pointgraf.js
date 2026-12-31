@@ -1,11 +1,11 @@
 /* Pointgrafen på forsiden: Uniteds point kamp for kamp mod ét point pr. kamp, som ender på 38.
    Får tallene fra stilling.json (saeson.forloeb) via pointgraf(saeson). */
 (()=>{
-const TITEL='Kampen mod de 38 point';
+const TITEL=tr('Kampen mod de 38 point');
 // Kurvens farve og navn for hvert resultat: vundet, uafgjort, tabt
-const UDFALD={v:['#178a45','vundet'],u:['#f2b600','uafgjort'],t:['#d5121e','tabt']},udfald=q=>q.f>q.i?'v':q.f===q.i?'u':'t';
-const Y_AKSE='Point',X_AKSE='Kampe';
-const BAG='{n} point bagud.',PAA='Præcis på kursen.',FORAN='{n} point foran kursen.',NAAET='De nåede det. Øv.';
+const UDFALD={v:['#178a45',tr('vundet')],u:['#f2b600',tr('uafgjort')],t:['#d5121e',tr('tabt')]},udfald=q=>q.f>q.i?'v':q.f===q.i?'u':'t';
+const Y_AKSE=tr('Point'),X_AKSE=tr('Kampe');
+const BAG=tr('{n} point bagud.'),PAA=tr('Præcis på kursen.'),FORAN=tr('{n} point foran kursen.'),NAAET=tr('De nåede det. Øv.');
 const boks=document.getElementById('pointgraf');
 const stil=document.createElement('style');
 stil.textContent=`
@@ -42,7 +42,7 @@ window.pointgraf=saeson=>{
  if(L&&JSON.stringify(L)===JSON.stringify(ny))return;
  L=ny;valgt=fast=L.length-1;W=0;
  if(!boks.firstChild){
-  boks.innerHTML='<div class="pg-top"><h2></h2><p></p></div><ul class="pg-farver"></ul><div class="pg-graf"><svg role="img"></svg></div><div class="pg-bane"><i></i><span class="pg-bold" aria-hidden="true">'+BOLD+'</span><input type="range" min="1" aria-label="Kamp"></div><p class="pg-kamp"></p>';
+  boks.innerHTML='<div class="pg-top"><h2></h2><p></p></div><ul class="pg-farver"></ul><div class="pg-graf"><svg role="img"></svg></div><div class="pg-bane"><i></i><span class="pg-bold" aria-hidden="true">'+BOLD+'</span><input type="range" min="1" aria-label="'+tr('Kamp')+'"></div><p class="pg-kamp"></p>';
   const g=boks.querySelector('.pg-graf'),bane=boks.querySelector('.pg-bane'),r=bane.querySelector('input');
   const peg=e=>{const x=e.clientX-g.getBoundingClientRect().left;vaelg(Math.round((x-V())/((W-V()-H())/38)))};
   g.addEventListener('pointermove',peg);g.addEventListener('pointerdown',peg);
@@ -60,7 +60,7 @@ window.pointgraf=saeson=>{
  boks.hidden=false;
  const k=L.length-1,d=L[k].p-k;
  boks.querySelector('h2').textContent=TITEL;
- boks.querySelector('.pg-top p').textContent=(L[k].p>=38?NAAET:d<0?BAG:d>0?FORAN:PAA).replace('{n}',Math.abs(d));
+ boks.querySelector('.pg-top p').textContent=fyld((L[k].p>=38?NAAET:d<0?BAG:d>0?FORAN:PAA),{n:Math.abs(d)});
  boks.querySelector('.pg-farver').innerHTML=Object.entries(UDFALD).map(([u,[farve,navn]])=>'<li><i style="background:'+farve+'"></i>'+f.filter(q=>udfald(q)===u).length+' '+navn+'</li>').join('');
  const r=boks.querySelector('input');r.max=k;r.value=k;
  const w=boks.querySelector('.pg-graf').clientWidth;if(w)tegn(w);
@@ -74,13 +74,13 @@ function tegn(w){
  X=i=>n(V()+i*(w-V()-H())/38);Y=p=>n(h-58-p*(h-88)/top);
  const smal=w<520;
  const svg=boks.querySelector('svg');svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('height',h);
- svg.setAttribute('aria-label','United har '+slut+' point efter '+k+' kampe. Med ét point pr. kamp skulle de have haft '+k+'.');
+ svg.setAttribute('aria-label',tr('United har {p} point efter {k} kampe. Med ét point pr. kamp skulle de have haft {k}.',{p:slut,k}));
  let s='';
  for(let p=0;p<=top;p+=10)s+='<path d="M'+X(0)+' '+Y(p)+'H'+X(38)+'" stroke="#e6e0e0" stroke-width="'+(p?1.5:3)+'"/><text x="0" y="'+(Y(p)+5)+'" fill="#5c4a4d">'+p+'</text>';
  for(const i of smal?[1,19,38]:[1,10,19,28,38])s+='<text x="'+X(i)+'" y="'+(h-32)+'" text-anchor="middle" fill="#5c4a4d">'+i+'</text>';
  s+='<text x="0" y="14" fill="#1b0508" font-weight="850">'+Y_AKSE+'</text><text x="'+X(19)+'" y="'+(h-5)+'" text-anchor="middle" fill="#1b0508" font-weight="850">'+X_AKSE+'</text>';
  s+='<path d="M'+X(0)+' '+Y(0)+'L'+X(38)+' '+Y(38)+'" stroke="#1b0508" stroke-width="4" stroke-dasharray="12 8" fill="none"/>';
- s+='<text x="'+(X(38)-2)+'" y="'+(Y(38)-14)+'" text-anchor="end" fill="#1b0508" font-weight="850" stroke="#fff" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Benchmark: 38 point</text>';
+ s+='<text x="'+(X(38)-2)+'" y="'+(Y(38)-14)+'" text-anchor="end" fill="#1b0508" font-weight="850" stroke="#fff" stroke-width="8" stroke-linejoin="round" paint-order="stroke">'+tr('Benchmark: 38 point')+'</text>';
  if(vist)for(let i=1;i<=k;i++)s+='<path class="pg-tegn" style="animation-delay:'+i*Math.min(70,1400/k)+'ms" d="M'+X(i-1)+' '+Y(L[i-1].p)+'L'+X(i)+' '+Y(L[i].p)+'" stroke="'+UDFALD[udfald(L[i])][0]+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
  s+='<g id="pgPunkt"><circle r="11" fill="#d5121e" stroke="#fff" stroke-width="4"/></g><text id="pgTal" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" fill="#1b0508" font-weight="900" font-size="'+(smal?20:24)+'"></text>';
  svg.innerHTML=s;vaelg(valgt);
@@ -90,13 +90,13 @@ function vaelg(i){
  i=Math.max(1,Math.min(L.length-1,i));valgt=i;const q=L[i],d=q.p-i;
  boks.querySelector('#pgPunkt').setAttribute('transform','translate('+X(i)+' '+Y(q.p)+')');
  boks.querySelector('#pgPunkt circle').setAttribute('fill',UDFALD[udfald(q)][0]);
- const t=boks.querySelector('#pgTal');t.textContent=q.p+' point';
+ const t=boks.querySelector('#pgTal');t.textContent=tr('{n} point',{n:q.p});
  // Tallet står under linjen, når der er plads, ellers til venstre over begge linjer
  const under=d<=0&&Y(q.p)<Y(0)-44,x=under?X(i)+14:Math.max(X(i)-8,X(0)+84),j=Math.min(L.length-1,Math.ceil((x-X(0))/(X(1)-X(0))));
  t.setAttribute('x',x);t.setAttribute('y',under?Y(q.p)+26:Math.min(Y(Math.max(j,...L.slice(0,j+1).map(z=>z.p)))-12,Y(q.p)-20));t.setAttribute('text-anchor',under?'start':'end');
  const r=boks.querySelector('input');r.value=i;
- const res='Kamp '+i+': '+(q.h?'United '+q.f+'-'+q.i+' '+q.m:q.m+' '+q.i+'-'+q.f+' United')+'.';
- const s=res+' '+q.p+'\u00a0point, '+(d<0?-d+' bagud.':d>0?d+' foran kursen.':'præcis på kursen.');
+ const res=tr('Kamp')+' '+i+': '+(q.h?'United '+q.f+'-'+q.i+' '+q.m:q.m+' '+q.i+'-'+q.f+' United')+'.';
+ const s=res+' '+tr('{n} point',{n:q.p}).replace(' ','\u00a0')+', '+(d<0?tr('{n} bagud.',{n:-d}):d>0?tr('{n} foran kursen.',{n:d}):tr('præcis på kursen.'));
  boks.querySelector('.pg-kamp').textContent=s;r.setAttribute('aria-valuetext',s);rul(X(i)-X(0));
 }
 if(window.saesonData)pointgraf(window.saesonData);

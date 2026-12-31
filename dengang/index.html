@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#0d4b2a">
 <title>Dengang-maskinen | Survival Watch</title>
+<script src="../assets/sprog.js?v=1"></script>
 <meta name="description" content="Vælg en sæson, og se, hvor godt det gik United dengang.">
 <meta property="og:title" content="Dengang-maskinen">
 <meta property="og:description" content="Vælg en sæson, og se, hvor godt det gik United dengang.">
@@ -80,9 +81,10 @@ h1{font-size:clamp(34px,7.4vw,88px)}
 </main>
 <footer class="in">Tal efter lige så mange ligakampe, som United har spillet i denne sæson. Beregnet ud fra alle Premier League-kampe siden 1993. Hjørnespark og kort findes fra 2000 og kan være op til et par dage bagud. Satire lavet til venligt drilleri.</footer>
 <div class="toast" id="toast" role="status" hidden></div>
+<script>sprogSide()</script>
 <script>
 // Én linje til hver sæson. Nøglen er det år, sæsonen begyndte.
-const JOKES={
+const JOKES=tr({
  1993:'Internettet var nyt, og United var gode. Kun den ene af de to ting holdt.',
  1994:'De manglede ét point. Dengang kaldte man det en krise.',
  1995:'De vandt med et hold fuldt af helt unge spillere. Nu har de bare et ungt pointtal.',
@@ -116,8 +118,8 @@ const JOKES={
  2023:'Nummer otte. Og en FA Cup, så ingen måtte klage.',
  2024:'Nummer 15. Endelig et år, man tør sammenligne sig med.',
  2025:'Nummer tre i sæsonen lige før denne. Vi forstår det heller ikke.'
-};
-const POKALER={1993:['FA Cuppen'],1995:['FA Cuppen'],1998:['FA Cuppen','Champions League'],2003:['FA Cuppen'],2005:['Liga Cuppen'],2007:['Champions League'],2008:['Liga Cuppen'],2009:['Liga Cuppen'],2015:['FA Cuppen'],2016:['Liga Cuppen','Europa League'],2022:['Liga Cuppen'],2023:['FA Cuppen']};
+});
+const POKALER=tr({1993:['FA Cuppen'],1995:['FA Cuppen'],1998:['FA Cuppen','Champions League'],2003:['FA Cuppen'],2005:['Liga Cuppen'],2007:['Champions League'],2008:['Liga Cuppen'],2009:['Liga Cuppen'],2015:['FA Cuppen'],2016:['Liga Cuppen','Europa League'],2022:['Liga Cuppen'],2023:['FA Cuppen']});
 // Beregnet af scripts/dengang.py: år: [slutplacering, mål, mål imod, hjørnespark, gule kort]. Ét tegn pr. kamp.
 const S={
  1993:[1,"231233014321233012313150311320522103022220","001110102210121002011120300221022022100100","",""],
@@ -154,7 +156,7 @@ const S={
  2024:[15,"11030002113140220002311002313001013002","02300301210102313222130212210104114210","7457b53954132052d429540b59524a529a4824","22441552160023011214131321400332222062"],
  2025:[3,"01302122422021441111223321121321123033","11231301222111142011202201012122012020","3674522415394695528461237317468b173873","11100212211222222201020211323323322321"]};
 // De tal, man kan vælge. Teksterne: flest dengang, flest i dag, lige mange. {n} er forskellen.
-const TAL=[
+const TAL=tr([
  {id:'point',knap:'Point',en:'point',fl:'point',tekst:['{n} point bedre dengang.','{n} point bedre i dag. Skriv det ned.','Præcis lige så mange point dengang.']},
  {id:'sejre',knap:'Sejre',en:'sejr',fl:'sejre',tekst:['{n} flere sejre dengang.','{n} flere sejre i dag. Tjek lige tabellen igen.','Lige mange sejre. Tilfældigheder findes.']},
  {id:'maal',knap:'Mål',en:'mål',fl:'mål',tekst:['{n} flere mål dengang.','{n} flere mål i dag. Nogen har øvet sig.','Lige mange mål. Det er ikke ment som ros.']},
@@ -162,8 +164,8 @@ const TAL=[
  {id:'nuller',knap:'Rene bure',en:'kamp uden mål imod',fl:'kampe uden mål imod',tekst:['{n} flere rene bure dengang.','{n} flere rene bure i dag. Buret er selv overrasket.','Lige mange rene bure. Nettet er lige slidt.']},
  {id:'hjoerne',knap:'Hjørnespark',en:'hjørnespark',fl:'hjørnespark',tekst:['{n} flere hjørnespark dengang.','{n} flere hjørnespark i dag. Hjørneflaget er i topform.','Lige mange hjørnespark. Flaget husker dem alle.']},
  {id:'gule',knap:'Gule kort',en:'gult kort',fl:'gule kort',tekst:['{n} flere gule kort dengang.','{n} flere gule kort i dag. Det er da en slags statistik.','Lige mange gule kort. Dommeren er i det mindste stabil.']}
-];
-const INGEN_TAL='Vi har ikke tallene fra dengang. De starter i 2000/01.';
+]);
+const INGEN_TAL=tr('Vi har ikke tallene fra dengang. De starter i 2000/01.');
 const AAR=Object.keys(S).map(Number),$=id=>document.getElementById(id);
 let nu={point:{v:17,k:18}},valgt=1998,tal=TAL[0];
 const navn=a=>a+'/'+String(a+1).slice(2),tegnTal=c=>'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c);
@@ -173,25 +175,26 @@ function efter(a,id,k){
  return {point:()=>taelt((x,y)=>x>y?3:x===y?1:0),sejre:()=>taelt((x,y)=>+(x>y)),maal:()=>sum(m),imod:()=>sum(i),nuller:()=>taelt((x,y)=>+!y),hjoerne:()=>sum(h),gule:()=>sum(g)}[id]();
 }
 const her=()=>nu[tal.id],dengang=a=>efter(a,tal.id,her().k),ord=n=>n===1?tal.en:tal.fl;
-const og=l=>l.length>1?l.slice(0,-1).join(', ')+' og '+l.at(-1):l[0];
+const efterKampe=k=>' '+tr(k===1?'efter {k} kamp':'efter {k} kampe',{k}),nummer=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th'); // nummer() bruges kun på engelsk
+const og=l=>l.length>1?l.slice(0,-1).join(', ')+(ENGELSK?' and ':' og ')+l.at(-1):l[0];
 function tegn(){
  const n=her(),top=Math.max(...AAR.map(a=>dengang(a)??0),n.v,1),s=$('soejler').children;
  AAR.forEach((a,i)=>{const d=dengang(a);s[i].style.height=Math.max(1.5,(d??0)/top*100)+'%';s[i].classList.toggle('tom',d===null)});
  s[AAR.length].style.height=Math.max(2,n.v/top*100)+'%';
  const l=s[AAR.length-1].getBoundingClientRect(),g=$('graf').getBoundingClientRect();$('graf').style.setProperty('--b',(l.right-g.left)+'px');
- $('np').textContent=n.v;$('ne').textContent=ord(n.v)+' efter '+n.k+(n.k===1?' kamp':' kampe');
+ $('np').textContent=n.v;$('ne').textContent=ord(n.v)+efterKampe(n.k);
  for(const o of $('valg').children)o.hidden=o.disabled=!nu[o.value];$('valg').value=tal.id;
  vis(valgt);
 }
 function vis(a){
- valgt=a;const n=her(),d=dengang(a),f=d-n.v,plads=S[a][0],k=S[a][1].length,slut=efter(a,'point',k),p=(plads===1?['ligaen']:[]).concat(POKALER[a]||[]);
+ valgt=a;const n=her(),d=dengang(a),f=d-n.v,plads=S[a][0],k=S[a][1].length,slut=efter(a,'point',k),p=(plads===1?[tr('ligaen')]:[]).concat(POKALER[a]||[]);
  for(const i of $('soejler').children)i.classList.toggle('valgt',+i.dataset.a===a);
- $('aar').value=AAR.indexOf(a);$('aar').setAttribute('aria-valuetext',navn(a)+', '+(d===null?'ingen tal':d+' '+ord(d)));
+ $('aar').value=AAR.indexOf(a);$('aar').setAttribute('aria-valuetext',navn(a)+', '+(d===null?tr('ingen tal'):d+' '+ord(d)));
  if(!$('graf').classList.contains('drag'))flyt(midter()[AAR.indexOf(a)]);
- $('saeson').textContent=navn(a);$('dp').textContent=d??'–';$('de').textContent=ord(d)+' efter '+n.k+(n.k===1?' kamp':' kampe');
+ $('saeson').textContent=navn(a);$('dp').textContent=d??'–';$('de').textContent=ord(d)+efterKampe(n.k);
  document.querySelector('.kort').classList.toggle('lang',Math.max(d??0,n.v)>99);
- $('forskel').textContent=!n.k?'Sæsonen er ikke begyndt. United er stadig ubesejret.':d===null?INGEN_TAL:tal.tekst[f>0?0:f<0?1:2].replace('{n}',Math.abs(f)).replace(/^1 flere (sejre|gule kort|rene bure)/,(_,o)=>'1 '+{sejre:'sejr','gule kort':'gult kort','rene bure':'rent bur'}[o]+' mere').replace(/^1 flere (\S+)/,'1 $1 mere');
- $('slutning').textContent='Dengang sluttede United som nummer '+plads+' med '+slut+' point'+(k===42?' i 42 kampe':'')+(p.length?' og vandt '+og(p)+'.':'.');
+ $('forskel').textContent=!n.k?tr('Sæsonen er ikke begyndt. United er stadig ubesejret.'):d===null?INGEN_TAL:fyld(tal.tekst[f>0?0:f<0?1:2],{n:Math.abs(f)}).replace(/^1 flere (sejre|gule kort|rene bure)/,(_,o)=>'1 '+{sejre:'sejr','gule kort':'gult kort','rene bure':'rent bur'}[o]+' mere').replace(/^1 flere (\S+)/,'1 $1 mere');
+ $('slutning').textContent=tr(k===42?'Dengang sluttede United som nummer {nr} med {p} point i 42 kampe':'Dengang sluttede United som nummer {nr} med {p} point',{nr:ENGELSK?nummer(plads):plads,p:slut})+(p.length?tr(' og vandt {pokaler}.',{pokaler:og(p)}):'.');
  $('joke').textContent=JOKES[a];
 }
 function vaelg(id){const t=TAL.find(t=>t.id===id);if(t&&nu[id]){tal=t;tegn()}}
@@ -208,8 +211,8 @@ const slip=e=>{if(!traek||e.pointerId!==traek.id)return;const fra=traek.fra;trae
 for(const t of ['pointerup','pointercancel'])$('graf').addEventListener(t,slip);
 $('hop').onclick=()=>{let a;do a=AAR[Math.random()*AAR.length|0];while(a===valgt);vis(a);gem()};
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
-$('send').onclick=async()=>{gem();const n=her(),d=dengang(valgt),t='United efter '+n.k+(n.k===1?' kamp':' kampe')+(d===null?'':' i '+navn(valgt)+': '+d+' '+ord(d))+'. I dag: '+n.v+' '+ord(n.v)+'. '+location.href;
- if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast('Teksten er kopieret.')}catch(e){prompt('Kopiér teksten:',t)}};
+$('send').onclick=async()=>{gem();const n=her(),d=dengang(valgt),t='United'+efterKampe(n.k)+(d===null?'':' '+tr('i {aar}',{aar:navn(valgt)})+': '+d+' '+ord(d))+'. '+tr('I dag')+': '+n.v+' '+ord(n.v)+'. '+deleLink();
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast(tr('Teksten er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),t)}};
 let oensket='point';
 const fraLink=()=>{const [a,t]=location.hash.slice(1).split('-');if(S[a])valgt=+a;oensket=t||'point'};
 $('soejler').innerHTML=AAR.map(a=>'<i data-a="'+a+'"></i>').join('')+'<i class="nu"></i>';
@@ -222,11 +225,11 @@ fetch('../stilling.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).the
  ny('point',u.point,u.kampe);
  for(const id of ['sejre','maal','imod','nuller'])ny(id,s[id],s.kampe);
  for(const id of ['hjoerne','gule'])ny(id,s.kort?.[id],s.kort?.kampe);
- if(Number.isInteger(s.straffe)){$('straffeT').textContent='mål på straffespark i år.';$('straffeN').textContent=s.straffe;$('straffe').hidden=false}
+ if(Number.isInteger(s.straffe)){$('straffeT').textContent=tr('mål på straffespark i år.');$('straffeN').textContent=s.straffe;$('straffe').hidden=false}
  vaelg(oensket);tegn();
 }).catch(()=>{});
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
-<script src="../assets/menu.js?v=3" defer></script>
+<script src="../assets/menu.js?v=4" defer></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Hold United oppe | Survival Watch</title>
+<script src="../assets/sprog.js?v=1"></script>
 <meta name="description" content="Hold bolden over nedrykningsstregen. 38 point, og United er reddet. Desværre.">
 <meta property="og:title" content="Kan du holde United oppe?">
 <meta property="og:description" content="Hold bolden over nedrykningsstregen. 38 point, og de er reddet. Desværre.">
@@ -50,9 +51,10 @@ footer{padding-block:28px}
 </main>
 <footer class="in">Satire lavet til venligt drilleri. <a href="../">Se hele Survival Watch</a></footer>
 <div class="toast" id="toast" role="status" hidden></div>
+<script>sprogSide()</script>
 <script>
 // Dommen vælges efter point: den første linje, hvor man har højst så mange point. {p} = point
-const DOMME=[
+const DOMME=tr([
  [0,'Du rørte den ikke engang. Du er klar til startopstillingen.'],
  [4,'Rykket ned før jul.'],
  [9,'Nummer sidst. Men med stort hjerte.'],
@@ -62,15 +64,15 @@ const DOMME=[
  [37,'Så tæt på. Ondt, ikke?'],
  [59,'Du reddede dem. Vi er ret skuffede over dig.'],
  [1e9,'{p} point. Klubben ringer i morgen. Tag den ikke.']
-];
+]);
 // Hændelser undervejs: point -> besked
-const HAENDELSER={8:'Det blæser på Old Trafford.',16:'VAR kigger på det …',24:'Skadeskrise. Bolden er skrumpet.',32:'Tillægstid. Nu går det stærkt.',38:'Reddet! Desværre.'};
+const HAENDELSER=tr({8:'Det blæser på Old Trafford.',16:'VAR kigger på det …',24:'Skadeskrise. Bolden er skrumpet.',32:'Tillægstid. Nu går det stærkt.',38:'Reddet! Desværre.'});
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),bane=$('bane');
 const F={ink:'#1b0508',gul:'#ffd21f',roed:'#d5121e',lys:'#a6e0a9',moerk:'#082a18'};
 let W=0,H=0,gulv=0,r=40,skala=1,tilstand='start',point=0,bedst=0,united=null,vind=0,vindTil=0,frys=0,besT,sidst=0,rystTil=0;
 let b={x:0,y:0,vx:0,vy:0,v:0},plus=[];
 const m=location.hash.match(/^#(\d{1,4})$/),ven=m?+m[1]:null;
-if(ven)$('regler').textContent='Din ven fik '+ven+' point. Tryk på bolden, før den rammer nedrykningsstregen. 38 point, og United er reddet.';
+if(ven)$('regler').textContent=tr('Din ven fik {n} point. Tryk på bolden, før den rammer nedrykningsstregen. 38 point, og United er reddet.',{n:ven});
 
 function maal(){
  const d=Math.min(devicePixelRatio||1,2),gW=W,gH=H;W=bane.clientWidth;H=bane.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
@@ -84,7 +86,7 @@ function besked(t,ms=1700){$('besked').textContent=t;$('besked').hidden=false;cl
 function start(){
  point=0;skala=1;vind=0;vindTil=0;frys=0;plus=[];maal();
  b={x:W/2,y:gulv*.32,vx:(Math.random()-.5)*W*.2,vy:-gulv*.35,v:0};
- $('start').hidden=$('slut').hidden=true;$('point').hidden=false;$('besked').hidden=true;$('p').textContent=0;$('pt').textContent='38 point redder dem';
+ $('start').hidden=$('slut').hidden=true;$('point').hidden=false;$('besked').hidden=true;$('p').textContent=0;$('pt').textContent=tr('38 point redder dem');
  tilstand='spiller';c.focus({preventScroll:true});bane.scrollIntoView({block:'end'});
 }
 function spark(tx){
@@ -96,16 +98,16 @@ function spark(tx){
  if(point===8){vind=(Math.random()<.5?-1:1)*W*.55;vindTil=performance.now()+6000}
  if(point===16)frys=1.3;
  if(point===24){skala=.78;r*=skala}
- if(point===38)$('pt').textContent='De er reddet. Du må godt stoppe.';
+ if(point===38)$('pt').textContent=tr('De er reddet. Du må godt stoppe.');
 }
 function taber(){
  tilstand='slut';rystTil=performance.now()+350;bedst=Math.max(bedst,point);r=Math.min(r,(H-gulv-28)*.42);b.x=W/2-Math.min(24,W*.055)*3.6-r-14;b.y=gulv+28+(H-gulv-28)/2;b.v=0;b.vy=b.vx=0;$('point').hidden=$('besked').hidden=true;
- $('sp').textContent=point;$('spt').textContent='point';
+ $('sp').textContent=point;$('spt').textContent=ENGELSK&&point===1?'point':tr('point');
  $('dom').textContent=DOMME.find(d=>point<=d[0])[1].replace('{p}',point);
  const s=[];
- if(ven!==null)s.push(point>ven?'Du slog din ven, som fik '+ven+'.':point===ven?'Præcis det samme som din ven.':'Din ven fik '+ven+'.');
- if(united!==null)s.push(point>united?'United har kun '+united+' point i virkeligheden.':point===united?'Det er præcis lige så mange, som United har.':'United har '+united+'. De var altså bedre end dig.');
- if(bedst>point)s.push('Dit bedste indtil nu er '+bedst+'.');
+ if(ven!==null)s.push(point>ven?tr('Du slog din ven, som fik {n}.',{n:ven}):point===ven?tr('Præcis det samme som din ven.'):tr('Din ven fik {n}.',{n:ven}));
+ if(united!==null)s.push(point>united?tr('United har kun {n} point i virkeligheden.',{n:united}):point===united?tr('Det er præcis lige så mange, som United har.'):tr('United har {n}. De var altså bedre end dig.',{n:united}));
+ if(bedst>point)s.push(tr('Dit bedste indtil nu er {n}.',{n:bedst}));
  $('sml').textContent=s.join(' ');
  setTimeout(()=>{if(tilstand==='slut'){$('slut').hidden=false;$('igen').focus({preventScroll:true})}},650);
 }
@@ -147,13 +149,13 @@ c.addEventListener('pointerdown',e=>{e.preventDefault();if(!klar())return;const 
 c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat&&klar()&&b.y>gulv*.5)spark(b.x+(Math.random()-.5)*r)}});
 $('spil').onclick=$('igen').onclick=start;
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
-$('udfordr').onclick=async()=>{const t='Jeg holdt United oppe til '+point+' point. Kan du slå det? '+location.origin+location.pathname+'#'+point;
- if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast('Udfordringen er kopieret.')}catch(e){prompt('Kopiér teksten:',t)}};
+$('udfordr').onclick=async()=>{const t=tr('Jeg holdt United oppe til {n} point. Kan du slå det?',{n:point})+' '+location.origin+location.pathname+'#'+point;
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast(tr('Udfordringen er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),t)}};
 new ResizeObserver(maal).observe(bane);maal();
 document.fonts.load('900 24px Archivo');requestAnimationFrame(loekke);
 fetch('../stilling.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{united=d.hold.find(h=>h.united).point}).catch(()=>{});
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
-<script src="../assets/menu.js?v=3" defer></script>
+<script src="../assets/menu.js?v=4" defer></script>
 </body>
 </html>

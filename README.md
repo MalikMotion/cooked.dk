@@ -78,3 +78,7 @@ Ikonet er tegnet i `assets/ikon.svg`. `favicon.ico` og `assets/ikon-180.png` (hj
 ## Sidekort
 
 `sidekort/` viser alle sider og bokse, hvordan man kommer dertil, og hvordan forsiden skifter på en kampdag. Kortet er skrevet i hånden: ret det, når en side eller funktion kommer til. Billederne ligger i `sidekort/img/`.
+
+## Dansk og engelsk
+
+`assets/sprog.js` vælger sproget: `?lang=da` eller `?lang=en` i adressen vinder, ellers dansk ved dansk tidszone og engelsk i resten af verden. Der bruges ingen cookies, ingen sporing og ingen opslag af IP-adresser. De danske tekster står i koden, og de engelske står i `assets/en.js` med den danske tekst som nøgle. Rettes en dansk tekst, skal nøglen i `en.js` rettes, ellers vises den danske tekst også på engelsk. Skriv `sprogMangler` i browserens konsol på en engelsk side for at se tekster uden oversættelse.

@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#ffd21f">
 <title>Undskyldningsgeneratoren | Survival Watch</title>
+<script src="../assets/sprog.js?v=1"></script>
 <meta name="description" content="Drej hjulet, og få en undskyldning for det seneste nederlag. Send den til din United-ven.">
 <meta property="og:title" content="Undskyldningsgeneratoren">
 <meta property="og:description" content="Drej hjulet, og få en undskyldning for det seneste nederlag.">
@@ -74,7 +75,8 @@ h1{font-size:clamp(38px,5vw,68px)}
 </main>
 <footer class="in">Satire lavet til venligt drilleri. <a href="../">Se hele Survival Watch</a></footer>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="../assets/undskyldninger.js"></script>
+<script>sprogSide()</script>
+<script src="../assets/undskyldninger.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id),N=HJUL.length,TRIN=360/N;
 let vinkel=0,igang=false,valgt=null,billede=null;
@@ -89,7 +91,7 @@ const undskyldning=()=>HJUL[valgt[0]].liste[valgt[1]];
 
 function vis(i,j,rul){
  valgt=[i,j];
- $('nr').textContent='Nr. '+(i*10+j+11);
+ $('nr').textContent=tr('Nr.')+' '+(i*10+j+11);
  $('skyld').textContent=HJUL[i].navn;
  $('tekst').textContent=undskyldning();
  $('start').hidden=true;$('hoved').hidden=true;$('svar').hidden=false;
@@ -116,15 +118,15 @@ async function tegn(){
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
  x.fillStyle='#ffd21f';x.fillRect(0,0,1080,1350);
  x.fillStyle='#1b0508';x.textBaseline='alphabetic';
- x.font='900 58px Archivo';x.fillText('Undskyldningsgeneratoren',80,130);
+ x.font='900 58px Archivo';x.fillText(tr('Undskyldningsgeneratoren'),80,130);
  x.save();x.translate(540,680);x.rotate(-.026);x.translate(-430,-460);
  x.fillStyle='#fff';x.beginPath();x.moveTo(0,0);x.lineTo(860,0);x.lineTo(860,890);
  for(let k=0;k<20;k++)x.lineTo(860-43*(k+1),k%2?890:925);
  x.closePath();x.fill();
  x.fillStyle='#1b0508';x.font='750 34px Archivo';
  const linje=(a,b,y)=>{x.textAlign='left';x.fillText(a,60,y);x.textAlign='right';x.fillText(b,800,y);x.textAlign='left'};
- linje('Kvittering for nederlag',$('nr').textContent,90);linje('Skylden ligger hos',HJUL[valgt[0]].navn,142);
- linje('Pris','3 point',790);linje('Gælder til','næste kamp',842);
+ linje(tr('Kvittering for nederlag'),$('nr').textContent,90);linje(tr('Skylden ligger hos'),HJUL[valgt[0]].navn,142);
+ linje(tr('Pris'),tr('3 point'),790);linje(tr('Gælder til'),tr('næste kamp'),842);
  x.strokeStyle='#1b0508';x.lineWidth=6;x.setLineDash([22,14]);
  for(const y of [190,722]){x.beginPath();x.moveTo(60,y);x.lineTo(800,y);x.stroke()}
  let s=84,linjer;
@@ -134,7 +136,7 @@ async function tegn(){
  const y0=456-linjer.length*s*1.1/2+s*.82;
  linjer.forEach((l,k)=>x.fillText(l,60,y0+k*s*1.1));
  x.restore();
- x.fillStyle='#1b0508';x.font='900 46px Archivo';x.fillText('Få din egen på cooked.dk',80,1270);
+ x.fillStyle='#1b0508';x.font='900 46px Archivo';x.fillText(tr('Få din egen på cooked.dk'),80,1270);
  return new Promise(r=>c.toBlob(r,'image/png'));
 }
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
@@ -145,8 +147,8 @@ async function send(){
   try{await navigator.share(d)}catch(e){if(e.name!=='AbortError')kopier(tekst)}
  }else kopier(tekst);
 }
-async function kopier(t){try{await navigator.clipboard.writeText(t+' '+link());toast('Undskyldning og link er kopieret.')}catch(e){prompt('Kopiér teksten:',t+' '+link())}}
-async function gem(){const b=billede||await tegn(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='undskyldning.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Billedet er gemt.')}
+async function kopier(t){try{await navigator.clipboard.writeText(t+' '+link());toast(tr('Undskyldning og link er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),t+' '+link())}}
+async function gem(){const b=billede||await tegn(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='undskyldning.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(tr('Billedet er gemt.'))}
 
 $('drej').onclick=$('igen').onclick=$('nav').onclick=drej;$('send').onclick=send;$('gem').onclick=gem;
 // Et delt link åbner den samme undskyldning
@@ -154,6 +156,6 @@ const m=location.hash.match(/^#([a-z-]+)-(\d+)$/),fra=m?HJUL.findIndex(h=>h.id==
 if(fra>=0&&HJUL[fra].liste[m[2]-1]){vinkel=360-fra*TRIN;$('skive').style.transition='none';$('skive').style.transform='rotate('+vinkel+'deg)';void $('skive').getBoundingClientRect();$('skive').style.transition='';vis(fra,m[2]-1,false)}
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
-<script src="../assets/menu.js?v=3" defer></script>
+<script src="../assets/menu.js?v=4" defer></script>
 </body>
 </html>

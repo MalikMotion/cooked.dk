@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0d4b2a">
 <meta name="robots" content="noindex">
 <title>Siden er rykket ned | Survival Watch</title>
+<script src="/assets/sprog.js?v=1"></script>
 <link rel="stylesheet" href="/assets/side.css">
 <style>
 /* Fejlsiden vises for alle forkerte links, også dybe, så alle stier starter med / */
@@ -45,9 +46,10 @@ a.row:hover{background:var(--yellow)}
  </div>
 </main>
 <footer class="in">Satire lavet til venligt drilleri. <a href="/">Se hele Survival Watch</a></footer>
+<script>sprogSide()</script>
 <script>
 // Kommer i denne rækkefølge, når man trykker på "Hvad skete der?"
-const FORKLARINGER=[
+const FORKLARINGER=tr([
  'Træneren tog den ud i pausen.',
  'Den blev annulleret af VAR. Ingen ved hvorfor.',
  'Den er skadet og ventes tilbage i marts.',
@@ -55,11 +57,11 @@ const FORKLARINGER=[
  'Den mistede bolden på egen banehalvdel.',
  'Den er i en genopbygningsfase.',
  'Dommeren så den ikke. Det gjorde vi heller ikke.',
- 'Den var ellers sikker på at blive oppe.'];
+ 'Den var ellers sikker på at blive oppe.']);
 let n=0;const knap=document.getElementById('flere');
-knap.onclick=()=>{document.getElementById('joke').textContent=FORKLARINGER[n++%FORKLARINGER.length];knap.textContent='En forklaring til'};
+knap.onclick=()=>{document.getElementById('joke').textContent=FORKLARINGER[n++%FORKLARINGER.length];knap.textContent=tr('En forklaring til')};
 </script>
 <script src="/assets/bevaegelse.js" defer></script>
-<script src="/assets/menu.js?v=3" defer></script>
+<script src="/assets/menu.js?v=4" defer></script>
 </body>
 </html>

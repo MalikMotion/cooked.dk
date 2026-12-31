@@ -3,8 +3,8 @@
    og ingen bliver gentaget, før alle har været brugt.
    Intet bliver sendt eller gemt: beskederne findes kun i browseren, til siden lukkes. */
 (()=>{
-const FOERST='Har du prøvet at slukke og tænde igen?';
-const SVAR=[
+const FOERST=tr('Har du prøvet at slukke og tænde igen?');
+const SVAR=tr([
  'Tak for din besked. Vi er midt i en proces og beder dig have tålmodighed.',
  'Du er nummer {plads} i køen. Det er United også.',
  'Jeg stiller dig videre til en kollega. Han holder desværre med Liverpool.',
@@ -20,12 +20,12 @@ const SVAR=[
  'Garantien udløb i 2013.',
  'Vil du vurdere samtalen fra 1 til 5? United fik 0.',
  'Jeg er kun en robot, men det gør faktisk også ondt på mig.'
-];
-const FORSLAG=[
+]);
+const FORSLAG=tr([
  {spm:'Rykker vi ned?',svar:'Nej da. Vi skifter bare til en liga med flere kampe.'},
  {spm:'Hvornår bliver det bedre?',svar:'I 1999. Du er lidt sent på den.'},
  {spm:'Må jeg tale med et menneske?',svar:'Alle vores mennesker er gået hjem. De gik ved 0-2.'}
-];
+]);
 
 const stil=document.createElement('style');
 stil.textContent=`
@@ -75,7 +75,7 @@ lc.innerHTML=`<button class="lc-aabn" type="button" aria-expanded="false"><span 
  <form class="lc-skriv"><input type="text" maxlength="300" placeholder="Skriv dit spørgsmål" aria-label="Skriv dit spørgsmål" autocomplete="off" enterkeyhint="send"><button>Send</button></form>
  <p class="lc-smaat">Satire. Ingen læser med, og intet bliver gemt.</p>
 </section>`;
-document.body.append(lc);
+sprogSide(lc);document.body.append(lc);
 const q=s=>lc.querySelector(s),aabn=q('.lc-aabn'),boks=q('.lc-boks'),log=q('.lc-log'),felt=q('input'),forslag=q('.lc-forslag');
 let koe=[],igang=false,bunke=[],sidste=FOERST,startet=false;
 function naeste(){

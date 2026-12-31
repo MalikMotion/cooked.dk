@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#d5121e">
 <title>Hybrisbeviset | Survival Watch</title>
+<script src="../assets/sprog.js?v=1"></script>
 <meta name="description" content="United vandt. Pump egoet op, og få bevis på, at krisen er afblæst.">
 <meta property="og:title" content="Hybrisbeviset">
 <meta property="og:description" content="United vandt. Pump egoet op, og få bevis på, at krisen er afblæst.">
@@ -96,9 +97,10 @@ h1{font-size:clamp(42px,6.4vw,88px)}
 </main>
 <footer class="in">Satire lavet til venligt drilleri. <a href="../">Se hele Survival Watch</a></footer>
 <div class="toast" id="toast" role="status" hidden></div>
+<script>sprogSide()</script>
 <script>
 // Ret, tilføj eller slet citater her. Rækkefølgen bruges i delte links, så tilføj nye nederst i en liste.
-const TRIN=[
+const TRIN=tr([
  {navn:"Let optimisme",liste:[
   "Hvis man kun tæller sejrene, har vi ikke tabt en eneste kamp.",
   "Det var ikke held. Det var næsten en plan.",
@@ -134,33 +136,33 @@ const TRIN=[
   "Tyngdekraften gælder stadig for United. Men kun på udebane.",
   "Dinosaurerne uddøde, fordi de ikke kunne holde ventetiden ud.",
   "Solen drejer om os nu. Den spurgte selv."]}
-];
-const STIME=["Ubesejret siden sidst","72 timer uden krise","Ustoppelig siden i går","100 % sejre i dag"];
-const CHANCE=["98,4 %","99,8 %","99,9 %","100 % (matematisk sikret)","112 %"];
+]);
+const STIME=tr(["Ubesejret siden sidst","72 timer uden krise","Ustoppelig siden i går","100 % sejre i dag"]);
+const CHANCE=tr(["98,4 %","99,8 %","99,9 %","100 % (matematisk sikret)","112 %"]);
 const $=id=>document.getElementById(id),STR=[.3,.46,.62,.78,.92,1.06];
-let valgt=null,niveau=0,billede=null,fakta='Det var én kamp.';
+let valgt=null,niveau=0,billede=null,fakta=tr('Det var én kamp.');
 const sidst={};let stime='';
 // Navnet bliver i browseren og på billedet. Det kommer ikke med i linket.
-const overskrift=()=>{const n=$('navn').value.trim()||'United-fanen',o=$('mod').value.trim();return o?n+' afblæser krisen efter sejr over '+o:'Guldfest-tilladelse til '+n};
+const overskrift=()=>{const n=$('navn').value.trim()||tr('United-fanen'),o=$('mod').value.trim();return o?tr('{n} afblæser krisen efter sejr over {o}',{n,o}):tr('Guldfest-tilladelse til {n}',{n})};
 const link=()=>location.origin+location.pathname+location.hash;
 const skala=n=>$('bal').style.transform='scale('+STR[n]+')';
 
 function vis(i,j){
  valgt=[i,j];niveau=i+1;sidst[i]=j;
- $('trin').textContent=TRIN[i].navn;$('nr').textContent='Trin '+niveau+' af 5';
+ $('trin').textContent=TRIN[i].navn;$('nr').textContent=tr('Trin {n} af 5',{n:niveau});
  $('maaler').innerHTML=TRIN.map((_,k)=>'<i'+(k<i?' class="on"':k===i?' class="on ny"':'')+'></i>').join('');
  $('tekst').textContent=TRIN[i].liste[j];$('hvem').textContent=overskrift();
  stime=STIME[(i+j)%STIME.length];$('stime').textContent=stime;$('chance').textContent=CHANCE[i];
  $('hoved').hidden=$('jord').hidden=true;$('svar').hidden=false;
  $('ballon').classList.remove('bang');$('ballon').classList.toggle('t5',niveau===5);skala(niveau);
- $('pump').textContent=niveau===5?'Pump alligevel':'Pump mere';
+ $('pump').textContent=tr(niveau===5?'Pump alligevel':'Pump mere');
  history.replaceState(null,'','#'+niveau+'-'+(j+1));
  billede=null;const v=valgt;tegn().then(b=>{if(v===valgt)billede=b});
 }
 function brag(){
  niveau=0;valgt=null;$('svar').hidden=true;$('jord').hidden=false;$('fakta').textContent=fakta;
- $('ballon').classList.remove('t5');$('ballon').classList.add('bang');skala(0);$('pump').textContent='Pump forfra';
- history.replaceState(null,'',location.pathname);
+ $('ballon').classList.remove('t5');$('ballon').classList.add('bang');skala(0);$('pump').textContent=tr('Pump forfra');
+ history.replaceState(null,'',location.pathname+location.search);
 }
 // Kortet og knappen glider fra den gamle størrelse til den nye, og knappen følger med ned
 const ROLIG=matchMedia('(prefers-reduced-motion:reduce)'),kort=document.querySelector('.kort');
@@ -197,10 +199,10 @@ async function tegn(){
  x.fillStyle='#ffd21f';x.fill(new Path2D('M260 466C120 400 40 310 40 208 40 88 136 4 260 4S480 88 480 208C480 310 400 400 260 466Z'));
  x.lineCap='round';x.lineWidth=20;x.strokeStyle='#1b0508';x.stroke(new Path2D('M196 130V166M324 130V166M176 216Q260 296 344 216'));x.restore();
  x.fillStyle='#fff';x.beginPath();x.roundRect(80,470,920,690,36);x.fill();
- x.fillStyle='#fff';x.font='900 60px Archivo';x.fillText('Krisen er',80,130);x.fillText('afblæst!',80,194);
+ x.fillStyle='#fff';x.font='900 60px Archivo';x.fillText(tr('Krisen er'),80,130);x.fillText(tr('afblæst!'),80,194);
  x.fillStyle='#1b0508';x.font='750 34px Archivo';
  const linje=(a,b,y)=>{x.textAlign='left';x.fillText(a,140,y);x.textAlign='right';x.fillText(b,940,y);x.textAlign='left'};
- linje(TRIN[i].navn,'Trin '+(i+1)+' af 5',560);linje('Aktuel stime',stime,998);linje('Guldchance',CHANCE[i],1050);linje('Gælder til','næste kamp',1102);
+ linje(TRIN[i].navn,tr('Trin {n} af 5',{n:i+1}),560);linje(tr('Aktuel stime'),stime,998);linje(tr('Guldchance'),CHANCE[i],1050);linje(tr('Gælder til'),tr('næste kamp'),1102);
  x.font='850 34px Archivo';const hl=[''];for(const o of overskrift().split(' ')){const p=(hl.at(-1)+' '+o).trim();if(x.measureText(p).width<=800)hl[hl.length-1]=p;else hl.push(o)}
  hl.slice(0,2).forEach((t,k)=>x.fillText(t,140,664+k*42));
  for(let k=0;k<5;k++){x.fillStyle=k<=i?'#d5121e':'#ead9da';x.fillRect(140+k*162,586,152,20)}
@@ -209,7 +211,7 @@ async function tegn(){
   for(const o of TRIN[i].liste[j].split(' ')){const p=(l.at(-1)+' '+o).trim();if(x.measureText(p).width<=800)l[l.length-1]=p;else l.push(o)}
  }while(l.length*st*1.08>215);
  const y0=834-l.length*st*1.08/2+st*.8;l.forEach((t,k)=>x.fillText(t,140,y0+k*st*1.08));
- x.fillStyle='#fff';x.font='900 46px Archivo';x.fillText('Få dit eget bevis på cooked.dk',80,1262);
+ x.fillStyle='#fff';x.font='900 46px Archivo';x.fillText(tr('Få dit eget bevis på cooked.dk'),80,1262);
  return new Promise(r=>c.toBlob(r,'image/png'));
 }
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
@@ -220,8 +222,8 @@ async function send(){
   try{await navigator.share(d)}catch(e){if(e.name!=='AbortError')kopier(tekst)}
  }else kopier(tekst);
 }
-async function kopier(t){try{await navigator.clipboard.writeText(t+' '+link());toast('Citat og link er kopieret.')}catch(e){prompt('Kopiér teksten:',t+' '+link())}}
-async function gem(){const b=billede||await tegn(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hybrisbevis.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Billedet er gemt.')}
+async function kopier(t){try{await navigator.clipboard.writeText(t+' '+link());toast(tr('Citat og link er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),t+' '+link())}}
+async function gem(){const b=billede||await tegn(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hybrisbevis.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(tr('Billedet er gemt.'))}
 
 
 $('pump').onclick=$('ballon').onclick=pump;$('send').onclick=send;$('gem').onclick=gem;
@@ -229,17 +231,17 @@ $('pump').onclick=$('ballon').onclick=pump;$('send').onclick=send;$('gem').oncli
 // Resultat, næste modstander og placering kommer fra stilling.json. Uden den virker alt andet stadig.
 async function hent(){
  try{
-  const d=await(await fetch('../stilling.json?t='+Date.now(),{cache:'no-store'})).json(),k=d.kampe,s=k&&k.seneste,TZ={timeZone:'Europe/Copenhagen'};
+  const d=await(await fetch('../stilling.json?t='+Date.now(),{cache:'no-store'})).json(),k=d.kampe,s=k&&k.seneste,TZ=TIDSZONE;
   const v=k&&(k.sejr||(s&&s.for>s.imod?s:null));
   if(v){
-   const dato=new Date(v.start).toLocaleDateString('da-DK',{day:'numeric',month:'long',...TZ});
-   $('intro').textContent=(s&&v.start===s.start?'United slog '+v.modstander+' '+v.for+'-'+v.imod:'Seneste sejr: '+v.for+'-'+v.imod+' over '+v.modstander+' den '+dato)+'. Pump egoet op, og få dit officielle hybrisbevis. Det bliver vildere for hvert pump.';
+   const dato=new Date(v.start).toLocaleDateString(SPROGKODE,{day:'numeric',month:'long',...TZ});
+   $('intro').textContent=tr(s&&v.start===s.start?'United slog {m} {s}.':'Seneste sejr: {s} over {m} den {dato}.',{m:v.modstander,s:v.for+'-'+v.imod,dato})+' '+tr('Pump egoet op, og få dit officielle hybrisbevis. Det bliver vildere for hvert pump.');
    if(!$('mod').value)$('mod').value=v.modstander;
   }
-  const u=d.hold.find(h=>h.united),n=k&&k.naeste.find(x=>Date.parse(x.start)>Date.now()),dele=['Det var én kamp.'];
+  const u=d.hold.find(h=>h.united),n=k&&k.naeste.find(x=>Date.parse(x.start)>Date.now()),dele=[tr('Det var én kamp.')];
   // Vis kun placeringen, hvis tabellen er hentet efter den seneste kamp
-  if(s&&Date.parse(d.tjekket)>Date.parse(s.start)+2*36e5)dele.push('United er nr. '+u.plads+' med '+u.point+' point.');
-  if(n)dele.push('Næste gang venter '+n.modstander+', '+new Date(n.start).toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long',...TZ})+'.');
+  if(s&&Date.parse(d.tjekket)>Date.parse(s.start)+2*36e5)dele.push(tr('United er nr. {n} med {p} point.',{n:u.plads,p:u.point}));
+  if(n)dele.push(tr('Næste gang venter {m},',{m:n.modstander})+' '+new Date(n.start).toLocaleDateString(SPROGKODE,{weekday:'long',day:'numeric',month:'long',...TZ})+'.');
   fakta=dele.join(' ');if(!$('jord').hidden)$('fakta').textContent=fakta;
  }catch(e){}
 }
@@ -249,6 +251,6 @@ const m=location.hash.match(/^#([1-5])-(\d+)$/);
 if(m&&TRIN[m[1]-1].liste[m[2]-1])vis(m[1]-1,m[2]-1);
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
-<script src="../assets/menu.js?v=3" defer></script>
+<script src="../assets/menu.js?v=4" defer></script>
 </body>
 </html>

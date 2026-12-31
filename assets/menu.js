@@ -2,8 +2,8 @@
    Teksterne står i PUNKTER og SKAB. Et punkt er [navn, link]. SKAB er det, der står, når man trykker på Trofæskabet.
    #test, #guide, #rute, #krammer og #chat åbner boksene på forsiden. */
 (()=>{
-const TITEL='Hvor gør det ondt?';
-const PUNKTER=[
+const TITEL=tr('Hvor gør det ondt?');
+const PUNKTER=tr([
  ['Forsiden','#top'],
  ['Undskyldnings\u00adgeneratoren','undskyldning/'],
  ['Fornægtelses\u00adtesten','#test'],
@@ -14,8 +14,8 @@ const PUNKTER=[
  ['Find vej til næste sæson','#rute'],
  ['Send en krammer','#krammer'],
  ['Hybris\u00adbeviset','hybris/'],
- ['Sidekort','sidekort/']];
-const SKAB=['Trofæskabet','Lukket for rengøring.','Stadig lukket.','Der er kun støv herinde.','Støvet vil være alene.','Okay. Og en kop kaffe.'];
+ ['Sidekort','sidekort/']]);
+const SKAB=tr(['Trofæskabet','Lukket for rengøring.','Stadig lukket.','Der er kun støv herinde.','Støvet vil være alene.','Okay. Og en kop kaffe.']);
 const STEDER=['top','kamp','stilling','pointgraf','mester','numbers','chat']; // steder på forsiden, man kan linke til
 const BOKSE={test:'denial',guide:'survival',rute:'route',krammer:'hug'};
 
@@ -28,8 +28,14 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .mn-knap i:after{content:"";position:absolute;inset:4px 0 auto;height:3px;background:currentColor;transition:transform .2s}
 .mn-knap:hover i:after{transform:scaleX(.5)}
 .mn-fast{position:fixed;z-index:19;top:16px;right:max(var(--gut),calc((100vw - 1240px)/2 + var(--gut)))}
+.mn-hoejre{flex:none;display:flex;align-items:center;gap:14px}
+.mn-sprog{display:flex;border-radius:12px;background:#fff;box-shadow:0 0 0 4px #1b0508;overflow:hidden}
+.mn-sprog a{display:grid;place-items:center;min-width:48px;padding:12px 10px;box-sizing:border-box;font:850 18px/1.2 Archivo,Arial,sans-serif;color:#1b0508;text-decoration:none;transition:background .15s}
+.mn-sprog a:hover{background:#ffd21f}
+.mn-sprog [aria-current],.mn-sprog [aria-current]:hover{background:#1b0508;color:#fff;cursor:default}
+.mn-sprog a:focus-visible{outline:4px solid #d5121e;outline-offset:-4px}
 .mn-top .back{display:none}
-.hero .mn-top{text-align:left;padding-right:calc(var(--gut) + 134px)}
+.hero .mn-top{text-align:left;padding-right:calc(var(--gut) + 252px)}
 .mn{position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding:20px clamp(20px,5vw,32px) 28px;background:#fff;color:#1b0508;font:850 21px/1.2 Archivo,Arial,sans-serif;overflow-y:auto;overscroll-behavior:contain}
 .mn::backdrop{background:rgba(27,5,8,.6)}
 .mn-hoved{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
@@ -41,23 +47,34 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .mn [aria-current]{color:#d5121e}
 @media(hover:hover){.mn li>:hover{color:#d5121e}}
 .mn :focus-visible{outline:4px solid #1b0508;outline-offset:2px;border-radius:4px}
-@media(max-width:640px){.mn-knap{padding:11px 15px;font-size:17px}}
+@media(max-width:640px){.mn-knap{padding:11px 15px;font-size:17px}.mn-hoejre{gap:12px}.mn-sprog a{padding:11px 9px;font-size:17px}.mn-sprog [aria-current]{display:none}.hero .mn-top{padding-right:calc(var(--gut) + 186px)}}
+@media(max-width:360px){.hero .mn-top{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){.mn[open]{animation:mn-ind .24s cubic-bezier(.2,.8,.3,1)}.mn[open]::backdrop{animation:mn-toning .24s}}
 @keyframes mn-ind{from{transform:translateX(60px);opacity:0}}
 @keyframes mn-toning{from{opacity:0}}
 </style>`);
 
 const knap=document.createElement('button');
-knap.type='button';knap.className='mn-knap'+(forside?' mn-fast':'');knap.setAttribute('aria-haspopup','dialog');
+knap.type='button';knap.className='mn-knap';knap.setAttribute('aria-haspopup','dialog');
 knap.innerHTML='<i aria-hidden="true"></i>Menu';
-top.classList.add('mn-top');(forside?document.body:top).append(knap);
+// Sprogvælgeren ved siden af menuknappen. Selve valget sker i sprog.js
+const vaelger=document.createElement('nav');vaelger.className='mn-sprog';vaelger.setAttribute('aria-label',ENGELSK?'Language':'Sprog');
+for(const [kode,navn,kort] of [['da','Dansk','DA'],['en','English','EN']]){
+ const a=document.createElement('a');a.hreflang=a.lang=kode;a.textContent=kort;a.setAttribute('aria-label',navn);
+ if((kode==='en')===ENGELSK)a.setAttribute('aria-current','true');
+ const adresse=()=>{const u=new URL(location.href);u.searchParams.set('lang',kode);return u.href};a.href=adresse();
+ a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey){a.href=adresse();return}e.preventDefault();if(!a.hasAttribute('aria-current')){const ny=adresse();location.href=ny}};
+ vaelger.append(a);
+}
+const hoejre=document.createElement('div');hoejre.className='mn-hoejre'+(forside?' mn-fast':'');hoejre.append(vaelger,knap);
+top.classList.add('mn-top');(forside?document.body:top).append(hoejre);
 
 const punkt=([navn,link])=>{
  const url=new URL(link==='#top'?'./':link,rod),her=!forside&&url.pathname===location.pathname&&!url.hash;
  return `<li><a href="${forside&&link[0]==='#'?link:url.href}"${her?' aria-current="page"':''}>${navn}</a></li>`};
 const d=document.createElement('dialog');
 d.className='mn';d.setAttribute('aria-labelledby','mnT');
-d.innerHTML=`<div class="mn-hoved"><h2 id="mnT" tabindex="-1" autofocus>${TITEL}</h2><button type="button" class="mn-luk" aria-label="Luk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2 18 18M18 2 2 18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div>
+d.innerHTML=`<div class="mn-hoved"><h2 id="mnT" tabindex="-1" autofocus>${TITEL}</h2><button type="button" class="mn-luk" aria-label="${tr('Luk')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2 18 18M18 2 2 18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div>
 <ul>${PUNKTER.map(punkt).join('')}<li><button type="button" class="mn-skab" aria-live="polite">${SKAB[0]}</button></li></ul>`;
 document.body.append(d);
 const ro=matchMedia('(prefers-reduced-motion:reduce)');

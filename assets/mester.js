@@ -2,7 +2,7 @@
    Den viger for musen og hopper væk, når man trykker. Rammer man den alligevel, tæller det ikke. */
 (()=>{
 // Linjen under knapperne: en ny for hvert forsøg, i denne rækkefølge. Bagefter kommer de blandet. {n} = antal forsøg
-const DRILLERI=[
+const DRILLERI=tr([
  'Den nåede væk.',
  'Ligesom titlen.',
  'Tæt på. Det siger United også.',
@@ -33,9 +33,9 @@ const DRILLERI=[
  'Taktikken er den samme som sidst. Resultatet er også.',
  'Vi beundrer din tro. Vi deler den ikke.',
  '{n} forsøg. Vi har ringet til din familie.'
-];
-const SVAR='Korrekt.',FOERSTE='Og du tøvede ikke engang.',EFTER='Du prøvede kun at svare ja {n} gange først.',EN='Du prøvede kun at svare ja én gang først.';
-const DEL='Bliver United mestre i år? Prøv at trykke på "Ja".';
+]);
+const SVAR=tr('Korrekt.'),FOERSTE=tr('Og du tøvede ikke engang.'),EFTER=tr('Du prøvede kun at svare ja {n} gange først.'),EN_GANG=tr('Du prøvede kun at svare ja én gang først.');
+const DEL=tr('Bliver United mestre i år? Prøv at trykke på "Ja".');
 
 const $=id=>document.getElementById(id),bane=$('mBane'),ja=$('mJa'),nej=$('mNej');let n=0,x=0,y=0,sidst=0;
 const sted=()=>{ja.style.transform='translate('+x+'px,'+y+'px)'};
@@ -72,10 +72,10 @@ addEventListener('pointermove',e=>{if(e.pointerType==='touch'||bane.hidden)retur
 bane.addEventListener('pointerdown',e=>{if(e.target.closest('#mNej'))return;const p=punkt(e);if(e.target===ja||afstand(...p)<24)forsoeg(...p)});
 // Tastatur og skærmlæsere kan heller ikke
 ja.addEventListener('click',e=>{if(e.detail&&performance.now()-sidst<900)return;sidst=0;forsoeg(x+ja.offsetWidth/2,y+ja.offsetHeight/2)});
-nej.onclick=()=>{bane.hidden=$('mTekst').hidden=true;$('mSvar').hidden=false;$('mUnder').textContent=n>1?EFTER.replace('{n}',n):n?EN:FOERSTE;$('mIgen').focus({preventScroll:true})};
+nej.onclick=()=>{bane.hidden=$('mTekst').hidden=true;$('mSvar').hidden=false;$('mUnder').textContent=n>1?EFTER.replace('{n}',n):n?EN_GANG:FOERSTE;$('mIgen').focus({preventScroll:true})};
 $('mIgen').onclick=()=>{n=0;bunke=[];$('mSvar').hidden=true;bane.hidden=$('mTekst').hidden=false;$('mTekst').textContent='';plan();nej.focus({preventScroll:true})};
 $('mDel').onclick=async()=>{const url=location.origin+location.pathname+'#mester';
- if(navigator.share){try{await navigator.share({text:DEL,url})}catch(e){}}else try{await navigator.clipboard.writeText(DEL+' '+url);toast('Teksten er kopieret.')}catch(e){prompt('Kopiér teksten:',DEL+' '+url)}};
+ if(navigator.share){try{await navigator.share({text:DEL,url})}catch(e){}}else try{await navigator.clipboard.writeText(DEL+' '+url);toast(tr('Teksten er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),DEL+' '+url)}};
 $('mKorrekt').textContent=SVAR;
 let bredde=0;new ResizeObserver(()=>{if(bane.clientWidth&&bane.clientWidth!==bredde){bredde=bane.clientWidth;plan()}}).observe(bane);
 })();

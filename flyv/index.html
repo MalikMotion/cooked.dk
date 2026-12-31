@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Flyv fra ansvaret | Survival Watch</title>
+<script src="../assets/sprog.js?v=1"></script>
 <meta name="description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
 <meta property="og:title" content="Flyv fra ansvaret">
 <meta property="og:description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
@@ -55,20 +56,21 @@ footer{padding-block:28px}
 </main>
 <footer class="in">Satire lavet til venligt drilleri. Prøv også <a href="../spil/">Hold United oppe</a> eller <a href="../undskyldning/">undskyldningshjulet</a>.</footer>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="../assets/undskyldninger.js"></script>
+<script>sprogSide()</script>
+<script src="../assets/undskyldninger.js?v=2"></script>
 <script>
 // Kommentar til resultatet: den første linje, hvor man har højst så mange point. {p} = point
-const DOMME=[
+const DOMME=tr([
  [0,'Du nåede ikke forbi en eneste undskyldning. Du er klar til pressemødet.'],
  [1,'Du slap forbi 1 undskyldning.'],
  [9,'Du slap forbi {p} undskyldninger.'],
  [19,'Du slap forbi {p} undskyldninger. Bestyrelsen er imponeret.'],
  [1e9,'Du slap forbi {p} undskyldninger. Så langt har ingen træner fløjet.']
-];
+]);
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),bane=$('bane');
 let W=0,H=0,r=22,tilstand='start',point=0,bedst=0,sidst=0,ryst=0,mure=[],bunke=[],b={x:0,y:0,vy:0},navn='',tid=0;
 const m=location.hash.match(/^#(\d{1,4})$/),ven=m?+m[1]:null;
-if(ven!==null)$('regler').textContent='Din ven klarede '+ven+'. Tryk for at flyve op. Hver mur er en undskyldning. Rammer du den, er det din.';
+if(ven!==null)$('regler').textContent=tr('Din ven klarede {n}. Tryk for at flyve op. Hver mur er en undskyldning. Rammer du den, er det din.',{n:ven});
 
 const fart=()=>H*(.36+Math.min(point,40)*.003),hul=()=>H*(.37-Math.min(point,30)*.003),bredde=()=>Math.max(56,Math.min(84,H*.13)),afstand=()=>H*.82;
 function maal(){
@@ -94,11 +96,11 @@ function start(){
 const flap=()=>{b.vy=-H*.74};
 function taber(q){
  tilstand='falder';ryst=.3;b.vy=Math.min(b.vy,-H*.3);bedst=Math.max(bedst,point);
- navn=q?(q.k.navn==='VAR'?'VAR':q.k.navn.toLowerCase()):'bunden';
- $('ramte').textContent='Du ramte '+navn+'.';$('fork').textContent=q?q.t:'Det har klubben også prøvet.';
+ navn=q?(q.k.navn==='VAR'?'VAR':q.k.navn.toLowerCase()):tr('bunden');
+ $('ramte').textContent=tr('Du ramte {navn}.',{navn});$('fork').textContent=q?q.t:tr('Det har klubben også prøvet.');
  const s=[DOMME.find(d=>point<=d[0])[1].replace('{p}',point)];
- if(ven!==null)s.push(point>ven?'Din ven klarede kun '+ven+'.':point===ven?'Præcis lige så mange som din ven.':'Din ven klarede '+ven+'.');
- if(bedst>point)s.push('Dit bedste indtil nu er '+bedst+'.');
+ if(ven!==null)s.push(point>ven?tr('Din ven klarede kun {n}.',{n:ven}):point===ven?tr('Præcis lige så mange som din ven.'):tr('Din ven klarede {n}.',{n:ven}));
+ if(bedst>point)s.push(tr('Dit bedste indtil nu er {n}.',{n:bedst}));
  $('sml').textContent=s.join(' ');
  setTimeout(()=>{tilstand='slut';$('slut').hidden=false;$('igen').focus({preventScroll:true})},750);
 }
@@ -141,11 +143,11 @@ c.addEventListener('pointerdown',e=>{e.preventDefault();if(tilstand==='spiller')
 c.addEventListener('keydown',e=>{if([' ','Enter','ArrowUp'].includes(e.key)){e.preventDefault();if(!e.repeat&&tilstand==='spiller')flap()}});
 $('spil').onclick=$('igen').onclick=start;
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
-$('udfordr').onclick=async()=>{const t='Jeg slap forbi '+point+(point===1?' undskyldning':' undskyldninger')+', før jeg ramte '+navn+'. Kan du slå det? '+location.origin+location.pathname+'#'+point;
- if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast('Udfordringen er kopieret.')}catch(e){prompt('Kopiér teksten:',t)}};
+$('udfordr').onclick=async()=>{const t=tr(point===1?'Jeg slap forbi {n} undskyldning, før jeg ramte {navn}. Kan du slå det?':'Jeg slap forbi {n} undskyldninger, før jeg ramte {navn}. Kan du slå det?',{n:point,navn})+' '+location.origin+location.pathname+'#'+point;
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast(tr('Udfordringen er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),t)}};
 new ResizeObserver(maal).observe(bane);maal();document.fonts.load('900 24px Archivo');requestAnimationFrame(loekke);
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
-<script src="../assets/menu.js?v=3" defer></script>
+<script src="../assets/menu.js?v=4" defer></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 /* Tudekiks-boksen. Siden sætter ingen cookies, og boksen gemmer heller ikke, hvad man svarer.
    Den vises, når man kommer til forsiden udefra, men ikke når man går tilbage fra en underside. */
 (()=>{
-const TITEL='Denne side bruger ikke cookies.',TEKST='Kun tudekiks. Vil du fortsætte?';
-const SVAR=[
+const TITEL=tr('Denne side bruger ikke cookies.'),TEKST=tr('Kun tudekiks. Vil du fortsætte?');
+const SVAR=tr([
  {knap:'Ja, giv mig en tudekiks',svar:'Værsgo. Den er lidt blød af tårer.',kiks:1},
  {knap:'Nej, jeg holder med United',svar:'Så får du to.',kiks:2}
-];
+]);
 let indefra=false;try{indefra=new URL(document.referrer).host===location.host}catch(e){}
 if(indefra||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
 const KIKS='<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ffd21f"><circle cx="50" cy="50" r="42"/>'+Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return '<circle cx="'+(50+41*Math.cos(a)).toFixed(1)+'" cy="'+(50+41*Math.sin(a)).toFixed(1)+'" r="8"/>'}).join('')+'</g><g fill="#1b0508"><circle cx="50" cy="20" r="3.5"/><circle cx="24" cy="32" r="3.5"/><circle cx="76" cy="32" r="3.5"/><circle cx="50" cy="83" r="3.5"/></g><path d="M36 42V52M64 42V52M36 72Q50 58 64 72" fill="none" stroke="#1b0508" stroke-width="7" stroke-linecap="round"/><path class="tk-taare" fill="#fff" stroke="#1b0508" stroke-width="3" d="M70 56Q80 68 70 73 60 68 70 56Z"/></svg>';
@@ -28,7 +28,7 @@ stil.textContent=`
 @media(max-width:500px){.tk{left:12px;bottom:12px;padding:18px;gap:14px}.tk svg{width:70px;height:70px}.tk b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.tk,.tk *{animation:none!important}}`;
 document.head.append(stil);
-const tk=document.createElement('section');tk.className='tk';tk.setAttribute('aria-label','Tudekiks');
+const tk=document.createElement('section');tk.className='tk';tk.setAttribute('aria-label',tr('Tudekiks'));
 tk.innerHTML='<div class="tk-k">'+KIKS+'</div><div aria-live="polite"><b></b><p></p></div><div class="tk-v"></div>';
 const b=tk.querySelector('b'),p=tk.querySelector('p'),v=tk.querySelector('.tk-v');b.textContent=TITEL;p.textContent=TEKST;
 const luk=()=>{tk.remove();document.documentElement.classList.remove('tk-aaben')};

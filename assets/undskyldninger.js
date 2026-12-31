@@ -1,6 +1,6 @@
 // Bruges af både undskyldningshjulet og spillet /flyv/.
 // Ret, tilføj eller slet undskyldninger her. Rækkefølgen bruges i delte links, så tilføj nye nederst i en liste.
-const HJUL=[
+const HJUL=tr([
  {navn:"Dommeren",id:"dommeren",farve:"#d5121e",tekst:"#fff",liste:[
   "Dommeren dømte efter reglerne. Det var vi slet ikke forberedt på.",
   "Dommeren så kun det, der faktisk skete.",
@@ -57,4 +57,4 @@ const HJUL=[
   "De ville det mere. Vi ville hjem.",
   "Det var en taktisk sejr for dem. De scorede flest mål.",
   "De havde øvet sig. Det synes vi ikke, man skal."]}
-];
+]);
