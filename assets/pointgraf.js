@@ -1,7 +1,7 @@
 /* Pointgrafen på forsiden: Uniteds point kamp for kamp mod ét point pr. kamp, som ender på 38.
    Får tallene fra stilling.json (saeson.forloeb) via pointgraf(saeson). */
 (()=>{
-const TITEL='Kampen mod de 38';
+const TITEL='Kampen mod de 38 point';
 const BAG='{n} point bagud.',PAA='Præcis på kursen.',FORAN='{n} point foran kursen.',NAAET='De nåede det. Øv.';
 const boks=document.getElementById('pointgraf');
 const stil=document.createElement('style');
