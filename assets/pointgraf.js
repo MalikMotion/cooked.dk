@@ -65,7 +65,7 @@ function vaelg(i){
  if(!X)return;
  i=Math.max(1,Math.min(L.length-1,i));valgt=i;const q=L[i],d=q.p-i;
  boks.querySelector('#pgPunkt').setAttribute('transform','translate('+X(i)+' '+Y(q.p)+')');
- const t=boks.querySelector('#pgTal');t.textContent=(W<520?'':'United: ')+q.p;
+ const t=boks.querySelector('#pgTal');t.textContent=q.p+' point';
  // Tallet står under linjen, når United er bagud, og over, når de er foran
  const under=d<=0&&Y(q.p)<Y(0)-44;t.setAttribute('x',X(i)+(under?14:-14));t.setAttribute('y',Y(q.p)+(under?26:-16));t.setAttribute('text-anchor',under||X(i)<130?'start':'end');
  const r=boks.querySelector('input');r.value=i;
