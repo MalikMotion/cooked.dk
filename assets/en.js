@@ -765,4 +765,14 @@ const EN={
 "Nedtælling, afstemning, tabel, pointgraf og alle kortene":"Countdown, poll, table, points chart and all the cards",
 "Linket nederst på alle sider":"The link at the bottom of every page",
 "Den ligger øverst til højre på alle sider og går direkte til forsiden, afstemningen, boksene, dette kort og siderne med sjov. Live chatten skal man selv finde på forsiden, og Privatliv ligger nederst på siderne. Ved siden af menuen kan man skifte mellem dansk og engelsk.":"It's at the top right of every page and goes straight to the front page, the poll, the boxes, this map and the fun pages. You have to find the live chat on the front page yourself, and Privacy is at the bottom of the pages. Next to the menu you can switch between Danish and English.",
-"I Flyv fra ansvaret kan man også bruge en undskyldning og fortsætte, tre gange om dagen. Bagefter kan man skrive sig på top 10, hvor United også er med.":"In Fly from Blame you can also use an excuse and carry on, three times a day. Afterwards you can add yourself to the top 10, where United are listed too."};
+"I Flyv fra ansvaret kan man også bruge en undskyldning og fortsætte, tre gange om dagen. Bagefter kan man skrive sig på top 10, hvor United også er med.":"In Fly from Blame you can also use an excuse and carry on, three times a day. Afterwards you can add yourself to the top 10, where United are listed too.",
+"Kort over England og Wales med udebanerne":"Map of England and Wales with the away grounds",
+"ENGLAND":"ENGLAND",
+"WALES":"WALES",
+"Irske Hav":"Irish Sea",
+"Nordsøen":"North Sea",
+"Europa er den vej":"Europe is that way",
+"Næste stop":"Next stop",
+"Kør hjem og græd":"Drive home and cry",
+"Tryk på en by, eller tag bussen. Afstanden er i luftlinje fra Old Trafford. Satire, ikke en forudsigelse.":"Tap a town, or take the bus. Distances are as the crow flies from Old Trafford. Satire, not a prediction.",
+"Rykker United ned, skal de på udebane her næste sæson.":"If United go down, these are next season's away trips."};
