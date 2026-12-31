@@ -2,7 +2,7 @@ name: Opdater stilling
 
 on:
   schedule:
-    - cron: "17 * * * *" # hver time, 17 minutter over
+    - cron: "7,22,37,52 * * * *" # fire forsøg i timen, fordi GitHub springer mange planlagte kørsler over
   push:
     branches: [main]
   workflow_dispatch: # knappen "Run workflow"
