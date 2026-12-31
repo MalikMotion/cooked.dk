@@ -21,6 +21,11 @@ h1{font-size:clamp(34px,7.4vw,88px)}
 .graf{position:relative;margin-top:28px}
 .soejler{display:flex;align-items:flex-end;gap:clamp(1px,.35vw,5px);height:clamp(130px,20vw,210px)}
 .soejler i{flex:1;background:var(--surface);border-radius:3px 3px 0 0;min-width:0}
+.valg{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.valg button{font:inherit;font-weight:800;font-size:17px;line-height:1;padding:14px 16px;border:0;border-radius:10px;background:#14663a;color:#fff;cursor:pointer}
+.valg button:hover{background:#1b7a47}.valg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.valg [hidden]{display:none}
+.soejler i.tom{opacity:.35}
 .soejler i.valgt{background:var(--yellow)}
 .soejler i.nu{background:var(--red);margin-left:clamp(5px,1.2vw,16px);flex:1.6}
 .graf{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.graf.drag{cursor:grabbing}
@@ -32,6 +37,7 @@ h1{font-size:clamp(34px,7.4vw,88px)}
 .bold svg{display:block;width:100%;height:100%;transform:rotate(var(--r,0rad))}
 .graf:has(input:focus-visible) .bold{outline:4px solid var(--yellow);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.bold,.bold svg{transition:transform .35s cubic-bezier(.2,.8,.3,1)}.bane i{transition:width .35s cubic-bezier(.2,.8,.3,1)}
+.soejler i{transition:height .4s cubic-bezier(.2,.8,.3,1)}
 .drag .bold,.drag .bold svg,.drag .bane i{transition:none}}
 .akse{display:flex;justify-content:space-between;font-size:16px;font-weight:750;margin-top:6px;color:#cfe8d5}
 .kort{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vw,16px);margin-top:26px}
@@ -39,10 +45,14 @@ h1{font-size:clamp(34px,7.4vw,88px)}
 .kort>div:last-child{background:var(--red);color:#fff}
 .kort span{display:block;font-weight:850;font-size:clamp(17px,2.2vw,24px);line-height:1.2}
 .kort b{display:block;font-weight:900;font-stretch:118%;font-size:clamp(78px,17vw,200px);line-height:.85;letter-spacing:-.06em;margin:16px 0 14px;font-variant-numeric:tabular-nums}
+.kort.lang b{font-size:clamp(44px,13.6vw,170px)}
 .dom{display:grid;grid-template-columns:1.2fr 1fr;gap:20px clamp(28px,5vw,72px);margin-top:32px;align-items:start}
 #forskel{font-weight:900;font-stretch:112%;font-size:clamp(28px,4.2vw,50px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 #slutning{font-weight:850;font-size:20px;line-height:1.35}
 #joke{margin-top:10px;font-size:20px;line-height:1.4}
+.straffe{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);background:#082a18;border-radius:20px;padding:clamp(18px,2.6vw,28px) clamp(18px,3vw,32px);margin-top:32px;font-size:20px;line-height:1.35}
+.straffe[hidden]{display:none}.straffe b{font-weight:900;font-stretch:118%;font-size:clamp(64px,8vw,96px);line-height:.8;letter-spacing:-.05em;color:var(--yellow)}
+.straffe p{max-width:34em}.straffe strong{display:block;font-weight:850}
 .acts{margin-top:28px}
 .acts .btn{background:var(--yellow);color:var(--ink)}.acts .btn:hover{background:#fff}
 .acts .btn.white{background:#fff}.acts .btn.white:hover{background:#fff4c4}
@@ -55,14 +65,16 @@ h1{font-size:clamp(34px,7.4vw,88px)}
  <div class="in">
   <h1>Dengang-maskinen</h1>
   <p class="intro">Træk i bolden, og rejs tilbage.</p>
+  <div class="valg" id="valg" role="group" aria-label="Vælg tal"></div>
   <div class="graf" id="graf"><div class="soejler" id="soejler" aria-hidden="true"></div><div class="bane" id="bane" aria-hidden="true"><i></i><span class="bold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><path d="M50.0 33.0 66.2 44.7 60.0 63.8 40.0 63.8 33.8 44.7Z" fill="#1b0508"/><path d="M50.0 33.0L50.0 17.0M66.2 44.7L81.4 39.8M60.0 63.8L69.4 76.7M40.0 63.8L30.6 76.7M33.8 44.7L18.6 39.8" stroke="#1b0508" stroke-width="5"/><path d="M50.0 17.0 60.7 12.5 63.4 6.0 50.0 4.0 36.6 6.0 39.3 12.5ZM81.4 39.8 89.0 48.6 96.0 49.2 93.7 35.8 87.7 23.6 82.3 28.2ZM69.4 76.7 63.3 86.6 65.0 93.5 77.0 87.2 86.7 77.7 80.7 74.0ZM30.6 76.7 19.3 74.0 13.3 77.7 23.0 87.2 35.0 93.5 36.7 86.6ZM18.6 39.8 17.7 28.2 12.3 23.6 6.3 35.8 4.0 49.2 11.0 48.6Z" fill="#1b0508"/><circle cx="50" cy="50" r="46" fill="none" stroke="#1b0508" stroke-width="7"/></svg></span></div><input type="range" id="aar" min="0" step="1" aria-label="Sæson"></div>
   <div class="akse" aria-hidden="true"><span id="foerst"></span><span>Nu</span></div>
-  <div class="kort"><div><span id="saeson"></span><b id="dp"></b><span class="efter"></span></div><div><span id="nuS">I dag</span><b id="np"></b><span class="efter"></span></div></div>
+  <div class="kort"><div><span id="saeson"></span><b id="dp"></b><span id="de"></span></div><div><span id="nuS">I dag</span><b id="np"></b><span id="ne"></span></div></div>
   <div class="dom"><p id="forskel"></p><div><p id="slutning"></p><p id="joke"></p></div></div>
+  <div class="straffe" id="straffe" hidden><b id="straffeN"></b><p><strong id="straffeT"></strong> I 2019/20 fik United 14 straffespark. Det er stadig rekord i Premier League.</p></div>
   <div class="acts"><button class="btn" id="hop">Tilfældigt år</button><button class="btn white" id="send">Send den</button></div>
  </div>
 </main>
-<footer class="in">Point efter lige så mange ligakampe, som United har spillet i denne sæson. Beregnet ud fra alle Premier League-resultater siden 1993. Satire lavet til venligt drilleri.</footer>
+<footer class="in">Tal efter lige så mange ligakampe, som United har spillet i denne sæson. Beregnet ud fra alle Premier League-kampe siden 1993. Hjørnespark og kort findes fra 2000 og kan være op til et par dage bagud. Satire lavet til venligt drilleri.</footer>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 // Én linje til hver sæson. Nøglen er det år, sæsonen begyndte.
@@ -102,62 +114,84 @@ const JOKES={
  2025:'Nummer tre i sæsonen lige før denne. Vi forstår det heller ikke.'
 };
 const POKALER={1993:['FA Cuppen'],1995:['FA Cuppen'],1998:['FA Cuppen','Champions League'],2003:['FA Cuppen'],2005:['Liga Cuppen'],2007:['Champions League'],2008:['Liga Cuppen'],2009:['Liga Cuppen'],2015:['FA Cuppen'],2016:['Liga Cuppen','Europa League'],2022:['Liga Cuppen'],2023:['FA Cuppen']};
-// Beregnet af scripts/dengang.py: år: [slutplacering, slutpoint, point efter hver kamp]
-const S={1993:[1,92,[3,6,7,10,13,16,16,19,22,25,28,31,34,37,40,41,44,45,48,49,52,53,56,57,58,61,64,67,68,68,71,72,73,76,76,79,79,82,85,88,91,92]],
- 1994:[2,88,[3,4,7,10,10,13,13,16,16,19,22,25,28,31,34,35,38,41,41,44,45,46,49,50,53,54,57,60,63,63,66,69,70,70,73,74,77,78,81,84,87,88]],
- 1995:[1,82,[0,3,6,9,12,15,16,17,20,23,26,26,29,32,33,34,35,35,35,38,41,41,42,45,48,51,54,57,60,61,64,67,70,73,73,76,79,82]],
- 1996:[1,75,[3,4,5,6,9,12,13,16,19,19,19,19,22,23,26,27,28,31,34,37,38,41,44,47,50,53,54,57,57,60,63,63,66,69,70,71,72,75]],
- 1997:[2,77,[3,6,7,10,13,16,17,18,18,21,22,25,28,28,31,34,37,40,43,46,46,49,49,49,50,53,56,59,59,60,60,63,66,67,68,71,74,77]],
- 1998:[1,79,[1,2,5,8,8,11,14,17,18,21,22,25,25,28,29,30,31,31,34,35,38,41,44,47,50,51,54,57,60,63,64,67,68,71,72,75,76,79]],
- 1999:[1,91,[1,4,7,10,13,16,19,20,21,21,24,24,27,30,33,36,39,42,43,44,47,50,53,53,56,57,58,61,64,67,70,73,76,79,82,85,88,91]],
- 2000:[1,80,[3,4,5,8,11,14,15,15,18,21,24,27,30,33,36,39,40,40,43,46,47,50,53,56,59,62,63,66,67,70,70,73,76,77,80,80,80,80]],
- 2001:[3,77,[3,4,5,8,8,11,14,17,17,18,18,21,21,21,21,24,27,30,33,36,39,42,45,45,48,51,54,57,58,61,64,64,67,70,73,76,76,77]],
- 2002:[1,83,[3,4,5,8,8,8,11,14,17,18,19,22,22,23,26,29,32,35,35,35,38,41,44,47,50,53,54,55,58,61,64,67,70,71,74,77,80,83]],
- 2003:[3,75,[3,6,9,9,12,13,16,19,22,22,25,28,31,31,34,37,40,43,46,49,50,50,53,56,56,57,58,58,61,62,65,68,68,71,71,71,72,75]],
- 2004:[3,77,[0,3,4,5,6,9,12,13,14,17,17,18,21,24,27,30,31,34,37,40,43,44,47,50,53,56,59,62,63,66,67,67,67,70,73,74,74,77]],
- 2005:[2,83,[3,6,9,10,11,11,14,17,18,18,21,24,27,30,31,34,37,40,41,44,45,45,48,48,51,54,57,60,63,66,69,72,75,76,79,79,80,83]],
- 2006:[1,89,[3,6,9,12,12,13,16,19,22,25,28,31,34,35,38,41,44,44,47,50,53,54,57,57,60,63,66,69,72,75,78,78,81,82,85,88,89,89]],
- 2007:[1,87,[1,2,2,5,8,11,14,17,20,23,26,27,30,30,33,36,39,42,45,45,48,51,54,57,58,58,61,64,67,70,73,76,77,80,81,81,84,87]],
- 2008:[1,90,[1,4,4,5,8,11,14,15,18,21,21,24,25,28,31,32,35,38,41,44,47,50,53,56,59,62,65,65,65,68,71,74,77,80,83,86,87,90]],
- 2009:[2,85,[3,3,6,9,12,15,18,19,22,22,25,25,28,31,34,34,37,37,40,43,44,47,50,53,56,57,57,60,63,66,69,72,72,73,76,79,82,85]],
- 2010:[1,80,[3,4,7,8,11,12,13,14,17,20,23,24,25,28,31,34,37,38,41,44,45,48,51,54,54,57,60,60,60,63,66,69,70,73,73,76,77,80]],
- 2011:[2,89,[3,6,9,12,15,16,19,20,20,23,26,29,30,33,36,39,42,45,45,45,48,51,54,55,58,61,64,67,70,73,76,79,79,82,83,83,86,89]],
- 2012:[1,89,[0,3,6,9,12,12,15,18,21,24,27,27,30,33,36,39,42,43,46,49,52,55,56,59,62,65,68,71,74,77,77,80,81,84,85,85,88,89]],
- 2013:[7,64,[3,4,4,7,7,7,10,11,14,17,20,21,22,22,22,25,28,31,34,34,37,37,40,40,41,42,45,48,48,51,51,54,57,57,60,60,63,64]],
- 2014:[4,70,[0,1,2,5,5,8,11,12,13,13,16,19,22,25,28,31,32,35,36,37,37,40,43,44,47,47,50,53,56,59,62,65,65,65,65,68,69,70]],
- 2015:[5,66,[3,6,7,7,10,13,16,16,19,20,21,24,27,28,29,29,29,29,30,33,34,37,37,40,41,41,44,47,47,50,53,53,56,59,60,63,63,66]],
- 2016:[6,69,[3,6,9,9,9,12,13,14,14,15,18,19,20,21,24,27,30,33,36,39,40,41,42,45,48,49,52,53,54,57,60,63,64,65,65,65,66,69]],
- 2017:[2,81,[3,6,9,10,13,16,19,20,20,23,23,26,29,32,35,35,38,41,42,43,44,47,50,53,53,56,56,59,62,65,68,71,71,74,77,77,78,81]],
- 2018:[6,66,[3,3,3,6,9,10,10,13,14,17,20,20,21,22,23,26,26,29,32,35,38,41,44,45,48,51,52,55,58,58,61,61,64,64,64,65,66,66]],
- 2019:[3,66,[3,4,4,5,8,8,9,9,10,13,13,16,17,18,21,24,25,25,28,31,31,34,34,34,35,38,41,42,45,46,49,52,55,58,59,62,63,66]],
- 2020:[2,74,[0,3,3,6,7,7,10,13,16,19,20,23,26,27,30,33,36,37,40,40,41,44,45,46,49,50,51,54,57,60,63,66,67,70,70,70,71,74]],
- 2021:[6,58,[3,4,7,10,13,13,14,14,14,17,17,17,18,21,24,27,28,31,31,32,35,38,39,40,43,46,47,47,50,51,51,54,54,54,55,58,58,58]],
- 2022:[3,75,[0,0,3,6,9,12,12,15,16,19,20,23,23,26,29,32,35,38,39,39,42,43,46,49,49,50,50,53,56,59,60,63,63,63,66,69,72,75]],
- 2023:[8,60,[3,3,6,6,6,9,9,12,15,15,18,21,24,24,27,27,28,28,31,31,32,35,38,41,44,44,44,47,48,48,49,50,53,54,54,54,57,60]],
- 2024:[15,42,[3,3,3,6,7,7,8,11,11,12,15,16,19,19,19,22,22,22,22,23,26,26,29,29,29,30,33,34,37,37,38,38,38,39,39,39,39,42]],
- 2025:[3,71,[0,1,4,4,7,7,10,13,16,17,18,18,21,22,25,26,26,29,30,31,32,35,38,41,44,45,48,51,51,54,55,55,58,61,64,65,68,71]]};
+// Beregnet af scripts/dengang.py: år: [slutplacering, mål, mål imod, hjørnespark, gule kort]. Ét tegn pr. kamp.
+const S={
+ 1993:[1,"231233014321233012313150311320522103022220","001110102210121002011120300221022022100100","",""],
+ 1994:[2,"211312220142253013131221111320910030403121","010020301020100002221201010001000200002011","",""],
+ 1995:[1,"12323302142044112012210141261111311153","31112002010110112230140020000100203000","",""],
+ 1996:[1,"32214402103112321541022222131222332302","02210100056202121000010111112003212300","",""],
+ 1997:[2,"21023202022762543112220012210102311332","00000102102013201000301110002110111000","",""],
+ 1998:[1,"20420235140313121230461181122313122102","20103001110232121300120011011110112001","",""],
+ 1999:[1,"14222531304132254421113012132474433331","10011121351300112021002302110013012210","",""],
+ 2000:[1,"21263330335221323021133211161202412011","01200131000110003100110000111021210123","7655458b7c79ab9769b4389722833e4c936d46","04001133000101121102310100205111103112"],
+ 2001:[3,"32143453111210051623332044212450413100","22114031213033100102111101002031300010","68565874861a27c588b3668b9b59ae363a5567","01201030030232513112111101100224211042"],
+ 2002:[1,"12110013311211522301223221112134623242","02101101011131310013011100111000221011","938497a6718a96626788da6665a5869a6278b6","12211113031021241011121001111121020003"],
+ 2003:[3,"42102043113220432312003421113121020012","01010010030111011201012331140110101110","84a534352a36746287262c17ac344737d83464","02202400140201002020200011321100102133"],
+ 2004:[3,"02102211020032331521201342220100024112","11102101002010001200000120010002110131","3be8773a339g768g7f99484475647i94597c73","00101101022200001003014241314032212122"],
+ 2005:[2,"21210133111323142324011343222312202004","00010221140110100021030421101001001300","6b33279576535b9768479312822582355g53a8","12212111243230110102312340303002301221"],
+ 2006:[1,"53210123243121323033323144221441214100","10101101000011011101221200010112012001","5b75a6855294e3397b88da867757218746931e","11122012120311131220121323022111521240"],
+ 2007:[1,"01011121444220241241162211531234221142","01100000011201010102000012100000211210","ccb466a4c924967938332g659846b624a6834c","01221221120210203310111071001011121412"],
+ 2008:[1,"11112241241501101131151132210322522201","10210001032000000000000001142210200100","6344g4f9396368ae9864846bb4aa4846638423","32370103122105112230120112224121311001"],
+ 2009:[2,"10523422202034403035134351131324101314","01011302120101010310100101300010200100","dc569b7ed177d8898267c7c5c7c64b1637544a","11232212030323111120101011101120321122"],
+ 2010:[1,"32333202222022712122053312411142010214","02032202101020100111002121023020001112","5b956c4361357b5554562a7564424cg87d6768","22114221201240000330402022123020213202"],
+ 2011:[2,"23853121111111425520322322325122044021","10201101600010100033010311100000104100","5b3748a37162b58aaah4b596443877ab3b58g9","21202013400110120222021112201111231213"],
+ 2012:[1,"03342234323031433142421212241112231025","12201302212110321130011100000020201115","88753963666c95129629634487475697552275","20022041251111130431114210000131015201"],
+ 2013:[7,"40021121331220033311212120230204404031","10104211210221101202030220003031020111","447a4544c4587744853d345aa5453750555882","30412342212232021232030202221122021212"],
+ 2014:[4,"11043222101232231301023131213234000210","21005112110101101101101112000112131110","446347bb44b57212946733495ad143a1779651","22211142311122141140220244121200121112"],
+ 2015:[5,"11013330300221011002310311310110121123","00021203000011022201301012201003001031","15b145563635a867bc543442b8295557ea6627","22221003223121110242320233410123013031"],
+ 2016:[6,"32111410003111122322110321301322010102","10023110401111010110110001101000012200","246478d17j0a833835c157735f366513459333","10344034212333323112101413131531020212"],
+ 2017:[2,"44224140110414311222023102023223022001","00020000201102120122000020112102101100","b59b4463767b5512436ca66435a37134459666","21101402213101241323202322223203110014"],
+ 2018:[6,"22022113222102241534212213033021200110","13301132211302213111001200012212142112","2555859a3851a54a2754246b2436923532167b","21231112523114312112221142132212112313"],
+ 2019:[3,"41111010130332221042040002312133532212","01210211111132111210202200010100202010","368337863aa5394365544455483826a5854723","32221243023224021123003033042111031234"],
+ 2020:[2,"13140031330362121021093130021233031212","32610110210222010012003110000111012411","912796289443b0254387755564626558663662","22213321001211142111322012034251110321"],
+ 2021:[6,"51142012030113111302311124013103011300","11011114502412001112101102042112431041","5777b5a362132396473693a1a3434676272366","13410213631151213032011433012220240124"],
+ 2022:[3,"10211332021112313212222300012221002142","24100161001031000113120070200020110011","626332144845539561345636374ca98166b635","44333331314131330322111032030222423011"],
+ 2023:[8,"10311102201130200031243221121322410032","02233011130001130222230112301422214120","86b385a7474b53ca043585586a254362963495","23432230142002434314250252112050011033"],
+ 2024:[15,"11030002113140220002311002313001013002","02300301210102313222130212210104114210","7457b53954132052d429540b59524a529a4824","22441552160023011214131321400332222062"],
+ 2025:[3,"01302122422021441111223321121321123033","11231301222111142011202201012122012020","3674522415394695528461237317468b173873","11100212211222222201020211323323322321"]};
+// De tal, man kan vælge. Teksterne: flest dengang, flest i dag, lige mange. {n} er forskellen.
+const TAL=[
+ {id:'point',knap:'Point',en:'point',fl:'point',tekst:['{n} point bedre dengang.','{n} point bedre i dag. Skriv det ned.','Præcis lige så mange point dengang.']},
+ {id:'sejre',knap:'Sejre',en:'sejr',fl:'sejre',tekst:['{n} flere sejre dengang.','{n} flere sejre i dag. Tjek lige tabellen igen.','Lige mange sejre. Tilfældigheder findes.']},
+ {id:'maal',knap:'Mål',en:'mål',fl:'mål',tekst:['{n} flere mål dengang.','{n} flere mål i dag. Nogen har øvet sig.','Lige mange mål. Det er ikke ment som ros.']},
+ {id:'imod',knap:'Mål imod',en:'mål imod',fl:'mål imod',tekst:['{n} flere mål imod dengang. Forsvaret kræver genoptælling.','{n} flere mål imod i dag. Målmanden har haft travlt.','Lige mange mål imod. Traditionen lever.']},
+ {id:'nuller',knap:'Rene bure',en:'kamp uden mål imod',fl:'kampe uden mål imod',tekst:['{n} flere rene bure dengang.','{n} flere rene bure i dag. Buret er selv overrasket.','Lige mange rene bure. Nettet er lige slidt.']},
+ {id:'hjoerne',knap:'Hjørnespark',en:'hjørnespark',fl:'hjørnespark',tekst:['{n} flere hjørnespark dengang.','{n} flere hjørnespark i dag. Hjørneflaget er i topform.','Lige mange hjørnespark. Flaget husker dem alle.']},
+ {id:'gule',knap:'Gule kort',en:'gult kort',fl:'gule kort',tekst:['{n} flere gule kort dengang.','{n} flere gule kort i dag. Det er da en slags statistik.','Lige mange gule kort. Dommeren er i det mindste stabil.']}
+];
+const INGEN_TAL='Vi har ikke tallene fra dengang. De starter i 2000/01.';
 const AAR=Object.keys(S).map(Number),$=id=>document.getElementById(id);
-let nu={kampe:18,point:17},valgt=1998;
-const navn=a=>a+'/'+String(a+1).slice(2),dengang=a=>nu.kampe?S[a][2][Math.min(nu.kampe,S[a][2].length)-1]:0;
+let nu={point:{v:17,k:18}},valgt=1998,tal=TAL[0];
+const navn=a=>a+'/'+String(a+1).slice(2),tegnTal=c=>'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c);
+// Uniteds tal i sæson a efter k kampe. null, hvis kilden ikke har dem.
+function efter(a,id,k){
+ const [,m,i,h,g]=S[a],sum=t=>t?[...t.slice(0,k)].reduce((s,c)=>s+tegnTal(c),0):null,taelt=f=>[...m.slice(0,k)].reduce((s,c,n)=>s+f(tegnTal(c),tegnTal(i[n])),0);
+ return {point:()=>taelt((x,y)=>x>y?3:x===y?1:0),sejre:()=>taelt((x,y)=>+(x>y)),maal:()=>sum(m),imod:()=>sum(i),nuller:()=>taelt((x,y)=>+!y),hjoerne:()=>sum(h),gule:()=>sum(g)}[id]();
+}
+const her=()=>nu[tal.id],dengang=a=>efter(a,tal.id,her().k),ord=n=>n===1?tal.en:tal.fl;
 const og=l=>l.length>1?l.slice(0,-1).join(', ')+' og '+l.at(-1):l[0];
 function tegn(){
- const top=Math.max(...AAR.map(dengang),nu.point,1);
- $('soejler').innerHTML=AAR.map(a=>'<i data-a="'+a+'" style="height:'+(dengang(a)/top*100)+'%"></i>').join('')+'<i class="nu" style="height:'+Math.max(2,nu.point/top*100)+'%"></i>';
- const s=$('soejler').children,l=s[AAR.length-1].getBoundingClientRect(),g=$('graf').getBoundingClientRect();$('graf').style.setProperty('--b',(l.right-g.left)+'px');
- $('np').textContent=nu.point;for(const e of document.querySelectorAll('.efter'))e.textContent='point efter '+nu.kampe+(nu.kampe===1?' kamp':' kampe');
+ const n=her(),top=Math.max(...AAR.map(a=>dengang(a)??0),n.v,1),s=$('soejler').children;
+ AAR.forEach((a,i)=>{const d=dengang(a);s[i].style.height=Math.max(1.5,(d??0)/top*100)+'%';s[i].classList.toggle('tom',d===null)});
+ s[AAR.length].style.height=Math.max(2,n.v/top*100)+'%';
+ const l=s[AAR.length-1].getBoundingClientRect(),g=$('graf').getBoundingClientRect();$('graf').style.setProperty('--b',(l.right-g.left)+'px');
+ $('np').textContent=n.v;$('ne').textContent=ord(n.v)+' efter '+n.k+(n.k===1?' kamp':' kampe');
+ for(const b of $('valg').children){b.hidden=!nu[b.dataset.t];b.setAttribute('aria-pressed',b.dataset.t===tal.id)}
  vis(valgt);
 }
 function vis(a){
- valgt=a;const d=dengang(a),f=d-nu.point,[plads,slut,k]=S[a],p=(plads===1?['ligaen']:[]).concat(POKALER[a]||[]);
+ valgt=a;const n=her(),d=dengang(a),f=d-n.v,plads=S[a][0],k=S[a][1].length,slut=efter(a,'point',k),p=(plads===1?['ligaen']:[]).concat(POKALER[a]||[]);
  for(const i of $('soejler').children)i.classList.toggle('valgt',+i.dataset.a===a);
- $('aar').value=AAR.indexOf(a);$('aar').setAttribute('aria-valuetext',navn(a)+', '+d+' point');
+ $('aar').value=AAR.indexOf(a);$('aar').setAttribute('aria-valuetext',navn(a)+', '+(d===null?'ingen tal':d+' '+ord(d)));
  if(!$('graf').classList.contains('drag'))flyt(midter()[AAR.indexOf(a)]);
- $('saeson').textContent=navn(a);$('dp').textContent=d;
- $('forskel').textContent=!nu.kampe?'Sæsonen er ikke begyndt. United er stadig ubesejret.':f>0?f+' point bedre dengang.':f<0?(-f)+' point bedre i dag. Skriv det ned.':'Præcis lige så mange point dengang.';
- $('slutning').textContent='Dengang sluttede United som nummer '+plads+' med '+slut+' point'+(k.length===42?' i 42 kampe':'')+(p.length?' og vandt '+og(p)+'.':'.');
+ $('saeson').textContent=navn(a);$('dp').textContent=d??'–';$('de').textContent=ord(d)+' efter '+n.k+(n.k===1?' kamp':' kampe');
+ document.querySelector('.kort').classList.toggle('lang',Math.max(d??0,n.v)>99);
+ $('forskel').textContent=!n.k?'Sæsonen er ikke begyndt. United er stadig ubesejret.':d===null?INGEN_TAL:tal.tekst[f>0?0:f<0?1:2].replace('{n}',Math.abs(f)).replace(/^1 flere (sejre|gule kort|rene bure)/,(_,o)=>'1 '+{sejre:'sejr','gule kort':'gult kort','rene bure':'rent bur'}[o]+' mere').replace(/^1 flere (\S+)/,'1 $1 mere');
+ $('slutning').textContent='Dengang sluttede United som nummer '+plads+' med '+slut+' point'+(k===42?' i 42 kampe':'')+(p.length?' og vandt '+og(p)+'.':'.');
  $('joke').textContent=JOKES[a];
 }
-const gem=()=>history.replaceState(null,'','#'+valgt);
+function vaelg(id){const t=TAL.find(t=>t.id===id);if(t&&nu[id]){tal=t;tegn()}}
+const gem=()=>history.replaceState(null,'','#'+valgt+(tal===TAL[0]?'':'-'+tal.id));
 $('aar').max=AAR.length-1;$('aar').oninput=e=>vis(AAR[+e.target.value]);$('aar').onchange=gem;
 // Slideren: bolden følger fingeren og lander på den nærmeste sæson. Et tryk på en søjle virker også.
 let traek=null;
@@ -170,11 +204,23 @@ const slip=e=>{if(!traek||e.pointerId!==traek.id)return;const fra=traek.fra;trae
 for(const t of ['pointerup','pointercancel'])$('graf').addEventListener(t,slip);
 $('hop').onclick=()=>{let a;do a=AAR[Math.random()*AAR.length|0];while(a===valgt);vis(a);gem()};
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
-$('send').onclick=async()=>{gem();const n=nu.kampe,t='United efter '+n+' kampe i '+navn(valgt)+': '+dengang(valgt)+' point. I dag: '+nu.point+'. '+location.origin+location.pathname+'#'+valgt;
+$('send').onclick=async()=>{gem();const n=her(),d=dengang(valgt),t='United efter '+n.k+(n.k===1?' kamp':' kampe')+(d===null?'':' i '+navn(valgt)+': '+d+' '+ord(d))+'. I dag: '+n.v+' '+ord(n.v)+'. '+location.href;
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast('Teksten er kopieret.')}catch(e){prompt('Kopiér teksten:',t)}};
-const fraLink=()=>{const a=+location.hash.slice(1);if(S[a])valgt=a};fraLink();addEventListener('hashchange',()=>{fraLink();vis(valgt)});
-$('foerst').textContent=navn(AAR[0]);tegn();new ResizeObserver(tegn).observe($('graf'));
-fetch('../stilling.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{const u=d.hold.find(h=>h.united);nu={kampe:u.kampe,point:u.point};tegn()}).catch(()=>{});
+let oensket='point';
+const fraLink=()=>{const [a,t]=location.hash.slice(1).split('-');if(S[a])valgt=+a;oensket=t||'point'};
+$('soejler').innerHTML=AAR.map(a=>'<i data-a="'+a+'"></i>').join('')+'<i class="nu"></i>';
+$('valg').innerHTML=TAL.map(t=>'<button type="button" data-t="'+t.id+'">'+t.knap+'</button>').join('');
+$('valg').onclick=e=>{const t=e.target.dataset.t;if(t){oensket=t;vaelg(t);gem()}};
+$('foerst').textContent=navn(AAR[0]);fraLink();tegn();new ResizeObserver(tegn).observe($('graf'));
+addEventListener('hashchange',()=>{fraLink();vaelg(oensket);vis(valgt)});
+fetch('../stilling.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ const u=d.hold.find(h=>h.united),s=d.saeson||{},ny=(id,v,k)=>{if(Number.isInteger(v)&&Number.isInteger(k))nu[id]={v,k}};
+ ny('point',u.point,u.kampe);
+ for(const id of ['sejre','maal','imod','nuller'])ny(id,s[id],s.kampe);
+ for(const id of ['hjoerne','gule'])ny(id,s.kort?.[id],s.kort?.kampe);
+ if(Number.isInteger(s.straffe)){$('straffeT').textContent='mål på straffespark i år.';$('straffeN').textContent=s.straffe;$('straffe').hidden=false}
+ vaelg(oensket);tegn();
+}).catch(()=>{});
 </script>
 <script src="../assets/bevaegelse.js" defer></script>
 </body>

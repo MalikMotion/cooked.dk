@@ -5,6 +5,8 @@ import { readFile, writeFile, appendFile } from 'node:fs/promises';
 const FIL = new URL('../stilling.json', import.meta.url);
 const URL_API = process.env.API_URL || 'https://api.football-data.org/v4/competitions/PL/standings';
 const URL_KAMPE = process.env.API_KAMPE || 'https://api.football-data.org/v4/competitions/PL/matches';
+const URL_SCORERE = process.env.API_SCORERE || 'https://api.football-data.org/v4/competitions/PL/scorers?limit=400';
+const URL_KORT = process.env.API_KORT || 'https://raw.githubusercontent.com/datasets/football-datasets/main/datasets/premier-league/season-';
 const UNITED = 66; // Manchester Uniteds id hos football-data.org
 const kortNavn = t => NAVNE[t?.id] ?? t?.shortName ?? t?.name;
 const NAVNE = { 66: 'Man. United', 65: 'Man. City', 351: 'Nottingham Forest', 397: 'Brighton' }; // egne navne: id -> navn
@@ -62,16 +64,54 @@ async function hentKampe() {
     .slice(0, 4)
     .map(k => ({ ...kort(k), fast: k.status !== 'SCHEDULED' })); // SCHEDULED = tidspunktet er ikke fastlagt endnu
   // sejr = den seneste vundne ligakamp i sæsonen. Bruges af hybrisbeviset, også efter et nederlag.
+  forloeb = spillede.map(k => ({ m: k.modstander, h: k.hjemme, f: k.for, i: k.imod }));
+  nuller = { kampe: spillede.length, antal: spillede.filter(k => k.imod === 0).length };
   return { seneste: spillede.at(-1) ?? null, sejr: spillede.findLast(k => k.for > k.imod) ?? null, naeste };
 }
+let nuller = null, forloeb = null; // forloeb = alle spillede kampe i rækkefølge, til pointgrafen på forsiden
 let kampe = gammel.kampe;
 try { kampe = await hentKampe(); } catch (fejl) { console.log(`::warning::Kampene blev ikke hentet (${fejl.message}). De seneste bliver stående.`); }
 
-const aendret = JSON.stringify([gammel.hold, gammel.kampe]) !== JSON.stringify([hold, kampe]);
+// Tal til Dengang-maskinen. Hver del er ekstra: fejler den, bliver de seneste tal stående.
+const raekke = tabel.find(r => r.team?.id === UNITED);
+const start = Number(data.season?.startDate?.slice(0, 4));
+const samme = gammel.saeson?.start === start ? gammel.saeson : {}; // genbrug aldrig tal fra en gammel sæson
+const saeson = { ...samme, start };
+const heltal = l => l.every(Number.isInteger);
+if (heltal([raekke.playedGames, raekke.won, raekke.goalsFor, raekke.goalsAgainst])) {
+  Object.assign(saeson, { kampe: raekke.playedGames, sejre: raekke.won, maal: raekke.goalsFor, imod: raekke.goalsAgainst });
+  // Rene bure og forløbet tælles i kampene og vises kun, når kampene og tabellen er lige langt
+  if (nuller?.kampe === raekke.playedGames) Object.assign(saeson, { nuller: nuller.antal, forloeb });
+  else { delete saeson.nuller; delete saeson.forloeb; }
+}
+async function hentStraffe() {
+  const svar = await fetch(URL_SCORERE, { headers: { 'X-Auth-Token': token }, signal: AbortSignal.timeout(20000) });
+  if (!svar.ok) throw new Error(`football-data.org svarede ${svar.status}`);
+  const d = await svar.json(), alle = d.scorers ?? [], vores = alle.filter(s => s.team?.id === UNITED);
+  const maal = vores.reduce((n, s) => n + (s.goals ?? 0), 0);
+  console.log(`Målscorere: ${alle.length} i alt, ${vores.length} fra United med ${maal} af ${saeson.maal} mål.`);
+  if (!vores.length) throw new Error('ingen United-spillere i svaret');
+  return vores.reduce((n, s) => n + (s.penalties ?? 0), 0);
+}
+try { saeson.straffe = await hentStraffe(); } catch (fejl) { console.log(`::warning::Straffespark blev ikke hentet (${fejl.message}).`); }
+async function hentKort() {
+  const svar = await fetch(`${URL_KORT}${String(start).slice(2)}${String(start + 1).slice(2)}.csv`, { signal: AbortSignal.timeout(20000) });
+  if (!svar.ok) throw new Error(`kilden svarede ${svar.status}`);
+  const [hoved, ...linjer] = (await svar.text()).replace(/^\uFEFF/, '').trim().split(/\r?\n/).map(l => l.split(','));
+  const felt = (l, navn) => l[hoved.indexOf(navn)];
+  const vores = linjer.filter(l => felt(l, 'FTR') && [felt(l, 'HomeTeam'), felt(l, 'AwayTeam')].includes('Man United'));
+  const sum = (hjemme, ude) => vores.reduce((n, l) => n + parseInt(felt(l, felt(l, 'HomeTeam') === 'Man United' ? hjemme : ude), 10), 0);
+  const kort = { kampe: vores.length, hjoerne: sum('HC', 'AC'), gule: sum('HY', 'AY') };
+  if (!vores.length || !heltal(Object.values(kort))) throw new Error('tallene så forkerte ud');
+  return kort;
+}
+try { saeson.kort = await hentKort(); } catch (fejl) { console.log(`::warning::Hjørnespark og kort blev ikke hentet (${fejl.message}).`); }
+
+const aendret = JSON.stringify([gammel.hold, gammel.kampe, gammel.saeson]) !== JSON.stringify([hold, kampe, saeson]);
 // Gem mindst hver 14. dag: GitHub stopper planlagte jobs i offentlige repos efter 60 dage uden aktivitet.
 const forgammel = !(Date.now() - new Date(gammel.tjekket) < 14 * 864e5);
 
-await writeFile(FIL, JSON.stringify({ tjekket: new Date().toISOString(), hold, kampe }, null, 1) + '\n');
+await writeFile(FIL, JSON.stringify({ tjekket: new Date().toISOString(), hold, kampe, saeson }, null, 1) + '\n');
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `gem=${aendret || forgammel}\n`);
 const u = hold.find(h => h.united);
 console.log(`United er nr. ${u.plads} med ${u.point} point efter ${u.kampe} kampe. ${aendret ? 'Nyt siden sidst.' : 'Ingen ændring.'}`);

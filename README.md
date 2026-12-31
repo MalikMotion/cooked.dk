@@ -47,3 +47,12 @@ Den gule linje nederst på forsiden ("It's going to be okay.") kommer ét ord ad
 ## Bevægelser
 
 `assets/bevaegelse.js` giver tekster en kort bevægelse, når de skifter, og bruges på alle sider. Skal en ny tekst med, så tilføj dens id i en af listerne øverst i filen. Hurtige skift springes over, og alt er slået fra for folk, der har bedt om mindre bevægelse.
+
+## Tal i Dengang-maskinen
+
+Man kan vælge mellem point, sejre, mål, mål imod, rene bure, hjørnespark og gule kort. Tallene for de gamle sæsoner er regnet ud af `scripts/dengang.py`. Årets tal ligger under `saeson` i `stilling.json` og hentes hver time af `scripts/hent-stilling.mjs`:
+
+- Point, sejre, mål, mål imod, rene bure og mål på straffespark kommer fra football-data.org.
+- Hjørnespark og gule kort kommer fra https://github.com/datasets/football-datasets og kan være et par dage bagud. Derfor har de deres eget antal kampe.
+
+Kan et tal ikke hentes, bliver det seneste stående, og mangler det helt, skjules knappen.
