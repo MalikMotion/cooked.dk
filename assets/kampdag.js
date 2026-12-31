@@ -20,7 +20,7 @@ const KOMMENTARER=tr({
 const PROGRAM=tr([[-180,'Håbet vågner.'],[-75,'Holdet bliver offentliggjort. Håbet sætter sig ned.'],[0,'Kampen går i gang. Skru ned for lyden.'],[47,'Pause. Drik et glas vand.'],[62,'Anden halvleg. Samme bekymringer.'],[112,'Slut. Find en undskyldning.']]);
 // Sedlen på tøjsnoren, mens der spilles. Tøjet er jo i brug. Der kommer en ny hvert sjette minut
 const SEDLER=tr([
- 'Tøjet er i brug. Desværre.',
+ 'Tøjet er i brug. Det bliver hængt til tørre senere.',
  'Lånt ud til kampen. Vi forventer det beskidt retur.',
  'Trøjen er på banen. Spillerne er på vej.',
  'Kommer tilbage efter kampen. Måske uden point.',

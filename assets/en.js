@@ -665,7 +665,7 @@ const EN={
 "Man giver op og trykker nej":"You give up and press no",
 "Der er ingen anden vej videre":"There's no other way forward",
 "\"Prøv igen\" går tilbage til spørgsmålet. Svaret er det samme.":"\"Try again\" goes back to the question. The answer is the same.",
-"Tøjet er i brug. Desværre.":"The kit is in use. Unfortunately.",
+"Tøjet er i brug. Det bliver hængt til tørre senere.":"The kit is in use. It will be hung out to dry later.",
 "Lånt ud til kampen. Vi forventer det beskidt retur.":"Out on loan for the match. We expect it back dirty.",
 "Trøjen er på banen. Spillerne er på vej.":"The shirt is on the pitch. The players are on their way.",
 "Kommer tilbage efter kampen. Måske uden point.":"Back after the match. Possibly without points.",
