@@ -706,4 +706,5 @@ const EN={
 "{n} stemmer i alt.":"{n} votes in total.",
 "Spørg en ven":"Ask a friend",
 "{p} % siger, at United er cooked. Hvad siger du?":"{p}% say United are cooked. What do you say?",
-"Nedrykning":"Relegation"};
+"Nedrykning":"Relegation",
+"Mere fart!":"Speed up!"};
