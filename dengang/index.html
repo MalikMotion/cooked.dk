@@ -21,10 +21,11 @@ h1{font-size:clamp(34px,7.4vw,88px)}
 .graf{position:relative;margin-top:28px}
 .soejler{display:flex;align-items:flex-end;gap:clamp(1px,.35vw,5px);height:clamp(130px,20vw,210px)}
 .soejler i{flex:1;background:var(--surface);border-radius:3px 3px 0 0;min-width:0}
-.valg{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.valg button{font:inherit;font-weight:800;font-size:17px;line-height:1;padding:14px 16px;border:0;border-radius:10px;background:#14663a;color:#fff;cursor:pointer}
-.valg button:hover{background:#1b7a47}.valg button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.valg [hidden]{display:none}
+.valg{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;font-weight:850;font-size:20px}
+.valg span{position:relative;display:block}
+.valg span:after{content:"";position:absolute;right:20px;top:50%;width:11px;height:11px;margin-top:-9px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg);pointer-events:none}
+.valg select{appearance:none;-webkit-appearance:none;font:inherit;font-size:22px;line-height:1.2;color:var(--ink);background:#fff;border:0;border-radius:12px;padding:15px 56px 15px 20px;min-width:230px;cursor:pointer}
+.valg option{font-weight:700}
 .soejler i.tom{opacity:.35}
 .soejler i.valgt{background:var(--yellow)}
 .soejler i.nu{background:var(--red);margin-left:clamp(5px,1.2vw,16px);flex:1.6}
@@ -65,7 +66,7 @@ h1{font-size:clamp(34px,7.4vw,88px)}
  <div class="in">
   <h1>Dengang-maskinen</h1>
   <p class="intro">Træk i bolden, og rejs tilbage.</p>
-  <div class="valg" id="valg" role="group" aria-label="Vælg tal"></div>
+  <label class="valg">Sammenlign <span><select id="valg"></select></span></label>
   <div class="graf" id="graf"><div class="soejler" id="soejler" aria-hidden="true"></div><div class="bane" id="bane" aria-hidden="true"><i></i><span class="bold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><path d="M50.0 33.0 66.2 44.7 60.0 63.8 40.0 63.8 33.8 44.7Z" fill="#1b0508"/><path d="M50.0 33.0L50.0 17.0M66.2 44.7L81.4 39.8M60.0 63.8L69.4 76.7M40.0 63.8L30.6 76.7M33.8 44.7L18.6 39.8" stroke="#1b0508" stroke-width="5"/><path d="M50.0 17.0 60.7 12.5 63.4 6.0 50.0 4.0 36.6 6.0 39.3 12.5ZM81.4 39.8 89.0 48.6 96.0 49.2 93.7 35.8 87.7 23.6 82.3 28.2ZM69.4 76.7 63.3 86.6 65.0 93.5 77.0 87.2 86.7 77.7 80.7 74.0ZM30.6 76.7 19.3 74.0 13.3 77.7 23.0 87.2 35.0 93.5 36.7 86.6ZM18.6 39.8 17.7 28.2 12.3 23.6 6.3 35.8 4.0 49.2 11.0 48.6Z" fill="#1b0508"/><circle cx="50" cy="50" r="46" fill="none" stroke="#1b0508" stroke-width="7"/></svg></span></div><input type="range" id="aar" min="0" step="1" aria-label="Sæson"></div>
   <div class="akse" aria-hidden="true"><span id="foerst"></span><span>Nu</span></div>
   <div class="kort"><div><span id="saeson"></span><b id="dp"></b><span id="de"></span></div><div><span id="nuS">I dag</span><b id="np"></b><span id="ne"></span></div></div>
@@ -176,7 +177,7 @@ function tegn(){
  s[AAR.length].style.height=Math.max(2,n.v/top*100)+'%';
  const l=s[AAR.length-1].getBoundingClientRect(),g=$('graf').getBoundingClientRect();$('graf').style.setProperty('--b',(l.right-g.left)+'px');
  $('np').textContent=n.v;$('ne').textContent=ord(n.v)+' efter '+n.k+(n.k===1?' kamp':' kampe');
- for(const b of $('valg').children){b.hidden=!nu[b.dataset.t];b.setAttribute('aria-pressed',b.dataset.t===tal.id)}
+ for(const o of $('valg').children)o.hidden=o.disabled=!nu[o.value];$('valg').value=tal.id;
  vis(valgt);
 }
 function vis(a){
@@ -209,8 +210,8 @@ $('send').onclick=async()=>{gem();const n=her(),d=dengang(valgt),t='United efter
 let oensket='point';
 const fraLink=()=>{const [a,t]=location.hash.slice(1).split('-');if(S[a])valgt=+a;oensket=t||'point'};
 $('soejler').innerHTML=AAR.map(a=>'<i data-a="'+a+'"></i>').join('')+'<i class="nu"></i>';
-$('valg').innerHTML=TAL.map(t=>'<button type="button" data-t="'+t.id+'">'+t.knap+'</button>').join('');
-$('valg').onclick=e=>{const t=e.target.dataset.t;if(t){oensket=t;vaelg(t);gem()}};
+$('valg').innerHTML=TAL.map(t=>'<option value="'+t.id+'">'+t.knap+'</option>').join('');
+$('valg').onchange=e=>{oensket=e.target.value;vaelg(oensket);gem()};
 $('foerst').textContent=navn(AAR[0]);fraLink();tegn();new ResizeObserver(tegn).observe($('graf'));
 addEventListener('hashchange',()=>{fraLink();vaelg(oensket);vis(valgt)});
 fetch('../stilling.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
