@@ -27,3 +27,6 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 
 ## Tudekiks
 `assets/tudekiks.js` viser boksen på forsiden. Tekster og de to svar står øverst i filen. Den gemmer intet og sætter ingen cookies.
+
+## Spillet
+`spil/index.html`. Dommene står i `DOMME` og hændelserne i `HAENDELSER` øverst i scriptet. Links som `spil/#23` udfordrer en ven til at slå 23 point.

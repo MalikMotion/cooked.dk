@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a6e0a9">
+<title>Hold United oppe | Survival Watch</title>
+<meta name="description" content="Hold bolden over nedrykningsstregen. 38 point, og United er reddet. Desværre.">
+<meta property="og:title" content="Kan du holde United oppe?">
+<meta property="og:description" content="Hold bolden over nedrykningsstregen. 38 point, og de er reddet. Desværre.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cooked.dk/spil/">
+<meta property="og:image" content="https://cooked.dk/assets/spil.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/side.css">
+<style>
+.spil{background:var(--light)}
+.top{padding-block:18px}
+.bane{position:relative;height:clamp(440px,calc(100svh - 76px),780px);max-width:860px;margin-inline:auto;overflow:hidden}
+canvas{position:relative;z-index:1;display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.point{position:absolute;inset:14px 0 auto;text-align:center;font-weight:900;font-stretch:118%;font-size:clamp(76px,17vw,132px);line-height:.85;letter-spacing:-.06em;pointer-events:none}
+.point span{display:block;font-stretch:100%;font-weight:850;font-size:17px;letter-spacing:0;line-height:1.3;margin-top:8px}
+.besked,.kort{z-index:2}
+.besked{position:absolute;inset:clamp(150px,30%,230px) 16px auto;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-weight:850;font-size:19px;line-height:1.2;text-align:center;pointer-events:none}
+.kort{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(22px,4vw,32px)}
+.kort h1{font-size:clamp(34px,6vw,50px)}
+.kort p{margin-top:14px;font-size:18px;line-height:1.4}
+.kort .acts{margin-top:22px}
+.kort .btn{padding:16px 22px}
+.stor{display:flex;align-items:baseline;gap:10px;font-weight:850;font-size:20px}
+.stor b{font-weight:900;font-stretch:118%;font-size:84px;line-height:.85;letter-spacing:-.06em}
+#dom{font-weight:900;font-size:clamp(23px,4.4vw,29px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+footer{padding-block:28px}
+@media(min-width:861px){.bane{border:6px solid var(--ink);border-bottom:0}}
+</style>
+</head>
+<body>
+<main class="spil">
+ <div class="in top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
+ <div class="bane" id="bane">
+  <canvas id="c" tabindex="0" role="img" aria-label="Spillebane. Tryk på bolden, eller tryk på mellemrum, når bolden er i den nederste halvdel."></canvas>
+  <div class="point" id="point" hidden><b id="p">0</b><span id="pt">38 point redder dem</span></div>
+  <div class="besked" id="besked" role="status" hidden></div>
+  <div class="kort" id="start"><h1>Hold United oppe.</h1><p id="regler">Tryk på bolden, før den rammer nedrykningsstregen. Hvert spark giver 1 point. 38 point, og de er reddet.</p><div class="acts"><button class="btn red" id="spil">Spil</button></div></div>
+  <div class="kort" id="slut" hidden><div class="stor"><b id="sp">0</b><span id="spt">point</span></div><p id="dom"></p><p id="sml"></p><div class="acts"><button class="btn red" id="igen">Prøv igen</button><button class="btn" id="udfordr">Udfordr en ven</button></div></div>
+ </div>
+</main>
+<footer class="in">Satire lavet til venligt drilleri. <a href="../">Se hele Survival Watch</a></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+// Dommen vælges efter point: den første linje, hvor man har højst så mange point. {p} = point
+const DOMME=[
+ [0,'Du rørte den ikke engang. Du er klar til startopstillingen.'],
+ [4,'Rykket ned før jul.'],
+ [9,'Nummer sidst. Men med stort hjerte.'],
+ [16,'Du kæmpede. Det var ikke kønt.'],
+ [24,'Midt i en proces. En meget kort proces.'],
+ [31,'Det lignede næsten en plan.'],
+ [37,'Så tæt på. Ondt, ikke?'],
+ [59,'Du reddede dem. Vi er ret skuffede over dig.'],
+ [1e9,'{p} point. Klubben ringer i morgen. Tag den ikke.']
+];
+// Hændelser undervejs: point -> besked
+const HAENDELSER={8:'Det blæser på Old Trafford.',16:'VAR kigger på det …',24:'Skadeskrise. Bolden er skrumpet.',32:'Tillægstid. Nu går det stærkt.',38:'Reddet! Desværre.'};
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),bane=$('bane');
+const F={ink:'#1b0508',gul:'#ffd21f',roed:'#d5121e',lys:'#a6e0a9',moerk:'#082a18'};
+let W=0,H=0,gulv=0,r=40,skala=1,tilstand='start',point=0,bedst=0,united=null,vind=0,vindTil=0,frys=0,besT,sidst=0,rystTil=0;
+let b={x:0,y:0,vx:0,vy:0,v:0},plus=[];
+const m=location.hash.match(/^#(\d{1,4})$/),ven=m?+m[1]:null;
+if(ven)$('regler').textContent='Din ven fik '+ven+' point. Tryk på bolden, før den rammer nedrykningsstregen. 38 point, og United er reddet.';
+
+function maal(){
+ const d=Math.min(devicePixelRatio||1,2),gW=W,gH=H;W=bane.clientWidth;H=bane.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+ gulv=H-Math.max(74,H*.13);r=Math.max(32,Math.min(46,W*.1))*skala;
+ if(gW){b.x*=W/gW;b.y*=H/gH}else hvil();
+}
+function hvil(){b={x:W/2,y:gulv-r-14,vx:0,vy:0,v:0}}
+const tyngde=()=>gulv*(2.1+Math.min(point,60)*.035+(point>=32?.35:0));
+function besked(t,ms=1700){$('besked').textContent=t;$('besked').hidden=false;clearTimeout(besT);besT=setTimeout(()=>$('besked').hidden=true,ms)}
+
+function start(){
+ point=0;skala=1;vind=0;vindTil=0;frys=0;plus=[];maal();
+ b={x:W/2,y:gulv*.32,vx:(Math.random()-.5)*W*.2,vy:-gulv*.35,v:0};
+ $('start').hidden=$('slut').hidden=true;$('point').hidden=false;$('besked').hidden=true;$('p').textContent=0;$('pt').textContent='38 point redder dem';
+ tilstand='spiller';c.focus({preventScroll:true});bane.scrollIntoView({block:'end'});
+}
+function spark(tx){
+ const g=tyngde(),op=Math.max(b.y-r-gulv*.12,gulv*.3);
+ b.vy=-Math.sqrt(2*g*op);
+ b.vx=Math.max(-1,Math.min(1,(b.x-tx)/r))*W*.42+(Math.random()-.5)*W*(.18+point*.006);
+ point++;$('p').textContent=point;plus.push({x:b.x,y:b.y-r,t:0});
+ const h=HAENDELSER[point];if(h)besked(h);
+ if(point===8){vind=(Math.random()<.5?-1:1)*W*.55;vindTil=performance.now()+6000}
+ if(point===16)frys=1.3;
+ if(point===24){skala=.78;r*=skala}
+ if(point===38)$('pt').textContent='De er reddet. Du må godt stoppe.';
+}
+function taber(){
+ tilstand='slut';rystTil=performance.now()+350;bedst=Math.max(bedst,point);r=Math.min(r,(H-gulv-28)*.42);b.x=W/2-Math.min(24,W*.055)*3.6-r-14;b.y=gulv+28+(H-gulv-28)/2;b.v=0;b.vy=b.vx=0;$('point').hidden=$('besked').hidden=true;
+ $('sp').textContent=point;$('spt').textContent='point';
+ $('dom').textContent=DOMME.find(d=>point<=d[0])[1].replace('{p}',point);
+ const s=[];
+ if(ven!==null)s.push(point>ven?'Du slog din ven, som fik '+ven+'.':point===ven?'Præcis det samme som din ven.':'Din ven fik '+ven+'.');
+ if(united!==null)s.push(point>united?'United har kun '+united+' point i virkeligheden.':point===united?'Det er præcis lige så mange, som United har.':'United har '+united+'. De var altså bedre end dig.');
+ if(bedst>point)s.push('Dit bedste indtil nu er '+bedst+'.');
+ $('sml').textContent=s.join(' ');
+ setTimeout(()=>{if(tilstand==='slut'){$('slut').hidden=false;$('igen').focus({preventScroll:true})}},650);
+}
+function trin(dt){
+ if(frys>0){frys-=dt;return}
+ const nu=performance.now();
+ b.vy+=tyngde()*dt;if(nu<vindTil)b.vx+=vind*dt;
+ b.x+=b.vx*dt;b.y+=b.vy*dt;b.v+=b.vx*dt/r*.6;
+ if(b.x<r){b.x=r;b.vx=Math.abs(b.vx)*.85}if(b.x>W-r){b.x=W-r;b.vx=-Math.abs(b.vx)*.85}
+ if(b.y<r&&b.vy<0){b.y=r;b.vy*=-.3}
+ if(b.y+r>=gulv)taber();
+}
+function tegnBold(){
+ const hoej=Math.max(0,1-b.y/gulv),frygt=tilstand==='spiller'?Math.max(0,1-hoej*1.9):tilstand==='slut'?1:.4;
+ x.save();x.translate(b.x,b.y);x.rotate(Math.sin(b.v)*.35);x.fillStyle=F.gul;x.beginPath();x.arc(0,0,r,0,7);x.fill();
+ x.strokeStyle=F.ink;x.lineWidth=r*.13;x.lineCap='round';
+ const oe=r*(.2+.12*frygt);x.beginPath();x.moveTo(-r*.3,-r*.12-oe/2);x.lineTo(-r*.3,-r*.12+oe/2);x.moveTo(r*.3,-r*.12-oe/2);x.lineTo(r*.3,-r*.12+oe/2);x.stroke();
+ const k=r*(.24-.5*frygt);x.beginPath();x.moveTo(-r*.36,r*.42-k*.4);x.quadraticCurveTo(0,r*.42+k,r*.36,r*.42-k*.4);x.stroke();x.restore();
+}
+function tegn(dt){
+ x.save();if(performance.now()<rystTil&&!matchMedia('(prefers-reduced-motion:reduce)').matches)x.translate((Math.random()-.5)*10,(Math.random()-.5)*10);
+ x.clearRect(-9,-9,W+18,H+18);
+ if(performance.now()<vindTil&&tilstand==='spiller'){x.strokeStyle='#fff';x.lineWidth=5;x.lineCap='round';const f=performance.now()/1000*Math.sign(vind);for(let i=0;i<6;i++){const y=gulv*(.18+i*.13),X=(((f*.9+i*.37)%1)+1)%1*(W+160)-80;x.beginPath();x.moveTo(X,y);x.lineTo(X+54,y);x.stroke()}}
+ // Under stregen
+ x.fillStyle=F.moerk;x.fillRect(-9,gulv+26,W+18,H);
+ // Advarselstape
+ x.save();x.beginPath();x.rect(-9,gulv,W+18,28);x.clip();x.fillStyle=F.gul;x.fillRect(-9,gulv,W+18,28);x.fillStyle=F.ink;
+ for(let i=-40;i<W+60;i+=44){x.beginPath();x.moveTo(i,gulv+28);x.lineTo(i+22,gulv+28);x.lineTo(i+50,gulv);x.lineTo(i+28,gulv);x.fill()}x.restore();
+ x.fillStyle='#fff';x.font='900 '+Math.min(24,W*.055)+'px Archivo';x.textAlign='center';x.textBaseline='middle';x.fillText('Championship',W/2,gulv+28+(H-gulv-28)/2);
+ tegnBold();
+ x.fillStyle=F.roed;x.font='900 30px Archivo';plus=plus.filter(p=>(p.t+=dt)<.7);for(const p of plus){x.globalAlpha=1-p.t/.7;x.fillText('+1',p.x,p.y-12-p.t*50)}
+ x.restore();
+}
+function loekke(t){const dt=Math.min((t-sidst)/1000||0,1/30);sidst=t;if(tilstand==='spiller')trin(dt);tegn(dt);requestAnimationFrame(loekke)}
+
+// Bolden kan først sparkes igen, når den er næsten oppe og vende. Ellers kunne man bare hamre løs.
+const klar=()=>tilstand==='spiller'&&frys<=0&&b.vy>-gulv*.25;
+c.addEventListener('pointerdown',e=>{e.preventDefault();if(!klar())return;const k=c.getBoundingClientRect(),tx=e.clientX-k.left,ty=e.clientY-k.top;if(Math.hypot(tx-b.x,ty-b.y)<Math.max(r*1.75,58))spark(tx)});
+c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat&&klar()&&b.y>gulv*.5)spark(b.x+(Math.random()-.5)*r)}});
+$('spil').onclick=$('igen').onclick=start;
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
+$('udfordr').onclick=async()=>{const t='Jeg holdt United oppe til '+point+' point. Kan du slå det? '+location.origin+location.pathname+'#'+point;
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast('Udfordringen er kopieret.')}catch(e){prompt('Kopiér teksten:',t)}};
+new ResizeObserver(maal).observe(bane);maal();
+document.fonts.load('900 24px Archivo');requestAnimationFrame(loekke);
+fetch('../stilling.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{united=d.hold.find(h=>h.united).point}).catch(()=>{});
+</script>
+</body>
+</html>
