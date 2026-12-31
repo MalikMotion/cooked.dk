@@ -1104,4 +1104,10 @@ const EN={
 "{m} vil gerne låne Old Trafford igen.":"{m} would like to borrow Old Trafford again.",
 "Old Trafford var fyldt. Mest med suk.":"Old Trafford was full. Mostly of sighs.",
 "Drømmenes Teater. Publikum vågnede midt i det hele.":"The Theatre of Dreams. The crowd woke up halfway through.",
-"Der var kø ved udgangen længe før slutfløjtet.":"There was a queue at the exit long before the final whistle."};
+"Der var kø ved udgangen længe før slutfløjtet.":"There was a queue at the exit long before the final whistle.",
+"Tyven er fundet. Det var {aar}, og den tog {n} point.":"We found the thief. It was {aar}, and it took {n} points.",
+"Men {aar} er uskyldig. Dengang var der endnu mindre at stjæle.":"But {aar} is innocent. There was even less to steal back then.",
+"Tyven fra {aar} gik tomhændet hjem. Der er præcis lige lidt glæde i begge sæsoner.":"The thief from {aar} went home empty-handed. There is exactly as little joy in both seasons.",
+"{aar} nægter sig skyldig. Der mangler stadig {n} point.":"{aar} pleads not guilty. {n} points are still missing.",
+"Politiet efterlyser {aar}. Den løb med {n} point og al glæden.":"Police are looking for {aar}. It ran off with {n} points and all the joy.",
+"{aar} var gerningsmanden. {n} point er væk, og forsvaret så ingenting.":"{aar} did it. {n} points are gone, and the defence saw nothing."};
