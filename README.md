@@ -66,3 +66,7 @@ Kan et tal ikke hentes, bliver det seneste stående, og mangler det helt, kan de
 `assets/menu.js` sætter knappen "Menu" øverst til højre på alle sider. Navne og links står i listen `PUNKTER` øverst i filen, og jokes om Trofæskabet i `SKAB`. Links som `/#guide`, `/#krammer` og `/#chat` åbner den rigtige boks på forsiden. Spillene holder pause, mens menuen er åben.
 
 Under pointgrafen er der en slider med en bold (`assets/pointgraf.js`). Den følger grafens x-akse og stopper ved den seneste spillede kamp.
+
+## Ikon og fejlside
+
+Ikonet er tegnet i `assets/ikon.svg`. `favicon.ico` og `assets/ikon-180.png` (hjemmeskærm på iPhone) er lavet ud fra det. `404.html` vises for alle forkerte links. Forklaringerne står i `FORKLARINGER` nederst i filen.
