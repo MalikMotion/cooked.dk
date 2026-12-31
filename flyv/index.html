@@ -142,5 +142,6 @@ $('udfordr').onclick=async()=>{const t='Jeg slap forbi '+point+(point===1?' unds
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast('Udfordringen er kopieret.')}catch(e){prompt('Kopiér teksten:',t)}};
 new ResizeObserver(maal).observe(bane);maal();document.fonts.load('900 24px Archivo');requestAnimationFrame(loekke);
 </script>
+<script src="../assets/bevaegelse.js" defer></script>
 </body>
 </html>

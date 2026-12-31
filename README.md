@@ -43,3 +43,7 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 ## Slutlinjen
 
 Den gule linje nederst på forsiden ("It's going to be okay.") kommer ét ord ad gangen, tvivlen kommer bagefter, og det sidste ord skrider til sidst. Teksterne ligger i `index.html` ved `ok` og `okS` og skifter med Uniteds placering. Animationen starter forfra, hver gang man ruller ned til den, og er slået fra for folk, der har bedt om mindre bevægelse.
+
+## Bevægelser
+
+`assets/bevaegelse.js` giver tekster en kort bevægelse, når de skifter, og bruges på alle sider. Skal en ny tekst med, så tilføj dens id i en af listerne øverst i filen. Hurtige skift springes over, og alt er slået fra for folk, der har bedt om mindre bevægelse.
