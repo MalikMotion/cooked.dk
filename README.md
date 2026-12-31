@@ -26,7 +26,7 @@ Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linj
 Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilføjes i trinnet "Saml siden" i `opdater.yml`.
 
 ## Tudekiks
-`assets/tudekiks.js` viser boksen på forsiden. Tekster og de to svar står øverst i filen. Den gemmer intet og sætter ingen cookies.
+`assets/tudekiks.js` viser boksen på forsiden. Tekster og de to svar står øverst i filen. Den sætter ingen cookies. Når man svarer eller lukker, skriver den `tudekiks` i browserens localStorage, så boksen ikke kommer igen. Svaret bliver hverken gemt eller sendt.
 
 ## Spillet
 `spil/index.html`. Dommene står i `DOMME` og hændelserne i `HAENDELSER` øverst i scriptet. Links som `spil/#23` udfordrer en ven til at slå 23 point.

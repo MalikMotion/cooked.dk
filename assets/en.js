@@ -1085,4 +1085,6 @@ const EN={
 "Når du støtter siden":"When you support the site",
 "Knappen og QR-koden sender dig til MobilePay. Betalingen foregår dér efter MobilePays egne regler. Siden her får ikke besked om, at du har trykket.":"The button and the QR code take you to MobilePay. The payment happens there under MobilePay's own terms. This site isn't told that you clicked.",
 "Rune kan se din støtte i MobilePay.":"Rune can see your support in MobilePay.",
-"Klik her for at åbne MobilePay":"Tap here to open MobilePay"};
+"Klik her for at åbne MobilePay":"Tap here to open MobilePay",
+"Når du svarer på tudekiks":"When you answer the crybaby biscuit box",
+"Din browser husker, at du har set boksen, så den ikke kommer igen. Den husker ikke dit svar, og det bliver på din enhed. Vil du se boksen igen, kan du slette sidens data i browseren.":"Your browser remembers that you have seen the box, so it doesn't come back. It doesn't remember your answer, and it stays on your device. To see the box again, clear this site's data in your browser."};
