@@ -128,19 +128,21 @@ function nyMur(px){
 const naeste=()=>mure.find(q=>!q.forbi);
 const skilt=()=>{$('p').textContent=point;$('u').textContent=naeste().t};
 function start(){
- maal();point=0;mure=[];b.y=H*.42;landet=false;gnister=[];lys=[];fest=9;ansigt=foerAnsigt=sidsteAnsigt='';ansigtTid=-1;ansigtAlder=9;nuFart=maalFart();iver=salto=presset=itraek=0;snurrer=false;snor={u:0,v:0,fri:true};$('skilt').classList.remove('ned');nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
+ maal();point=0;mure=[];b.y=H*.42;landet=false;gnister=[];lys=[];fest=9;ansigt=foerAnsigt=sidsteAnsigt='';ansigtTid=-1;ansigtAlder=9;nuFart=maalFart();iver=itraek=0;saltoAlder=9;snor={u:0,v:0,fri:true};$('skilt').classList.remove('ned');nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
  $('start').hidden=$('slut').hidden=$('tavle').hidden=true;$('gem').hidden=false;$('gemsvar').textContent=VILKAAR;tilstand='spiller';skilt();flap();c.focus({preventScroll:true});scrollTo(0,0);
 }
 // Hoppet: bolden strækker sig og sender luft ud. iver stiger for hvert tryk og falder hurtigt igen,
-// så mange hurtige tryk giver mere luft, gnister, ringe og til sidst en hel saltomortale.
-let iver=0,hopAlder=9,hopKraft=0,salto=0,presset=0,itraek=0,snurrer=false;
-const iTraek=()=>itraek>4&&hopAlder<.4; // mindst 5 hurtige hop i træk
+// så mange hurtige tryk giver mere luft, gnister, ringe og ved det femte hurtige hop i træk én baglæns salto og et lille skub op.
+let iver=0,hopAlder=9,hopKraft=0,itraek=0,saltoAlder=9;
+const SALTO=.6; // sekunder. Klemmes sammen, strækker sig opad under drejningen, klemmes igen og falder til ro
+const KLEM=[[0,0],[.12,-.3],[.38,.42],[.72,-.22],[.88,.1],[1,0]];
+function klem(u){const i=KLEM.findIndex(k=>k[0]>=u);if(i<1)return 0;const[a,f]=KLEM[i-1],[b,t]=KLEM[i],q=(u-a)/(b-a);return f+(t-f)*q*q*(3-2*q)}
+function drej(u){const q=Math.min(1,Math.max(0,(u-.08)/.72));return-Math.PI*2*q*q*(3-2*q)}
 function flap(){
- b.vy=-H*.74;iver=Math.min(7,iver+1);itraek=hopAlder<.4?itraek+1:1;hopAlder=0;const vild=Math.max(0,iver-2)/5;hopKraft=.13+vild*.2;if(rolig.matches)return;
+ b.vy=-H*.74;iver=Math.min(7,iver+1);itraek=hopAlder<.4?itraek+1:1;hopAlder=0;if(itraek===5){b.vy*=1.25;saltoAlder=0}const vild=Math.max(0,iver-2)/5;hopKraft=.13+vild*.2;if(rolig.matches)return;
  for(let i=0;i<3+vild*7;i++){const a=Math.PI/2+(Math.random()-.5)*(1+vild*2),v=H*(.16+Math.random()*.16)*(1+vild);gnister.push({t:'p',x:b.x-r*.2,y:b.y+r*.9,vx:Math.cos(a)*v-fart()*.5,vy:Math.sin(a)*v,l:.45,m:.45,f:'#fff',s:r*(.16+Math.random()*.16)})}
  if(iver>3)for(let i=0;i<vild*12;i++){const a=Math.random()*Math.PI*2,v=H*(.35+vild*.4);gnister.push({t:'g',x:b.x+Math.cos(a)*r,y:b.y+Math.sin(a)*r,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5,m:.5,f:i%2?'#d5121e':'#ffd21f'})}
  if(iver>4)gnister.push({t:'o',x:b.x,y:b.y,vx:-fart()*.5,vy:0,l:.4,m:.4,f:iver>6?'#d5121e':'#fff'});
- if(itraek>4&&salto<.1)salto=Math.PI*2;
 }
 let united=null,valgt='',fraTavle='start';
 fetch('../stilling.json').then(r=>r.json()).then(d=>{united=d.hold.find(h=>h.navn==='Man. United')?.point??null}).catch(()=>{});
@@ -195,7 +197,7 @@ function trin(dt){
  if(tilstand!=='spiller')return fald(dt);
  b.vy+=H*2.35*dt;b.y+=b.vy*dt;
  if(b.y<r){b.y=r;b.vy=Math.max(b.vy,0)}
- nuFart+=(maalFart()-nuFart)*Math.min(1,dt*1.6);ansigtTid-=dt;ansigtAlder+=dt;iver=Math.max(0,iver-dt*2.6);presset=iTraek()?Math.min(4,presset+dt):0;const v=fart()*dt,w=bredde();for(const q of mure)q.x-=v;
+ nuFart+=(maalFart()-nuFart)*Math.min(1,dt*1.6);ansigtTid-=dt;ansigtAlder+=dt;iver=Math.max(0,iver-dt*2.6);const v=fart()*dt,w=bredde();for(const q of mure)q.x-=v;
  if(mure[0].x<-w)mure.shift();
  const s=mure[mure.length-1];if(s.x<W+w)nyMur(s.x+afstand());
  for(const q of mure){
@@ -287,7 +289,7 @@ function festen(dt){
 }
 function bold(){
  const trist=tilstand==='falder'||tilstand==='slut';x.save();x.translate(b.x,b.y);x.rotate(tilstand==='start'?0:Math.max(-.4,Math.min(.7,b.vy/H*.5)));
- if(!rolig.matches){if(salto)x.rotate(-salto);if(hopAlder<.5&&!trist){const k=hopKraft*Math.exp(-hopAlder*7)*Math.cos(hopAlder*22);x.scale(1-k*.8,1+k)}}
+ if(!rolig.matches){if(saltoAlder<SALTO){const u=saltoAlder/SALTO,k=trist?0:klem(u);x.scale(1/(1+k),1+k);x.rotate(drej(u))}else if(hopAlder<.5&&!trist){const k=hopKraft*Math.exp(-hopAlder*7)*Math.cos(hopAlder*22);x.scale(1-k*.8,1+k)}}
  if(!trist&&ansigtAlder<.32&&!rolig.matches){const k=Math.sin(ansigtAlder/.32*Math.PI)*.16;x.scale(1+k,1+k)}
  x.fillStyle='#1b0508';x.beginPath();x.arc(0,0,r+4,0,7);x.fill();x.fillStyle='#ffd21f';x.beginPath();x.arc(0,0,r,0,7);x.fill();
  trist?ansigtet('trist'):levendeAnsigt();x.restore();
@@ -308,9 +310,8 @@ function nedrykning(){
 }
 function tegn(dt){
  hopAlder+=dt;
- // Fra det femte hurtige hop i træk snurrer bolden rundt, hurtigere og hurtigere. Bagefter er den rundtosset.
- if(tilstand==='spiller'&&iTraek()&&!rolig.matches){snurrer=true;salto-=dt*(11+presset*6);if(salto<=0)salto+=Math.PI*2}
- else{salto=Math.max(0,salto-dt*13);if(snurrer&&!salto){snurrer=false;if(tilstand==='spiller')skift('skel',1.4)}}
+ // Efter saltoen er bolden lidt rundtosset.
+ if(saltoAlder<SALTO){saltoAlder+=dt;if(saltoAlder>=SALTO&&tilstand==='spiller'&&!rolig.matches)skift('skel',1.4)}
  x.save();x.clearRect(0,0,W,H+T+S);
  if((ryst-=dt)>0&&!rolig.matches)x.translate((Math.random()-.5)*9,(Math.random()-.5)*9);
  festen(tilstand==='start'||document.querySelector('dialog[open]')?0:dt);for(const q of mure){mur(q);maalnet(q)}x.restore();streg();nedrykning();bold();
