@@ -29,12 +29,20 @@ const LYD=(()=>{
   godkendt(t){floejt(t,.12);tone(t+.16,.14,659,659,.25);tone(t+.27,.28,880,880,.25)},
   tavle(t){[523,659,784,1047].forEach((f,i)=>tone(t+i*.09,i===3?.5:.14,f,f,.28))}
  };
+ // iPhone slukker ellers lyden fra spil på nettet, når telefonen står på lydløs
+ function session(){try{if(navigator.audioSession)navigator.audioSession.type=L.til?'playback':'auto'}catch(e){}}
  const L={til:true,LYDE,klar,
   // Skal kaldes, mens man trykker, ellers holder telefonen lyden slukket
-  vaek(){try{if(!a){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;klar(new C())}if(a.state!=='running'&&!document.hidden)a.resume().catch(()=>{})}catch(e){}},
+  vaek(){try{
+   if(!L.til)return;
+   if(!a){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;session();klar(new C())}
+   if(a.state!=='running'&&!document.hidden){a.resume().catch(()=>{});const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,a.sampleRate);s.connect(a.destination);s.start()}
+  }catch(e){}},
   spil(navn,n){if(!L.til||!a||a.state!=='running')return;const t=a.currentTime;if(t-(sidst[navn]??-1)<.05)return;sidst[navn]=t;try{LYDE[navn](t+.005,n)}catch(e){}},
-  stille(v){L.til=!v;if(ud){ud.gain.cancelScheduledValues(0);ud.gain.value=v?0:STYRKE}}
+  stille(v){L.til=!v;session();if(ud){ud.gain.cancelScheduledValues(0);ud.gain.value=v?0:STYRKE}}
  };
+ // Telefonen kan slukke lydmotoren undervejs, for eksempel ved et opkald. Næste tryk vækker den igen.
+ for(const h of['touchend','click','keydown'])document.addEventListener(h,()=>{if(a)L.vaek()},{capture:true,passive:true});
  document.addEventListener('visibilitychange',()=>{if(a)document.hidden?a.suspend().catch(()=>{}):a.resume().catch(()=>{})});
  return L;
 })();
