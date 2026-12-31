@@ -35,7 +35,7 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 `flyv/index.html`. Flappy-spil, hvor hver mur er en undskyldning. Teksterne ligger i `assets/undskyldninger.js` og deles med undskyldningshjulet. Links som `flyv/#12` udfordrer en ven.
 
 ## Bliver United mestre i år?
-`assets/mester.js`. "Ja" flytter sig altid. Drillerierne står i `DRILLERI` øverst i filen. Linket `/#mester` går direkte til spørgsmålet.
+`assets/mester.js`. "Ja" flytter sig altid. Hvert forsøg giver en ny kommentar fra `DRILLERI` øverst i filen. Linket `/#mester` går direkte til spørgsmålet.
 
 ## Dengang-maskinen
 `dengang/index.html`. Tallene (`S`) er beregnet af `scripts/dengang.py` ud fra public domain-data fra [football-datasets](https://github.com/datasets/football-datasets). Jokes står i `JOKES`, én pr. sæson. Når en sæson er slut, skal den tilføjes i `S`, `JOKES` og `POKALER`.
