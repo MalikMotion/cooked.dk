@@ -2,6 +2,7 @@
    Får tallene fra stilling.json (saeson.forloeb) via pointgraf(saeson). */
 (()=>{
 const TITEL='Kampen mod de 38 point';
+const Y_AKSE='Point',X_AKSE='Kampe';
 const BAG='{n} point bagud.',PAA='Præcis på kursen.',FORAN='{n} point foran kursen.',NAAET='De nåede det. Øv.';
 const boks=document.getElementById('pointgraf');
 const stil=document.createElement('style');
@@ -47,14 +48,15 @@ const V=()=>30,H=()=>14;
 let X,Y;
 function tegn(w){
  W=w;
- const h=Math.round(Math.max(250,Math.min(400,w*.4))),k=L.length-1,slut=L[k].p,top=Math.max(42,Math.ceil(slut/10)*10+2);
- X=i=>n(V()+i*(w-V()-H())/38);Y=p=>n(h-30-p*(h-44)/top);
+ const h=Math.round(Math.max(290,Math.min(430,w*.4))),k=L.length-1,slut=L[k].p,top=Math.max(42,Math.ceil(slut/10)*10+2);
+ X=i=>n(V()+i*(w-V()-H())/38);Y=p=>n(h-58-p*(h-88)/top);
  const smal=w<520,sti=L.map((q,i)=>(i?'L':'M')+X(i)+' '+Y(q.p)).join('');
  const svg=boks.querySelector('svg');svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('height',h);
  svg.setAttribute('aria-label','United har '+slut+' point efter '+k+' kampe. Med ét point pr. kamp skulle de have haft '+k+'.');
  let s='';
  for(let p=0;p<=top;p+=10)s+='<path d="M'+X(0)+' '+Y(p)+'H'+X(38)+'" stroke="#e6e0e0" stroke-width="'+(p?1.5:3)+'"/><text x="0" y="'+(Y(p)+5)+'" fill="#5c4a4d">'+p+'</text>';
- for(const i of smal?[1,19,38]:[1,10,19,28,38])s+='<text x="'+X(i)+'" y="'+(h-4)+'" text-anchor="middle" fill="#5c4a4d">'+(i===1?'Kamp ':'')+i+'</text>';
+ for(const i of smal?[1,19,38]:[1,10,19,28,38])s+='<text x="'+X(i)+'" y="'+(h-32)+'" text-anchor="middle" fill="#5c4a4d">'+i+'</text>';
+ s+='<text x="0" y="14" fill="#1b0508" font-weight="850">'+Y_AKSE+'</text><text x="'+X(19)+'" y="'+(h-5)+'" text-anchor="middle" fill="#1b0508" font-weight="850">'+X_AKSE+'</text>';
  s+='<path d="M'+X(0)+' '+Y(0)+'L'+X(38)+' '+Y(38)+'" stroke="#1b0508" stroke-width="4" stroke-dasharray="12 8" fill="none"/>';
  s+='<text x="'+(X(38)-2)+'" y="'+(Y(38)-14)+'" text-anchor="end" fill="#1b0508" font-weight="850" stroke="#fff" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Benchmark: 38 point</text>';
  if(vist)s+='<path class="pg-tegn" pathLength="1" d="'+sti+'" stroke="#d5121e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/>';
