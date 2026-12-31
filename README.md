@@ -32,6 +32,8 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 `spil/index.html`. Dommene står i `DOMME` og hændelserne i `HAENDELSER` øverst i scriptet. Links som `spil/#23` udfordrer en ven til at slå 23 point.
 
 ## Flyv fra ansvaret
+Top 10 ligger i Supabase (`scripts/flyv-top.sql`): kun navn, point og tidspunkt, slettet efter 30 dage. United står på listen med sine point fra `stilling.json`. Sådan fjerner man et navn: se øverst i sql-filen.
+
 `flyv/index.html`. Flappy-spil, hvor hver mur er en undskyldning. Teksterne ligger i `assets/undskyldninger.js` og deles med undskyldningshjulet. Links som `flyv/#12` udfordrer en ven. Hullerne er mål med net (`maalnet`). Taber man, falder bolden gennem nedrykningsstregen (`fald`, `streg`), og ordet Nedrykning glider ind. Ansigterne står i `ANSIGTER` og `ansigtet`, hoppet i `flap`, og festen for hvert 5. mål (`RYK`) i `fejr`. Trykker man hurtigt i over et sekund, snurrer bolden (`presset`).
 
 ## Bliver United mestre i år?
