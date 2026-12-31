@@ -227,7 +227,7 @@ dialog :focus-visible{outline-color:var(--mid)}
 <section class="kamp" id="kamp" aria-labelledby="kampT" hidden><div class="in">
  <div><h2 id="kampT">Næste nedtur om</h2>
   <div class="ned" id="ned" role="timer" aria-labelledby="kampT">
-   <div><b id="nD">0</b><span id="nDt">dage</span></div><div><b id="nT">00</b><span id="nTt">timer</span></div><div><b id="nM">00</b><span>min.</span></div><div><b id="nS">00</b><span>sek.</span></div>
+   <div><b id="nD">00</b><span id="nDt">dage</span></div><div><b id="nT">00</b><span id="nTt">timer</span></div><div><b id="nM">00</b><span>min.</span></div><div><b id="nS">00</b><span>sek.</span></div>
   </div>
   <p class="hvem" id="hvem"></p><p class="naar" id="naar"></p></div>
  <div class="dom" id="dom"><p class="res" id="res"></p><blockquote id="joke" aria-live="polite"></blockquote>
@@ -415,7 +415,7 @@ function tik(){
  $('ned').hidden=rest<=0;saet('hvem',opstilling(k).join(' – '));
  if(rest>0){
   const sek=Math.floor(rest/1e3),d=Math.floor(sek/86400),t=Math.floor(sek/3600)%24;
-  saet('kampT','Næste nedtur om');saet('nD',d);saet('nDt',d===1?'dag':'dage');saet('nT',to(t));saet('nTt',t===1?'time':'timer');saet('nM',to(Math.floor(sek/60)%60));saet('nS',to(sek%60));
+  saet('kampT','Næste nedtur om');saet('nD',to(d));saet('nDt',d===1?'dag':'dage');saet('nT',to(t));saet('nTt',t===1?'time':'timer');saet('nM',to(Math.floor(sek/60)%60));saet('nS',to(sek%60));
   const dag=start.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long',...TZ});
   saet('naar','Premier League, '+dag+(k.fast?' kl.\u00a0'+start.toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit',...TZ}):'. Tidspunktet er ikke fastlagt.'));
  }else if(-rest<SPILLETID){saet('kampT','Det sker lige nu.');saet('naar','Kampen er i gang. Hold øje med din United-vens puls.')}
