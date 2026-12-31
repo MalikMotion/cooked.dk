@@ -10,7 +10,7 @@ const PUNKTER=tr([
  ['Fornægtelses\u00adtesten','#test'],
  ['Hold United oppe','spil/'],
  ['Flyv fra ansvaret','flyv/'],
- ['Kør holdbussen','bus/'],
+ ['Kør turen selv','koer/'],
  ['Dengang-maskinen','dengang/'],
  ['Overlevelses\u00adguiden','#guide'],
  ['Find vej til næste sæson','#rute'],

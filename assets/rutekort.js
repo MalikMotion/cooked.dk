@@ -1,6 +1,6 @@
 /* Kortet i boksen "Find vej til næste sæson".
    Hold i Championship 2026/27: navn, km ad vej fra Old Trafford, en bemærkning, hvor stadionet ligger på kortet, og køretid i minutter.
-   Afstand og køretid i bil er fra rome2rio.com, slået op 31-12-2026. Bruges også af bussimulatoren /bus/. Tjek holdene hver sommer.
+   Afstand og køretid i bil er fra rome2rio.com, slået op 31-12-2026. Bruges også af køresimulatoren /koer/. Tjek holdene hver sommer.
    Et nyt sted: x = (længdegrad + 5,35) * 61,15 og y = (54,45 - breddegrad) * 100. Side er v eller h: hvor navnet står.
    Kystlinjen er fra Natural Earth, som er frit at bruge (naturalearthdata.com). */
 const RUTE=tr([
@@ -27,7 +27,7 @@ const VEJENE=[
 function ruteKort(){
  const svg=(n,a,h='')=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;return e};
  const rod=document.getElementById('modalContent'),afstand=km=>km?kmTekst(km):tr('Start'),rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
- rod.innerHTML='<p>Rykker United ned, skal de på udebane her næste sæson.</p><div class="rk"></div><div class="rk-stop" aria-live="polite"><b></b><i></i><span></span><small></small></div><div class="acts"><button class="btn" id="rkNaeste"></button><a class="btn ink" id="rkKoer">Kør selv</a><button class="btn alt" onclick="shareText(tr(&quot;Rykker United ned, går turen til Blackburn, Derby og Cardiff næste år. Book bussen nu.&quot;))">Del ruten</button></div><p class="small">Tryk på en by, eller tag bussen. Alle ruter starter i Manchester, og vejene er forenklet. Afstand og køretid er i bil fra Old Trafford (rome2rio.com). Satire, ikke en forudsigelse.</p>';
+ rod.innerHTML='<p>Rykker United ned, skal de på udebane her næste sæson.</p><div class="rk"></div><div class="rk-stop" aria-live="polite"><b></b><i></i><span></span><small></small><a class="btn" id="rkKoer"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="10"/><path d="M2.5 11.5h6M15.500 11.500h6M12 15v7"/></g><circle cx="12" cy="12" r="3.400" fill="currentColor"/></svg><span></span></a></div><div class="acts"><button class="btn ink" id="rkNaeste"></button><button class="btn alt" onclick="shareText(tr(&quot;Rykker United ned, går turen til Blackburn, Derby og Cardiff næste år. Book bussen nu.&quot;))">Del ruten</button></div><p class="small">Tryk på en by, eller tag bilen. Alle ruter starter i Manchester, og vejene er forenklet. Afstand og køretid er i bil fra Old Trafford (rome2rio.com). Satire, ikke en forudsigelse.</p>';
  const kort=svg('svg',{viewBox:'0 0 440 420',role:'group','aria-label':tr('Kort over England og Wales med udebanerne')},
   `<path class="a" d="${KYST.a}"/><path class="w" d="${KYST.w}"/><path class="e" d="${KYST.e}"/><g aria-hidden="true"><text class="land" x="292" y="222">${tr('ENGLAND')}</text><text class="land" x="86" y="238">${tr('WALES')}</text><text class="hav" x="70" y="92">${tr('Irske Hav')}</text><text class="hav" x="368" y="66">${tr('Nordsøen')}</text><text class="europa" x="428" y="402">${tr('Europa er den vej')} →</text></g>`
   +VEJENE.map(d=>`<path class="vej" d="${d}"/>`).join('')+VEJENE.map(d=>`<path class="koert" d="${d}"/>`).join(''));
@@ -35,22 +35,22 @@ function ruteKort(){
   const l={v:[-17,6,'end'],h:[17,6,'start'],o:[0,-14,'middle'],n:[0,27,'middle']}[side],b=navn.length*11.4+10,bx=x+l[0]-(l[2]==='end'?b-5:l[2]==='middle'?b/2:5);
   const g=svg('g',{class:'by',tabindex:0,role:'button','aria-label':navn+', '+afstand(km)},`<rect x="${Math.min(bx,x-12)}" y="${Math.min(y+l[1]-20,y-12)}" width="${Math.max(bx+b,x+12)-Math.min(bx,x-12)}" height="${Math.max(y+l[1]+7,y+12)-Math.min(y+l[1]-20,y-12)}" fill="transparent"/><circle cx="${x}" cy="${y}" r="6.5"/><text x="${x+l[0]}" y="${y+l[1]}" text-anchor="${l[2]}">${navn}</text>`);
   g.onclick=()=>til(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();til(i)}};kort.append(g);return g});
- const bus=svg('g',{class:'bus','aria-hidden':'true'},'<g><rect x="-17" y="-12" width="34" height="19" rx="4"/><path d="M-12-7h6v6h-6zM-3-7h6v6h-6zM6-7h7v6H6z"/><circle cx="-9" cy="8" r="4"/><circle cx="9" cy="8" r="4"/></g>');kort.append(bus);
+ const bil=svg('g',{class:'bil','aria-hidden':'true'},'<g><path class="k" d="M-19 6V-1Q-19-4-15-5L-11-5L-6-13H6L12-5L16-4Q19-3 19 0V6Z"/><path d="M-6.500-5L-3.500-10H-.5V-5ZM2-10H4.500L8-5H2Z"/><circle cx="-10" cy="7" r="4.500"/><circle cx="10" cy="7" r="4.500"/></g>');kort.append(bil);
  rod.querySelector('.rk').append(kort);
  const koert=[...kort.querySelectorAll('.koert')],laengde=koert.map(p=>p.getTotalLength());
- let by=0,ude=0,maal=0,tur=0,vender=1; // by = ruten, bussen er på (0 = Old Trafford). ude = hvor langt den er, 0 til 1
+ let by=0,ude=0,maal=0,tur=0,vender=1; // by = ruten, bilen er på (0 = Old Trafford). ude = hvor langt den er, 0 til 1
  function saet(n,u,frem=0){
   const v=koert[Math.max(0,n-1)],l=laengde[Math.max(0,n-1)],p=v.getPointAtLength(l*u);
   if(frem){const a=v.getPointAtLength(l*Math.max(0,u-.02)),b=v.getPointAtLength(l*Math.min(1,u+.02));if(Math.abs(b.x-a.x)>.05)vender=(b.x-a.x)*frem>0?1:-1}
-  bus.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);bus.firstChild.setAttribute('transform',`scale(${.84*vender} .84)`);
+  bil.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);bil.firstChild.setAttribute('transform',`scale(${.84*vender} .84)`);
   koert.forEach((q,k)=>{const m=laengde[k],her=k===n-1&&u>0;q.style.strokeDasharray=m+' '+(m+9);q.style.strokeDashoffset=m*(1-u);q.style.visibility=her?'visible':'hidden'});by=n;ude=u;
  }
  function til(i){
   maal=i;const nr=++tur,fraBy=by,fraUde=ude,[navn,km,tekst,,,,min]=RUTE[i],s=rod.querySelector('.rk-stop').children;[navn,afstand(km),tekst,min?tr('{tid} i bil. I snit {fart}.',{tid:tidTekst(min).replace(/\.$/,''),fart:fartTekst(km/min*60)}):tr('Der er ingen kø på vej hertil.')].forEach((t,n)=>s[n].textContent=t);
   byer.forEach((g,n)=>{g.classList.toggle('her',n===i);n===i?g.setAttribute('aria-current','true'):g.removeAttribute('aria-current')});
-  document.getElementById('rkNaeste').textContent=i<RUTE.length-1?tr('Næste rute'):tr('Kør hjem og græd');document.getElementById('rkKoer').href='bus/'+(ENGELSK?'?lang=en':'?lang=da')+(i?'#'+BYNR(navn):'');
+  document.getElementById('rkNaeste').textContent=i<RUTE.length-1?tr('Næste rute'):tr('Kør hjem og græd');document.querySelector('#rkKoer span').textContent=i?tr('Kør turen til {by} i simulatoren',{by:navn}):tr('Kør selv i simulatoren');document.getElementById('rkKoer').href='koer/'+(ENGELSK?'?lang=en':'?lang=da')+(i?'#'+BYNR(navn):'');
   if(rolig||fraBy===i&&fraUde===1||!i&&!fraUde)return saet(i,i?1:0);
-  // Først hjem til Old Trafford ad den vej, bussen kom, og så ud ad den nye
+  // Først hjem til Old Trafford ad den vej, bilen kom, og så ud ad den nye
   const samme=fraBy===i,hjem=samme||!fraUde?0:250+laengde[fraBy-1]*fraUde*1.6,ud=i?500+laengde[i-1]*2.6:0,start=performance.now(),blid=u=>u*u*(3-2*u),u0=samme?fraUde:0;
   (function koer(nu){if(nr!==tur||!kort.isConnected)return;const t=Math.max(0,nu-start);if(t<hjem)saet(fraBy,fraUde*(1-blid(t/hjem)),-1);else{const u=ud?Math.min(1,(t-hjem)/ud):1;saet(i,i?u0+(1-u0)*blid(u):0,1);if(u>=1)return}requestAnimationFrame(koer)})(start);
  }

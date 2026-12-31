@@ -98,6 +98,7 @@ Nulstil stemmerne i Supabase med `delete from privat.stemmer;`.
 ## Privatliv
 `privatliv/index.html` fortæller, hvad GitHub og Supabase registrerer. Ret den, hver gang siden begynder at sende eller gemme noget nyt.
 
-### Bussen
+### Køresimulatoren
 
-`bus/index.html` og `assets/bus.js`. Man kører holdbussen til en af næste sæsons udebaner i rigtig tid. Byer, km og køretid står i `RUTE` i `assets/rutekort.js` (rome2rio.com, slået op 31-12-2026) og bruges både på kortet og i bussen. Fartgrænserne (`GRAENSE`) er for busser over 12 meter i England (gov.uk/speed-limits). Fordelingen på by, landevej og motorvej (`VEJE`) er et skøn. `plan` sætter trafikken, så en god tur varer lige så længe som i virkeligheden. Skjuler man fanen, holder bussen stille. Hvor langt man er, står kun i adressen. Teksterne fra passagererne står i `SNAK`. `?time=22` viser natten.
+`koer/index.html` og `assets/koer.js`. Man kører fra Old Trafford til en af næste sæsons udebaner i rigtig tid. Byer, km og køretid står i `RUTE` i `assets/rutekort.js` (rome2rio.com, slået op 31-12-2026) og bruges både på kortet og i simulatoren. Fartgrænserne (`GRAENSE`) er for biler i England (gov.uk/speed-limits). Fordelingen på by, landevej og motorvej (`VEJE`) er et skøn. `plan` sætter trafikken, så en god tur varer lige så længe som i virkeligheden. Skjuler man fanen, holder bilen stille. Hvor langt man er, står kun i adressen. Teksterne fra passagererne står i `SNAK`. `?time=22` viser natten.
+`bus/` sender videre til `koer/`, fordi siden først lå der.
