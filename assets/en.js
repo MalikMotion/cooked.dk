@@ -730,7 +730,7 @@ const EN={
 "Mere fart!":"Speed up!",
 "Rune Steiness er ansvarlig for siden. Skriv til":"Rune Steiness is responsible for the site. Write to",
 "Når du skriver dig på top 10":"When you add yourself to the top 10",
-"I Flyv fra ansvaret kan du gemme et navn og dine point. Alle kan se dem på tavlen, og de bliver slettet efter 30 dage. Du behøver ikke bruge dit rigtige navn. Tavlen ligger også hos Supabase med samme tekniske log.":"In Fly from responsibility you can save a name and your points. Everyone can see them on the board, and they are deleted after 30 days. You don't have to use your real name. The board is also at Supabase, with the same technical log.",
+"I Flyv fra ansvaret kan du gemme et navn og dine point. Alle kan se dem på tavlen, og de bliver slettet efter 30 dage. Du behøver ikke bruge dit rigtige navn. Tavlen ligger også hos Supabase med samme tekniske log.":"In Fly from Blame you can save a name and your points. Everyone can see them on the board, and they are deleted after 30 days. You don't have to use your real name. The board is also at Supabase, with the same technical log.",
 "Skriv dig på tavlen":"Put yourself on the board",
 "Kælenavn":"Nickname",
 "Gem":"Save",
@@ -751,4 +751,11 @@ const EN={
 "Du har {p} point. United har {u}. Klubben ringer nok i morgen.":"You have {p} points. United have {u}. Expect a call from the club tomorrow.",
 "Du har {p} point. United har {u}. Og du var gratis.":"You have {p} points. United have {u}. And you were free.",
 "Du har {p} point. United har {u}. De kalder det en genopbygning.":"You have {p} points. United have {u}. They call it a rebuild.",
-"Du har {p} point og bliver oppe. United har {u}.":"You have {p} points and stay up. United have {u}."};
+"Du har {p} point og bliver oppe. United har {u}.":"You have {p} points and stay up. United have {u}.",
+"Brug undskyldning ({n})":"Use an excuse ({n})",
+"Dagens 3 undskyldninger er brugt. Nu må du sige undskyld.":"Today's 3 excuses are used up. Now you have to say sorry.",
+"Undskyldningen er godkendt.":"Excuse accepted.",
+"Undskyldningen er godkendt. Dommeren sukker.":"Excuse accepted. The referee sighs.",
+"Undskyldningen er godkendt. Det var den sidste i dag.":"Excuse accepted. That was the last one today.",
+"Når du bruger en undskyldning":"When you use an excuse",
+"I Flyv fra ansvaret har du tre undskyldninger om dagen. Din browser husker datoen, og hvor mange du har brugt. Det bliver på din enhed og bliver slettet, når du åbner spillet en anden dag.":"In Fly from Blame you get three excuses a day. Your browser remembers the date and how many you have used. It stays on your device and is deleted when you open the game on another day."};

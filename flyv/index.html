@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Flyv fra ansvaret | Survival Watch</title>
-<script src="../assets/sprog.js?v=8"></script>
+<script src="../assets/sprog.js?v=9"></script>
 <meta name="description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
 <meta property="og:title" content="Flyv fra ansvaret">
 <meta property="og:description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
@@ -37,8 +37,10 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 /* Stregen og gulvet tegnes på lærredet, så bolden kan falde igennem. Skiltet gør plads til den. */
 .skilt>*{transition:opacity .2s}.skilt.ned>*{opacity:0}
 #slut,#tavle{max-height:calc(100% - 16px);overflow:auto}
+.kort .btn.gul{background:var(--yellow);color:var(--ink)}
+.kort #brugt{font-weight:750}
 /* Lave skærme: knapperne kommer før navnefeltet, så man altid kan spille videre uden at rulle */
-@media(max-height:620px){#slut:not([hidden]){display:flex;flex-direction:column}#slut .acts{order:1;margin-top:12px}#slut #gem{order:2;margin-top:14px;padding-top:10px}}
+@media(max-height:620px){#slut:not([hidden]){display:flex;flex-direction:column}#slut #brugt{order:1}#slut .acts{order:1;margin-top:12px}#slut #gem{order:2;margin-top:14px;padding-top:10px}}
 #gem{margin-top:16px;border-top:3px solid var(--ink);padding-top:14px}
 #gem label{display:block;font-weight:850;font-size:18px;line-height:1.2}
 #gem div{display:flex;gap:8px;margin-top:8px}
@@ -56,7 +58,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 #fork{font-weight:850;font-size:20px;line-height:1.25}
 footer{padding-block:28px}
 @media(max-width:480px){.skilt{gap:14px;padding:0 16px}.skilt b{font-size:46px}.kort .btn{padding:14px 13px;font-size:16px}.kort .acts{gap:8px;margin-top:16px}.kort p{font-size:17px;margin-top:10px}#fork{font-size:18px}}
-@media(max-width:350px){.kort{padding:16px}.kort h2{font-size:24px}.kort p{font-size:15.5px;margin-top:8px}#fork{font-size:16.5px}.kort .btn{padding:13px 11px;font-size:15px}.kort .acts{margin-top:12px}}
+@media(max-width:350px){.kort{padding:16px}.kort h2{font-size:24px}.kort p{font-size:15.5px;margin-top:8px}#fork{font-size:16.5px}.kort .btn{padding:13px 10px;font-size:14.5px}.kort .acts{margin-top:12px;gap:7px}}
 @media(max-height:500px){.top{padding-block:10px}.ramme{height:max(300px,calc(100svh - 42px))}.skilt{height:62px}.tape{height:14px}.skilt b{font-size:38px}.kort{padding:14px 22px;width:min(600px,calc(100% - 32px))}.kort h1,.kort h2{font-size:26px}.kort p{font-size:16px;margin-top:6px}#fork{font-size:17px}.kort .acts{margin-top:10px}.kort .btn{padding:11px 16px}}
 @media(min-width:901px){.ramme{border:6px solid var(--ink);border-bottom:0}}
 </style>
@@ -70,7 +72,8 @@ footer{padding-block:28px}
    <div class="kort" id="start"><h1>Flyv fra ansvaret.</h1><p id="regler">Tryk for at flyve op. Hver mur er en undskyldning. Rammer du den, er det din.</p><div class="acts"><button class="btn red" id="spil">Flyv</button><button class="btn" id="setop">Top 10</button></div></div>
    <div class="kort" id="slut" hidden><h2 id="ramte"></h2><p id="fork"></p><p id="sml"></p>
     <form id="gem"><label for="navnet">Skriv dig på tavlen</label><div><input id="navnet" maxlength="16" placeholder="Kælenavn" autocomplete="nickname" enterkeyhint="done" required><button class="btn">Gem</button></div><p id="gemsvar" role="status"></p></form>
-    <div class="acts"><button class="btn red" id="igen">Prøv igen</button><button class="btn" id="udfordr">Udfordr en ven</button></div></div>
+    <p id="brugt" hidden></p>
+    <div class="acts"><button class="btn gul" id="brug"></button><button class="btn red" id="igen">Prøv igen</button><button class="btn" id="udfordr">Udfordr en ven</button></div></div>
    <div class="kort" id="tavle" hidden><h2>Top 10</h2><ol id="liste" tabindex="0" aria-label="Top 10"></ol><p id="tavlesvar" role="status"></p><div class="acts"><button class="btn red" id="flyvigen">Flyv</button><button class="btn" id="tilbage">Tilbage</button></div></div>
   </div>
   <div class="tape" id="tape"></div>
@@ -127,8 +130,20 @@ function nyMur(px){
 }
 const naeste=()=>mure.find(q=>!q.forbi);
 const skilt=()=>{$('p').textContent=point;$('u').textContent=naeste().t};
-function start(){
- maal();point=0;mure=[];b.y=H*.42;landet=false;gnister=[];lys=[];fest=9;ansigt=foerAnsigt=sidsteAnsigt='';ansigtTid=-1;ansigtAlder=9;nuFart=maalFart();iver=itraek=0;yeahAlder=9;snor={u:0,v:0,fri:true};$('skilt').classList.remove('ned');nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
+// Efter et uheld kan man bruge en undskyldning og flyve videre med sine point, ANTAL gange om dagen.
+// Browseren husker kun dagens dato og antallet, og først når man trykker. Intet bliver sendt. Gårsdagens tal bliver slettet.
+const ANTAL=3,NAVN='undskyldninger',idag=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+let husk='';
+function brugte(){let v=husk;try{v=localStorage.getItem(NAVN)||husk}catch(e){}const[d,n]=v.split(':');if(d===idag())return Math.min(ANTAL,Math.max(0,+n||0));if(v){husk='';try{localStorage.removeItem(NAVN)}catch(e){}}return 0}
+function visUndskyldning(){const n=ANTAL-brugte();$('brug').hidden=!n;$('brugt').hidden=!!n;$('brug').textContent=tr('Brug undskyldning ({n})',{n});$('brugt').textContent=tr('Dagens 3 undskyldninger er brugt. Nu må du sige undskyld.')}
+function brugUndskyldning(){
+ const n=brugte();if(tilstand!=='slut'||n>=ANTAL)return visUndskyldning();
+ husk=idag()+':'+(n+1);try{localStorage.setItem(NAVN,husk)}catch(e){}
+ start(point);toast(tr(['Undskyldningen er godkendt.','Undskyldningen er godkendt. Dommeren sukker.','Undskyldningen er godkendt. Det var den sidste i dag.'][n]));
+}
+brugte();
+function start(fra=0){
+ maal();point=fra;mure=[];b.vy=0;b.y=H*.42;landet=false;gnister=[];lys=[];fest=9;ansigt=foerAnsigt=sidsteAnsigt='';ansigtTid=-1;ansigtAlder=9;nuFart=maalFart()*(fra?.8:1);iver=itraek=0;yeahAlder=9;snor={u:0,v:0,fri:true};$('skilt').classList.remove('ned');nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
  $('start').hidden=$('slut').hidden=$('tavle').hidden=true;$('gem').hidden=false;$('gemsvar').textContent=VILKAAR;tilstand='spiller';skilt();flap();c.focus({preventScroll:true});scrollTo(0,0);
 }
 // Hoppet: bolden strækker sig og sender luft ud. iver stiger for hvert tryk og falder hurtigt igen,
@@ -195,7 +210,7 @@ function fald(dt){
  if(!landet){
   b.vy+=H*2.35*dt;b.y+=b.vy*dt;
   if(!snor.fri){snor.u=Math.max(0,b.y+r-H);if(snor.u>T+r*1.1){snor.fri=true;snor.v=0;tekstTid=0;$('skilt').classList.add('ned')}}
-  if(b.y>=hvile()){b.y=hvile();if(b.vy>H*.35)b.vy*=-.22;else{b.vy=0;landet=true;setTimeout(()=>{if(tilstand!=='falder')return;tilstand='slut';$('slut').hidden=false;$('igen').focus({preventScroll:true})},450)}}
+  if(b.y>=hvile()){b.y=hvile();if(b.vy>H*.35)b.vy*=-.22;else{b.vy=0;landet=true;setTimeout(()=>{if(tilstand!=='falder')return;tilstand='slut';visUndskyldning();$('slut').hidden=false;$('igen').focus({preventScroll:true})},450)}}
  }
  if(snor.fri){tekstTid+=dt;if(rolig.matches)snor.u=0;else{snor.v+=(-900*snor.u-7*snor.v)*dt;snor.u+=snor.v*dt}}
 }
@@ -216,11 +231,6 @@ function trin(dt){
 }
 function mur(q){
  const w=bredde(),top=q.y-q.h/2,bund=q.y+q.h/2;x.fillStyle=q.k.farve;x.fillRect(q.x,-9,w,top+9);x.fillRect(q.x,bund,w,H-bund+T+r*1.2);
- // Navnet skrives på det længste stykke
- const l=Math.max(top,H-bund),y=top>H-bund?top/2:(bund+H)/2;
- x.save();x.translate(q.x+w/2,y);x.rotate(-Math.PI/2);x.fillStyle=q.k.tekst;x.textAlign='center';x.textBaseline='middle';
- let f=w*.46;x.font='900 '+f+'px Archivo';const tb=x.measureText(q.k.navn).width;if(tb>l-24){f*=(l-24)/tb;x.font='900 '+f+'px Archivo'}
- x.fillText(q.k.navn,0,f*.06);x.restore();
 }
 // Hvert hul er et mål. Nettet følger med bolden et stykke og svirper tilbage, når den er igennem.
 function maalnet(q){
@@ -327,7 +337,7 @@ function tegn(dt){
 function loekke(t){const dt=Math.min((t-sidst)/1000||0,1/30);sidst=t;if(tilstand!=='start'&&!document.querySelector('dialog[open]'))trin(dt);tegn(dt);requestAnimationFrame(loekke)}
 c.addEventListener('pointerdown',e=>{e.preventDefault();if(tilstand==='spiller')flap()});
 c.addEventListener('keydown',e=>{if([' ','Enter','ArrowUp'].includes(e.key)){e.preventDefault();if(!e.repeat&&tilstand==='spiller')flap()}});
-$('spil').onclick=$('igen').onclick=$('flyvigen').onclick=start;$('gem').onsubmit=gem;$('setop').onclick=seTop;
+$('spil').onclick=$('igen').onclick=$('flyvigen').onclick=()=>start();$('brug').onclick=brugUndskyldning;$('gem').onsubmit=gem;$('setop').onclick=seTop;
 $('tilbage').onclick=()=>{$('tavle').hidden=true;$(fraTavle).hidden=false;$(fraTavle==='slut'?'igen':'spil').focus({preventScroll:true})};
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
 $('udfordr').onclick=async()=>{const t=tr(point===1?'Jeg slap forbi {n} undskyldning, før jeg ramte {navn}. Kan du slå det?':'Jeg slap forbi {n} undskyldninger, før jeg ramte {navn}. Kan du slå det?',{n:point,navn})+' '+location.origin+location.pathname+'#'+point;
