@@ -5,6 +5,7 @@ import { readFile, writeFile, appendFile } from 'node:fs/promises';
 const FIL = new URL('../stilling.json', import.meta.url);
 const URL_API = process.env.API_URL || 'https://api.football-data.org/v4/competitions/PL/standings';
 const URL_KAMPE = process.env.API_KAMPE || 'https://api.football-data.org/v4/competitions/PL/matches';
+const URL_HOLD = process.env.API_HOLD || 'https://api.football-data.org/v4/competitions/PL/teams';
 const URL_SCORERE = process.env.API_SCORERE || 'https://api.football-data.org/v4/competitions/PL/scorers?limit=400';
 const URL_KORT = process.env.API_KORT || 'https://raw.githubusercontent.com/datasets/football-datasets/main/datasets/premier-league/season-';
 const UNITED = 66; // Manchester Uniteds id hos football-data.org
@@ -40,6 +41,16 @@ if (!hold.some(h => h.united)) behold('Manchester United er ikke i Premier Leagu
 
 const gammel = JSON.parse(await readFile(FIL, 'utf8').catch(() => '{}'));
 
+// Stadion: står det ikke ved kampen, bruges hjemmeholdets stadion. Mangler begge, vises intet stadion.
+async function hentStadion() {
+  const svar = await fetch(URL_HOLD, { headers: { 'X-Auth-Token': token }, signal: AbortSignal.timeout(20000) });
+  if (!svar.ok) throw new Error(`football-data.org svarede ${svar.status}`);
+  return Object.fromEntries(((await svar.json()).teams ?? []).map(t => [t.id, t.venue]));
+}
+let stadion = {};
+try { stadion = await hentStadion(); } catch (fejl) { console.log(`::warning::Stadion blev ikke hentet (${fejl.message}).`); }
+console.log(`::notice::Stadion: ${hold.map((h, i) => `${tabel[i].team.id} ${h.navn}=${stadion[tabel[i].team.id]}`).join('; ')}`);
+
 // Kampene er ekstra: kan de ikke hentes, opdateres tabellen stadig, og de seneste kampe bliver stående.
 async function hentKampe() {
   const svar = await fetch(URL_KAMPE, { headers: { 'X-Auth-Token': token }, signal: AbortSignal.timeout(20000) });
@@ -49,9 +60,10 @@ async function hentKampe() {
     .sort((a, b) => a.utcDate.localeCompare(b.utcDate));
   if (!alle.length) throw new Error('ingen United-kampe i svaret');
   const kort = k => {
-    const hjemme = k.homeTeam.id === UNITED;
-    return { start: k.utcDate, runde: k.matchday, hjemme, modstander: kortNavn(hjemme ? k.awayTeam : k.homeTeam) };
+    const hjemme = k.homeTeam.id === UNITED, sted = k.venue || stadion[k.homeTeam.id];
+    return { start: k.utcDate, runde: k.matchday, hjemme, modstander: kortNavn(hjemme ? k.awayTeam : k.homeTeam), ...(sted && { sted }) };
   };
+  console.log(`::notice::Stadion ved kampene: ${alle.filter(k => k.venue).length} af ${alle.length}. ${alle.find(k => k.venue)?.venue}`);
   const spillede = alle
     .filter(k => ['FINISHED', 'AWARDED'].includes(k.status)
       && Number.isInteger(k.score?.fullTime?.home) && Number.isInteger(k.score?.fullTime?.away))
