@@ -1,5 +1,5 @@
 {
- "tjekket": "2026-12-31T02:58:57.418Z",
+ "tjekket": "2026-12-31T17:45:45.544Z",
  "hold": [
   {
    "plads": 1,
@@ -129,6 +129,7 @@
    "runde": 18,
    "hjemme": true,
    "modstander": "Sunderland",
+   "sted": "Old Trafford",
    "for": 2,
    "imod": 0
   },
@@ -137,6 +138,7 @@
    "runde": 18,
    "hjemme": true,
    "modstander": "Sunderland",
+   "sted": "Old Trafford",
    "for": 2,
    "imod": 0
   },
@@ -146,6 +148,7 @@
     "runde": 19,
     "hjemme": false,
     "modstander": "Brighton",
+    "sted": "The American Express Community Stadium",
     "fast": true
    },
    {
@@ -153,6 +156,7 @@
     "runde": 20,
     "hjemme": true,
     "modstander": "Newcastle",
+    "sted": "Old Trafford",
     "fast": true
    },
    {
@@ -160,6 +164,7 @@
     "runde": 21,
     "hjemme": false,
     "modstander": "Aston Villa",
+    "sted": "Villa Park",
     "fast": true
    },
    {
@@ -167,6 +172,7 @@
     "runde": 22,
     "hjemme": true,
     "modstander": "Liverpool",
+    "sted": "Old Trafford",
     "fast": true
    }
   ]
