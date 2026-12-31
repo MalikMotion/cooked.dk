@@ -794,8 +794,6 @@ const EN={
 "Kør en ny tur":"Drive another trip",
 "Styr til venstre":"Steer left",
 "Styr til højre":"Steer right",
-"Giv gas":"Go",
-"Brems":"Brake",
 "Fart":"Speed",
 "Gennemsnit":"Average",
 "Mangler":"To go",
@@ -856,4 +854,7 @@ const EN={
 "Kan VAR tjekke, om det var rødt?":"Can VAR check if that was red?",
 "De andre kører. Vi kigger på.":"The others are moving. We're watching.",
 "Rødt lys. Det får vi også karantæne for.":"A red light. We'll get a suspension for that too.",
-"Det er ikke os, der er langsomme. Det er lyset.":"It's not us being slow. It's the light."};
+"Det er ikke os, der er langsomme. Det er lyset.":"It's not us being slow. It's the light.",
+"Regn. Så er alt, som det plejer.":"Rain. Everything is back to normal.",
+"Viskerne arbejder hårdere end midtbanen.":"The wipers work harder than the midfield.",
+"Det er ikke regn. Det er fans, der græder.":"That's not rain. That's fans crying."};

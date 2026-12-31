@@ -4,7 +4,7 @@ const SNAK=tr([ // Passagererne. Der kommer en ny cirka hvert halve minut
  'Er vi der snart?','Skal vi ikke bare vende om?','Er det her Europa?','Hvem har spist min madpakke?','Jeg troede, vi skulle flyve.','Kan du køre lidt langsommere? Vi har ikke travlt.',
  'Sidste gang sad jeg også på bænken.','Træneren siger, det er en proces.','Må man tage undskyldninger med i håndbagagen?','Jeg skal tisse.','Jeg skal stadig tisse.','Der var en rasteplads. Nu er den væk.',
  'Kan vi få VAR til at se på den afkørsel?','GPS\'en siger, vi skal ned. Den mener ligaen.','Vi har haft bolden i bilen 80 % af tiden.','Er der wifi i Championship?','Jeg har glemt mine støvler. Det gør ingen forskel.','Dommeren kører bag os. Han griner.',
- 'Hvem valgte musikken? Nå, der er ingen.','Kan vi lade, som om vi er forsinkede?','Jeg så et skilt med Champions League. Det var på en café.','Sig til, når det bliver sjovt.','Bilen har mere fremdrift end angrebet.','Vi blev lige overhalet af en traktor. Den lå nummer 12.']);
+ 'Hvem valgte musikken? Nå, der er ingen.','Kan vi lade, som om vi er forsinkede?','Jeg så et skilt med Champions League. Det var på en café.','Sig til, når det bliver sjovt.','Bilen har mere fremdrift end angrebet.','Vi blev lige overhalet af en traktor. Den lå nummer 12.','Regn. Så er alt, som det plejer.','Viskerne arbejder hårdere end midtbanen.','Det er ikke regn. Det er fans, der græder.']);
 const UDE=tr(['Vi kører på græsset! Endelig noget, vi kender.','Af vejen er også en taktik.','Rabatten har klaget over os.']),DYT=tr(['Dyt! Det var en bil.','Den kørte imod os. Det gør alle.','Han dyttede. Vi vinkede.']);
 const ROEDT=tr(['Rødt. Ligesom trøjen.','Vi holder stille. Det er vi gode til.','Endelig noget, vi kan holde.','Kan VAR tjekke, om det var rødt?','De andre kører. Vi kigger på.','Rødt lys. Det får vi også karantæne for.','Det er ikke os, der er langsomme. Det er lyset.']);
 const GRAENSE={by:48,land:96,motor:112}; // km/t for biler: 30, 60 og 70 mph (gov.uk/speed-limits)
@@ -14,7 +14,7 @@ const byer=RUTE.slice(1).map(([navn,km,,,,,min])=>({navn,km,min,id:BYNR(navn)}))
 $('byer').innerHTML=byer.map((b,i)=>`<label><input type="radio" name="by" value="${i}"${i?'':' checked'}>${b.navn}<span>${kmTekst(b.km)}</span><span>${tidTekst(b.min)}</span></label>`).join('');
 const STREG=4.5; // meter fra øjet til stopstregen, når bilen holder
 const TAB=4; // sekunder, det koster at bremse og komme i gang igen
-let lys=[],W=0,H=0,by=byer[0],dele=[],trafik=1,tilstand='start',m=0,sek=0,v=0,X=0,styr=0,rat=0,gas=false,biler=[],naesteBil=4,snakTid=6,snakket=[],taleTid=0,sidst=0,taelTid=0,ude=0,dyt=0,laas=null;
+let lys=[],W=0,H=0,by=byer[0],dele=[],trafik=1,tilstand='start',m=0,sek=0,v=0,X=0,styr=0,rat=0,biler=[],naesteBil=4,snakTid=6,snakket=[],taleTid=0,sidst=0,taelTid=0,ude=0,dyt=0,laas=null;
 const taster={v:false,h:false};
 const klem=(a,b,c)=>Math.max(b,Math.min(c,a)),vaelg=l=>l[Math.random()*l.length|0],hash=n=>{const s=Math.sin(n*127.1+3.7)*43758.5453;return s-Math.floor(s)};
 // Turen: by, landevej, motorvej, landevej, by. Trafikken bliver sat, så en god tur tager lige så lang tid som den rigtige
@@ -31,7 +31,7 @@ const krum=d=>.0010*Math.sin(d/410)+.0006*Math.sin(d/173+1),retning=d=>-.41*Math
 const bred=d=>{const q=del(d),i=dele.indexOf(q),b=t=>t==='motor'?1:0,a=b(q.type),n=i+1<dele.length?b(dele[i+1].type):a,k=klem((d-q.til+200)/200,0,1);return a+(n-a)*k}; // 0 = to spor, 1 = motorvej
 function maal(){const d=Math.min(devicePixelRatio||1,2);W=$('bane').clientWidth;H=$('bane').clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
 const time=()=>{const q=new URLSearchParams(location.search).get('time');return q!==null?+q:+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Europe/London'}).format()};
-let nat=false;const FARVER=()=>nat?{himmel:'#0b2033',graes:['#0d3d22','#0b361e'],bakke:'#0a2c1b',vej:'#2a2a30',rabat:'#26352a',streg:'#d8d8d0',tree:'#0a2a18',hus:'#3b1014',lys:'#ffd21f'}:{himmel:'#c3e2ee',graes:['#5fc07a','#56b571'],bakke:'#46b262',vej:'#55555c',rabat:'#8a8f86',streg:'#fff',tree:'#14663a',hus:'#a63a2e',lys:'#c3e2ee'};
+let nat=false;const FARVER=()=>nat?{himmel:'#0b2033',graes:['#0d3d22','#0b361e'],bakke:'#0a2c1b',vej:'#2a2a30',rabat:'#26352a',streg:'#d8d8d0',tree:'#0a2a18',hus:'#3b1014',lys:'#ffd21f'}:{himmel:'#a3b5bd',graes:['#4f9f68','#479460'],bakke:'#3f8a56',vej:'#44454d',rabat:'#757b74',streg:'#eef1f1',tree:'#1a5238',hus:'#8d352c',lys:'#ffe28a'};
 
 /* ---------- Tegningen ---------- */
 let hor=0,F=0,cx=0;const HOEJ=1.5; // øjenhøjde i meter
@@ -57,8 +57,7 @@ function ansigt(X1,y,r,i,t){x.fillStyle='#1b0508';x.beginPath();x.arc(X1,y,r+2.5
 function tegn(t){
  const F1=FARVER(),bund=H*.8;hor=H*.43+(v>1&&!rolig.matches?Math.sin(t*9)*Math.min(1,v/20)*(ude?2.5:.5):0);F=Math.min(W*.95,H*1.05);cx=W/2;
  x.fillStyle=F1.himmel;x.fillRect(0,0,W,H);
- if(nat){x.fillStyle='#fff';for(let i=0;i<40;i++)x.fillRect(hash(i)*W,hash(i+50)*hor*.8,1.6,1.6);x.beginPath();x.arc(W*.82,hor*.34,H*.028,0,7);x.fill()}
- else{x.fillStyle='#fff';for(let i=0;i<4;i++){const s=H*(.03+hash(i+9)*.02),X1=((hash(i+3)*W*1.6-retning(m)*F*.6-t*2)%(W*1.4)+W*1.4)%(W*1.4)-W*.2,y=hor*(.2+hash(i+20)*.45);x.beginPath();x.arc(X1,y,s,0,7);x.arc(X1+s*1.1,y-s*.35,s*1.15,0,7);x.arc(X1+s*2.3,y,s*.9,0,7);x.fill()}}
+ {x.fillStyle=nat?'#15304a':'#8698a1';for(let i=0;i<9;i++){const s=H*(.045+hash(i+9)*.035),X1=((hash(i+3)*W*1.6-retning(m)*F*.6-t*2)%(W*1.4)+W*1.4)%(W*1.4)-W*.2,y=hor*(.04+hash(i+20)*.4);x.beginPath();x.arc(X1,y,s,0,7);x.arc(X1+s*1.1,y-s*.35,s*1.15,0,7);x.arc(X1+s*2.3,y,s*.9,0,7);x.fill()}}
  x.fillStyle=F1.bakke;x.beginPath();x.moveTo(0,hor+2);for(let i=0;i<=W+12;i+=12){const a=i/F+retning(m);x.lineTo(i,hor-H*(.035+.028*Math.sin(a*5)+.017*Math.sin(a*11+2)))}x.lineTo(W+12,hor+2);x.fill();
  x.fillStyle=F1.graes[0];x.fillRect(0,hor,W,H-hor);x.fillStyle=F1.graes[1];
  for(let s=Math.floor(m/24)*24-24;s<m+260;s+=24){const a=Math.max(1.6,s-m),b=Math.min(260,s+12-m);if(b>a)x.fillRect(0,py(b),W,py(a)-py(b))}
@@ -82,16 +81,33 @@ function tegn(t){
  if(bred(m+20)>.9)baand(z=>hoej(z)+1.02,z=>hoej(z)+1.2,'#c9ccc9');
  ting.sort((a,b)=>b[0]-a[0]).forEach(q=>q[1]());
  if(nat){const g=x.createLinearGradient(0,bund,0,hor);g.addColorStop(0,'rgba(255,240,170,.3)');g.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx-W*.42,bund);x.lineTo(cx-W*.05,hor);x.lineTo(cx+W*.05,hor);x.lineTo(cx+W*.42,bund);x.fill()}
+ regn(t,bund);
  // Bilen indefra, med motorhjelmen i rødt
  x.fillStyle='#1b0508';x.beginPath();x.moveTo(0,0);x.lineTo(W*.035,0);x.lineTo(0,H*.5);x.fill();x.beginPath();x.moveTo(W,0);x.lineTo(W*.965,0);x.lineTo(W,H*.5);x.fill();
  x.fillStyle='#1b0508';x.beginPath();x.moveTo(W*.02,H);x.lineTo(W*.05,bund+H*.01);x.quadraticCurveTo(W*.14,bund-H*.065,W/2,bund-H*.07);x.quadraticCurveTo(W*.86,bund-H*.065,W*.95,bund+H*.01);x.lineTo(W*.98,H);x.fill();
  x.fillStyle='#d5121e';x.beginPath();x.moveTo(W*.03,H);x.lineTo(W*.06,bund+H*.014);x.quadraticCurveTo(W*.15,bund-H*.055,W/2,bund-H*.06);x.quadraticCurveTo(W*.85,bund-H*.055,W*.94,bund+H*.014);x.lineTo(W*.97,H);x.fill();
  x.strokeStyle='#a90b15';x.lineWidth=Math.max(2,H*.006);x.beginPath();x.moveTo(W*.3,bund+H*.06);x.lineTo(W*.36,bund-H*.05);x.moveTo(W*.7,bund+H*.06);x.lineTo(W*.64,bund-H*.05);x.stroke();
+ rude(t,bund);
  x.fillStyle='#1b0508';x.beginPath();x.moveTo(0,H);x.lineTo(0,bund+H*.05);x.quadraticCurveTo(W/2,bund-H*.01,W,bund+H*.05);x.lineTo(W,H);x.fill();
  const R=Math.min(H*.2,W*.25),ry=H+R*.28;x.save();x.translate(cx,ry);x.rotate(rat);x.lineWidth=R*.2;x.strokeStyle='#55555c';x.beginPath();x.arc(0,0,R,0,7);x.stroke();x.lineWidth=R*.15;x.beginPath();for(const a of[-2.8,-.34]){x.moveTo(0,0);x.lineTo(Math.cos(a)*R,Math.sin(a)*R)}x.moveTo(0,0);x.lineTo(0,R);x.stroke();x.fillStyle='#ffd21f';x.beginPath();x.arc(0,-R*.06,R*.27,0,7);x.fill();x.strokeStyle='#1b0508';x.lineWidth=R*.045;x.lineCap='round';x.beginPath();for(const s of[-1,1]){x.moveTo(s*R*.09,-R*.15);x.lineTo(s*R*.09,-R*.07)}x.moveTo(-R*.11,R*.08);x.quadraticCurveTo(0,-R*.01,R*.11,R*.08);x.stroke();x.restore();
  // Bakspejlet med holdet
  const sw=Math.min(W*.5,250),sh=sw*.26,sy=8;x.fillStyle='#1b0508';x.beginPath();x.roundRect(cx-sw/2-4,sy-4,sw+8,sh+8,12);x.fill();x.save();x.beginPath();x.roundRect(cx-sw/2,sy,sw,sh,9);x.clip();x.fillStyle=nat?'#3a2a2c':'#e9eef3';x.fillRect(cx-sw/2,sy,sw,sh);for(let i=0;i<3;i++){const X1=cx+(i-1)*sw*.29,hop=rolig.matches?0:Math.sin(t*7+i*2)*Math.min(1,v/15)*(ude?3:.8);x.fillStyle='#d5121e';x.beginPath();x.roundRect(X1-sh*.42,sy+sh*.76+hop,sh*.84,sh*.5,6);x.fill();ansigt(X1,sy+sh*.5+hop,sh*.29,i,t)}x.restore();
 }
+
+/* ---------- Regnen ---------- */
+let draaber=[],visk=0;
+const VISKERE=[.33,.66]; // hvor viskerne sidder i bredden
+function regn(t,bund){ // regnen udenfor
+ const fald=rolig.matches?0:t*2.1;x.strokeStyle=nat?'rgba(190,210,225,.35)':'rgba(255,255,255,.5)';x.lineWidth=1.4;x.beginPath();
+ for(let i=0;i<90;i++){const X1=hash(i)*W,y=((hash(i+200)+fald*(.8+hash(i+7)*.5))%1)*bund,l=H*(.025+hash(i+31)*.03),sk=(X1-cx)/W*v*.055;x.moveTo(X1,y);x.lineTo(X1+l*(sk-.12),y+l)}x.stroke()}
+function rude(t,bund){ // dråberne på ruden og viskerne, der tørrer dem af
+ const L=Math.min(H*.5,W*.42),fase=rolig.matches?0:(t%2.6)/1.7,vink=.05*Math.PI+(fase<1?Math.sin(Math.PI*fase)**2:0)*.66*Math.PI,py0=bund+H*.03;
+ if(draaber.length<95)draaber.push({a:Math.random(),b:Math.random(),r:1.5+Math.random()*2.6,t:t-Math.random()*2});
+ const lav=Math.min(vink,visk),hoej=Math.max(vink,visk);visk=vink;
+ for(const d of draaber){const X1=d.a*W,y=d.b*bund*.98;
+  if(!rolig.matches)for(const vx of VISKERE){const dx=vx*W-X1,dy=py0-y,q=Math.atan2(dy,dx);if(q>=lav-.03&&q<=hoej+.03&&dx*dx+dy*dy<L*L&&t-d.t>.05){d.a=Math.random();d.b=Math.random();d.t=t+Math.random()*1.2}}
+  const alder=t-d.t;if(alder<0)continue;const R=d.r*Math.min(1,.4+alder)*Math.max(1,H/480);x.fillStyle=nat?'rgba(170,195,215,.42)':'rgba(255,255,255,.58)';x.beginPath();x.ellipse(X1,y,R*.85,R*1.15,0,0,7);x.fill()}
+ x.strokeStyle='#1b0508';x.lineCap='round';for(const vx of VISKERE){const X1=vx*W,cs=-Math.cos(vink),sn=-Math.sin(vink);x.lineWidth=Math.max(2.5,H*.007);x.beginPath();x.moveTo(X1,py0);x.lineTo(X1+cs*L*.6,py0+sn*L*.6);x.stroke();x.lineWidth=Math.max(4,H*.012);x.beginPath();x.moveTo(X1+cs*L*.28,py0+sn*L*.28);x.lineTo(X1+cs*L,py0+sn*L);x.stroke()}}
 
 /* ---------- Kørslen ---------- */
 let skilte=[];
@@ -104,20 +120,18 @@ const kl=ms=>new Date(ms).toLocaleTimeString(SPROGKODE,{hour:'2-digit',minute:'2
 // Hvor mange sekunder resten af turen tager i den fart, trafikken har
 const rest=()=>dele.reduce((s,q)=>s+Math.max(0,q.til-Math.max(m,q.fra))/(GRAENSE[q.type]*trafik/3.6),0)+lys.reduce((s,q)=>s+(q.roed&&q.m>m?q.vent-q.holdt+TAB:0),0);
 function tal(){$('fart').textContent=fartTekst(v*3.6);$('snit').textContent=sek>5?fartTekst(m/sek*3.6):fartTekst(0);const r=by.km-m/1000;$('igen').textContent=r<1?(ENGELSK?Math.round(r*1093.6/10)*10+' yards':Math.round(r*100)*10+' m'):r<10?(ENGELSK?(r/1.609344).toFixed(1)+' miles':r.toFixed(1).replace('.',',')+' km'):kmTekst(r);$('fremme').textContent=kl(Date.now()+rest()*1000);$('vejen').style.width=m/by.km/10+'%'}
-function gasKnap(){$('gas').textContent=tr(gas?'Brems':'Giv gas');$('gas').classList.toggle('koerer',gas)}
-function skiftGas(g=!gas){if(tilstand!=='koerer')return;gas=g;gasKnap()}
 async function vaagen(til){try{if(til&&!laas&&navigator.wakeLock){laas=await navigator.wakeLock.request('screen');laas.onrelease=()=>laas=null}else if(!til&&laas){await laas.release();laas=null}}catch(e){laas=null}}
 function vis(k){for(const id of['start','pause','slut'])$(id).hidden=id!==k}
-function afsted(b,m0=0,s0=0){plan(b);m=m0;sek=s0;v=0;X=0;styr=rat=0;biler=[];naesteBil=4;snakTid=8;snakket=[];ude=dyt=0;saetSkilte();nat=(h=>h<8||h>=16)(time());tilstand='koerer';gas=true;gasKnap();vis('');vaagen(true);c.focus({preventScroll:true});scrollTo(0,0);tal();adresse();sig(m0?tr('Vi kører videre. Desværre.'):tr('Næste stop: {by}. Vi er der kl. {kl}.',{by:b.navn,kl:kl(Date.now()+rest()*1000)}),6)}
-function pause(){if(tilstand!=='koerer')return;$('tale').classList.remove('vis');tilstand='pause';v=0;gas=false;gasKnap();taster.v=taster.h=false;adresse();vaagen(false);$('pauseT').textContent=tr('Du er kørt {km} og mangler {rest}. Turen kører ikke videre uden dig.',{km:kmTekst(m/1000),rest:kmTekst(by.km-m/1000)});vis('pause');$('videre').focus({preventScroll:true})}
-function videre(){if(tilstand!=='pause')return;tilstand='koerer';gas=true;gasKnap();vis('');vaagen(true);c.focus({preventScroll:true})}
+function afsted(b,m0=0,s0=0){plan(b);m=m0;sek=s0;v=0;X=0;styr=rat=0;biler=[];naesteBil=4;snakTid=8;snakket=[];ude=dyt=0;saetSkilte();nat=(h=>h<8||h>=16)(time());tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true});scrollTo(0,0);tal();adresse();sig(m0?tr('Vi kører videre. Desværre.'):tr('Næste stop: {by}. Vi er der kl. {kl}.',{by:b.navn,kl:kl(Date.now()+rest()*1000)}),6)}
+function pause(){if(tilstand!=='koerer')return;$('tale').classList.remove('vis');tilstand='pause';v=0;taster.v=taster.h=false;adresse();vaagen(false);$('pauseT').textContent=tr('Du er kørt {km} og mangler {rest}. Turen kører ikke videre uden dig.',{km:kmTekst(m/1000),rest:kmTekst(by.km-m/1000)});vis('pause');$('videre').focus({preventScroll:true})}
+function videre(){if(tilstand!=='pause')return;tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true})}
 function hjem(){tilstand='start';vis('start');m=sek=v=0;vaagen(false);history.replaceState(null,'',location.pathname+location.search);tal()}
-function fremme(){tilstand='slut';v=0;tal();$('tale').classList.remove('vis');gas=false;gasKnap();vaagen(false);const min=sek/60,forskel=Math.round(min-by.min),s=fartTekst(m/sek*3.6);
+function fremme(){tilstand='slut';v=0;tal();$('tale').classList.remove('vis');vaagen(false);const min=sek/60,forskel=Math.round(min-by.min),s=fartTekst(m/sek*3.6);
  $('slutH').textContent=tr('Du nåede {by}.',{by:by.navn});$('slutT').textContent=tr('Du kørte {km} på {tid}. Det er {fart} i snit.',{km:kmTekst(by.km),tid:tidTekst(Math.round(min)).replace(/\.$/,''),fart:s})+' '+(forskel>1?tr('En bil gør det {n} min. hurtigere.',{n:forskel}):tr('Det er lige så hurtigt som en bil.'));
  $('slutJ').textContent=tr('Kampen er først i næste sæson. Holdet bliver siddende i bilen.');history.replaceState(null,'',location.pathname+location.search+'#'+by.id);vis('slut');$('ny').focus({preventScroll:true})}
 function trin(dt){
  sek+=dt;const type=del(m).type,maks=GRAENSE[type]*trafik/3.6*(ude?.35:1);
- if(gas)v+=v<maks?Math.min(maks-v,(v<14?2.4:1.4)*dt):-Math.min(v-maks,(ude?5:1.6)*dt);else v=Math.max(0,v-5*dt);
+ v+=v<maks?Math.min(maks-v,(v<14?2.4:1.4)*dt):-Math.min(v-maks,(ude?5:1.6)*dt);
  // Rødt lys: bilen bremser selv og holder ved stregen, til der bliver grønt
  const rl=lys.find(q=>q.roed&&q.m-STREG>m-1);let holder=false;
  if(rl){const d=rl.m-STREG-m;if(d<.5){v=0;holder=true}else v=Math.min(v,Math.max(.6,Math.sqrt(5*d)));if(d<3&&v<1){if(!rl.holdt){sig(vaelg(ROEDT),6,true);snakTid=Math.max(snakTid,rl.vent+6)}rl.holdt+=dt;if(rl.holdt>=rl.vent)rl.roed=false}}
@@ -141,9 +155,9 @@ for(const[id,k]of[['v','v'],['h','h']]){const b=$(id),ned=n=>{taster[k]=n;b.clas
 // Man kan også holde fingeren på venstre eller højre side af ruden
 c.addEventListener('pointerdown',e=>{if(tilstand!=='koerer')return;e.preventDefault();const k=e.offsetX<W/2?'v':'h';taster.v=taster.h=false;taster[k]=true;try{c.setPointerCapture(e.pointerId)}catch(f){}});
 for(const h of['pointerup','pointercancel'])c.addEventListener(h,()=>taster.v=taster.h=false);
-addEventListener('keydown',e=>{if(tilstand!=='koerer'||dialog())return;const k={ArrowLeft:'v',a:'v',ArrowRight:'h',d:'h'}[e.key];if(k){e.preventDefault();taster[k]=true}else if(e.key==='ArrowUp'||e.key==='w'){e.preventDefault();skiftGas(true)}else if(e.key==='ArrowDown'||e.key==='s'){e.preventDefault();skiftGas(false)}else if(e.key==='Escape')pause()});
+addEventListener('keydown',e=>{if(tilstand!=='koerer'||dialog())return;const k={ArrowLeft:'v',a:'v',ArrowRight:'h',d:'h'}[e.key];if(k){e.preventDefault();taster[k]=true}else if(e.key==='Escape')pause()});
 addEventListener('keyup',e=>{const k={ArrowLeft:'v',a:'v',ArrowRight:'h',d:'h'}[e.key];if(k)taster[k]=false});
-$('gas').onclick=()=>skiftGas();$('afsted').onclick=()=>afsted(byer[+document.querySelector('[name=by]:checked').value]);$('videre').onclick=()=>sek?videre():0;$('stigaf').onclick=$('ny').onclick=hjem;
+$('afsted').onclick=()=>afsted(byer[+document.querySelector('[name=by]:checked').value]);$('videre').onclick=()=>sek?videre():0;$('stigaf').onclick=$('ny').onclick=hjem;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
 $('del').onclick=async()=>{const t=tr('Jeg har kørt fra Old Trafford til {by} i rigtig tid. Det tog {tid}. Nu er det din tur.',{by:by.navn,tid:tidTekst(Math.round(sek/60)).replace(/\.$/,'')})+' '+location.origin+location.pathname+'#'+by.id;if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast(tr('Udfordringen er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),t)}};
