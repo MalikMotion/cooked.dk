@@ -3,7 +3,7 @@
 Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk.
 
 ## Stillingen
-`.github/workflows/opdater.yml` henter Premier League-tabellen fra football-data.org op til fire gange i timen (GitHub springer mange planlagte kørsler over), skriver `stilling.json` og udgiver siden.
+`.github/workflows/opdater.yml` henter Premier League-tabellen fra football-data.org op til hvert 15. minut (startes af Supabase, se `scripts/start-opdatering.sql`, fordi GitHub springer mange planlagte kørsler over), skriver `stilling.json` og udgiver siden.
 
 - **Settings > Secrets and variables > Actions:** nøglen skal ligge som `FOOTBALL_DATA_TOKEN`. Skriv den aldrig i en fil.
 - **Settings > Pages > Source:** skal stå på **GitHub Actions**.
