@@ -100,7 +100,7 @@ Nulstil stemmerne i Supabase med `delete from privat.stemmer;`.
 
 ### Støt siden
 
-Sektionen `#stoet` nederst på forsiden. Linket er Runes MobilePay Box. Skifter linket, skal `assets/mobilepay-qr.svg` laves igen, for QR-koden indeholder det samme link.
+Sektionen `#stoet` nederst på forsiden. Linket er Runes MobilePay Box. Knappen og QR-koden kan begge trykkes på. Skifter linket, skal `assets/mobilepay-qr.svg` laves igen, for QR-koden indeholder det samme link.
 
 ### Kogebogen
 

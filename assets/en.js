@@ -1084,4 +1084,5 @@ const EN={
 "QR-kode til MobilePay":"QR code for MobilePay",
 "Når du støtter siden":"When you support the site",
 "Knappen og QR-koden sender dig til MobilePay. Betalingen foregår dér efter MobilePays egne regler. Siden her får ikke besked om, at du har trykket.":"The button and the QR code take you to MobilePay. The payment happens there under MobilePay's own terms. This site isn't told that you clicked.",
-"Rune kan se din støtte i MobilePay.":"Rune can see your support in MobilePay."};
+"Rune kan se din støtte i MobilePay.":"Rune can see your support in MobilePay.",
+"Klik her for at åbne MobilePay":"Tap here to open MobilePay"};
