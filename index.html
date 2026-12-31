@@ -123,6 +123,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes tape{to{background-position-x:45.255px}}
 @keyframes nerve{0%,72%,100%{transform:none}76%,84%,92%{transform:translateX(-3px) rotate(-.3deg)}80%,88%,96%{transform:translateX(3px) rotate(.3deg)}}
 
+/* Mester */
+.mester{background:var(--yellow);color:var(--ink);text-align:center;scroll-margin-top:0}
+.mester .band{padding-block:clamp(48px,6vw,84px)}
+.mester h2{font-size:clamp(36px,6.2vw,84px)}
+.mbane{position:relative;height:clamp(250px,30vw,320px);margin-top:20px;touch-action:manipulation}
+.mbane .btn{position:absolute;width:128px;padding:19px 10px;font-size:22px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.mbane .btn:active{transform:none}
+#mJa{left:0;top:0;background:var(--red);color:#fff;transition:transform .16s cubic-bezier(.2,.9,.3,1.2)}
+#mNej{left:calc(50% + 8px);top:calc(50% - 33px);background:var(--ink);color:#fff}
+#mNej:hover{background:#4a1118}
+#mTekst{min-height:2.7em;font-weight:850;font-size:20px;line-height:1.3;text-wrap:balance}
+#mSvar{padding-top:28px}
+#mKorrekt{font-weight:900;font-stretch:118%;font-size:clamp(46px,9vw,110px);line-height:1;letter-spacing:-.05em;color:var(--red)}
+#mUnder{font-weight:850;font-size:22px;line-height:1.3;margin-top:14px}
+#mSvar .acts{justify-content:center;margin-top:28px}
+#mSvar .btn{background:var(--ink);color:#fff}#mSvar .btn:hover{background:#4a1118}
+#mSvar .btn.alt{background:#fff;color:var(--ink)}#mSvar .btn.alt:hover{background:#ffeea3}
+.mester :focus-visible{outline-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){#mJa{transition:none}}
+
 /* Dage */
 .days{display:grid;gap:44px;margin-top:48px}
 .day b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(76px,18.5vw,250px);line-height:.8;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
@@ -251,6 +271,13 @@ dialog :focus-visible{outline-color:var(--mid)}
   </ol>
   <p class="asof" id="tj">Stillingen efter 17 kampe, 29. december 2026</p>
  </div>
+</div></section>
+
+<section class="mester" id="mester" aria-labelledby="mesterT"><div class="in band">
+ <h2 id="mesterT">Bliver United mestre i år?</h2>
+ <div class="mbane" id="mBane"><button class="btn" id="mJa" type="button">Ja</button><button class="btn" id="mNej" type="button">Nej</button></div>
+ <p id="mTekst" aria-live="polite"></p>
+ <div id="mSvar" hidden><p id="mKorrekt"></p><p id="mUnder"></p><div class="acts"><button class="btn" id="mDel" type="button">Send til en United-ven</button><button class="btn alt" id="mIgen" type="button">Prøv igen</button></div></div>
 </div></section>
 
 <section class="floor" id="numbers"><div class="in band" style="padding-bottom:0">
@@ -382,6 +409,7 @@ function tik(){
 setInterval(tik,1000);
 if(location.protocol!=='file:'){hentStilling();setInterval(hentStilling,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hentStilling()})}
 </script>
+<script src="assets/mester.js" defer></script>
 <script src="assets/chat.js?v=3" defer></script>
 <script src="assets/tudekiks.js" defer></script>
 </body></html>
