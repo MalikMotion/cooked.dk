@@ -17,9 +17,10 @@ const PUNKTER=tr([
  ['Find vej til næste sæson','#rute'],
  ['Send en krammer','#krammer'],
  ['Hybris\u00adbeviset','hybris/'],
- ['Sidekort','sidekort/']]);
+ ['Sidekort','sidekort/'],
+ ['Støt siden','#stoet']]);
 const SKAB=tr(['Trofæskabet','Lukket for rengøring.','Stadig lukket.','Der er kun støv herinde.','Støvet vil være alene.','Okay. Og en kop kaffe.']);
-const STEDER=['top','kamp','stilling','pointgraf','afstemning','mester','numbers','chat']; // steder på forsiden, man kan linke til
+const STEDER=['top','kamp','stilling','pointgraf','afstemning','mester','numbers','stoet','chat']; // steder på forsiden, man kan linke til
 const BOKSE={test:'denial',guide:'survival',rute:'route',krammer:'hug'};
 
 const rod=new URL('..',document.currentScript.src),forside=location.pathname===rod.pathname||location.pathname===rod.pathname+'index.html';

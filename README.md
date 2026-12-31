@@ -98,6 +98,10 @@ Nulstil stemmerne i Supabase med `delete from privat.stemmer;`.
 ## Privatliv
 `privatliv/index.html` fortæller, hvad GitHub og Supabase registrerer. Ret den, hver gang siden begynder at sende eller gemme noget nyt.
 
+### Støt siden
+
+Sektionen `#stoet` nederst på forsiden. Linket er Runes MobilePay Box. Skifter linket, skal `assets/mobilepay-qr.svg` laves igen, for QR-koden indeholder det samme link.
+
 ### Kogebogen
 
 `kogebog/index.html`. Uniteds seneste kamp i Premier League vælger retten. Hvilken ret der hører til hvilket resultat, står i `RETTER` og `retFor` i `assets/ret.js`, som også bruges på forsiden. Opskrifter og jokes står i `OPSKRIFTER`, tegningerne i `TEGNING`, og æggeurets kommentarer i `SNAK` og `SLUT`. Opskrifterne skal kunne laves rigtigt, så ret mængder, tider og `ur` (minutter) med omtanke. `ekstra` er den ingrediens, målene bestemmer mængden af. `/kogebog/#suppe` åbner en bestemt ret.

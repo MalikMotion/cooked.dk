@@ -1076,4 +1076,12 @@ const EN={
 "Se opskriften":"See the recipe",
 "Lav dagens ret":"Cook today's dish",
 "Dagens ret efter {s} mod {m}: {ret}.":"Today's dish after {s} against {m}: {ret}.",
-"Kortet på forsiden, eller under seneste kamp":"The card on the front page, or below the latest match"};
+"Kortet på forsiden, eller under seneste kamp":"The card on the front page, or below the latest match",
+"Støt siden":"Support the site",
+"Er du tilfreds med siden? Giv symbolsk støtte på 15 kr. via MobilePay, så holder jeg siden fri for reklamer men til gengæld fyldt med ny banter.":"Happy with the site? Give a symbolic 15 kr. via MobilePay, and I'll keep it free of ads and full of fresh banter instead.",
+"Giv 15 kr. (MobilePay)":"Give 15 kr. (MobilePay)",
+"Scan med telefonen":"Scan with your phone",
+"QR-kode til MobilePay":"QR code for MobilePay",
+"Når du støtter siden":"When you support the site",
+"Knappen og QR-koden sender dig til MobilePay. Betalingen foregår dér efter MobilePays egne regler. Siden her får ikke besked om, at du har trykket.":"The button and the QR code take you to MobilePay. The payment happens there under MobilePay's own terms. This site isn't told that you clicked.",
+"Rune kan se din støtte i MobilePay.":"Rune can see your support in MobilePay."};
