@@ -100,7 +100,8 @@ Nulstil stemmerne i Supabase med `delete from privat.stemmer;`.
 
 ### Køresimulatoren
 
-`koer/index.html` og `assets/koer.js`. Man kører fra Old Trafford til en af næste sæsons udebaner i rigtig tid. Byer, km og køretid står i `RUTE` i `assets/rutekort.js` (rome2rio.com, slået op 31-12-2026) og bruges både på kortet og i simulatoren. Fartgrænserne (`GRAENSE`) er for biler i England (gov.uk/speed-limits). Fordelingen på by, landevej og motorvej (`VEJE`) er et skøn. `plan` sætter trafikken, så en god tur varer lige så længe som i virkeligheden. Skjuler man fanen, holder bilen stille. Hvor langt man er, står kun i adressen. Teksterne fra passagererne står i `SNAK`. `?time=22` viser natten.
-Bilen kører selv, man styrer kun til højre og venstre. Det regner altid (`regn` og `rude`).
-I byerne er der lyskryds (`lys` i `plan`). To ud af tre er røde, bilen standser selv ved stregen, og ventetiden er trukket fra i trafikken. Teksterne står i `ROEDT`.
-`bus/` sender videre til `koer/`, fordi siden først lå der.
+`koer/index.html` og `assets/koer.js`. Man kører fra Old Trafford til en af næste sæsons udebaner i rigtig tid. Byer og køretid står i `RUTE` i `assets/rutekort.js` (tid fra rome2rio.com, slået op 31-12-2026).
+
+`koer/ruter/*.json` er de rigtige veje fra OpenStreetMap via Overture Maps (ODbL, kilden skal stå på siden): `p` er vejens punkter i decimeter fra hinanden, `veje` er [meter, type, mph, navn], `rund` er rundkørsler og `lys` er lyskryds. `scripts/ruter/` laver dem. Skifter et hold liga, skal filen laves igen.
+
+`plan` finder svingene og sætter farten, så turen varer lige så længe som i virkeligheden. Fartgrænsen bliver aldrig overskredet. Hvilke lys der er røde, og hvor længe, er opdigtet. Bilen kører selv, man styrer kun til højre og venstre. Det regner altid (`regn` og `rude`). Skjuler man fanen, holder bilen stille. Hvor langt man er, står kun i adressen. Teksterne står i `SNAK`, `ROEDT` og `RUNDT`. `?time=22` viser natten. `bus/` sender videre til `koer/`, fordi siden først lå der.
