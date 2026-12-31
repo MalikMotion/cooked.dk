@@ -147,18 +147,12 @@ function start(fra=0){
  $('start').hidden=$('slut').hidden=$('tavle').hidden=true;$('gem').hidden=false;$('gemsvar').textContent=VILKAAR;tilstand='spiller';skilt();flap();c.focus({preventScroll:true});scrollTo(0,0);
 }
 // Hoppet: bolden strækker sig og sender luft ud. iver stiger for hvert tryk og falder hurtigt igen,
-// så mange hurtige tryk giver mere luft, gnister, ringe og ved det femte hurtige hop i træk et "yeah": en omgang rundt om sig selv, armen i vejret og et lille skub op.
+// så mange hurtige tryk giver mere luft, gnister, ringe og ved det femte hurtige hop i træk et "yeah": en omgang rundt om sig selv, et stræk og et lille skub op.
 let iver=0,hopAlder=9,hopKraft=0,itraek=0,yeahAlder=9;
-const YEAH=.95; // sekunder: ned i knæ, en vandret omgang, armen op med to små ryk, og ned igen
+const YEAH=.95; // sekunder: ned i knæ, en vandret omgang og et stræk
 // Værdien ved u i en liste af [tid, værdi] med bløde overgange
 function blid(l,u){const i=l.findIndex(k=>k[0]>=u);if(i<1)return l[i<0?l.length-1:0][1];const[a,f]=l[i-1],[b,t]=l[i],q=(u-a)/(b-a);return f+(t-f)*q*q*(3-2*q)}
-const KLEM=[[0,0],[.12,-.24],[.3,.12],[.46,-.14],[.58,.24],[.7,0],[1,0]],DREJ=[[0,0],[.08,0],[.48,Math.PI*2],[1,Math.PI*2]],ARM=[[0,0],[.44,0],[.58,1.18],[.66,.92],[.73,1.12],[.8,.95],[.86,1.05],[1,0]];
-function arm(p){
- if(p<.03)return;const sx=-r*.62,sy=r*.12,kx=sx-r*.62*Math.min(1,p*1.6),ky=sy-r*.18*p,nx=sx-r*.42*p,ny=sy-r*1.5*p,vej=()=>{x.beginPath();x.moveTo(sx,sy);x.lineTo(kx,ky);x.lineTo(nx,ny);x.stroke()},b=r*.32;
- x.lineCap=x.lineJoin='round';x.strokeStyle=x.fillStyle='#1b0508';x.lineWidth=b+7;vej();x.beginPath();x.arc(nx,ny,r*.33+3.5,0,7);x.fill();
- x.strokeStyle=x.fillStyle='#ffd21f';x.lineWidth=b;vej();x.beginPath();x.arc(nx,ny,r*.33,0,7);x.fill();
- x.strokeStyle='#1b0508';x.lineWidth=r*.07;for(const d of[-.12,.04,.2]){x.beginPath();x.moveTo(nx+r*d,ny-r*.26);x.lineTo(nx+r*d,ny-r*.04);x.stroke()}
-}
+const KLEM=[[0,0],[.12,-.24],[.3,.12],[.46,-.14],[.58,.24],[.7,0],[1,0]],DREJ=[[0,0],[.08,0],[.48,Math.PI*2],[1,Math.PI*2]];
 function flap(){
  b.vy=-H*.74;iver=Math.min(7,iver+1);itraek=hopAlder<.4?itraek+1:1;hopAlder=0;if(itraek===5){b.vy*=1.25;yeahAlder=0;skift('jubel',YEAH+.3)}const vild=Math.max(0,iver-2)/5;hopKraft=.13+vild*.2;if(rolig.matches)return;
  for(let i=0;i<3+vild*7;i++){const a=Math.PI/2+(Math.random()-.5)*(1+vild*2),v=H*(.16+Math.random()*.16)*(1+vild);gnister.push({t:'p',x:b.x-r*.2,y:b.y+r*.9,vx:Math.cos(a)*v-fart()*.5,vy:Math.sin(a)*v,l:.45,m:.45,f:'#fff',s:r*(.16+Math.random()*.16)})}
@@ -305,7 +299,7 @@ function festen(dt){
 }
 function bold(){
  const trist=tilstand==='falder'||tilstand==='slut',yeah=!trist&&!rolig.matches&&yeahAlder<YEAH,u=yeahAlder/YEAH;x.save();x.translate(b.x,b.y);x.rotate(tilstand==='start'?0:Math.max(-.4,Math.min(.7,b.vy/H*.5))*(yeah?.3:1));
- if(!rolig.matches){if(yeah){const k=blid(KLEM,u);x.scale(1/(1+k),1+k);arm(blid(ARM,u))}else if(hopAlder<.5&&!trist){const k=hopKraft*Math.exp(-hopAlder*7)*Math.cos(hopAlder*22);x.scale(1-k*.8,1+k)}}
+ if(!rolig.matches){if(yeah){const k=blid(KLEM,u);x.scale(1/(1+k),1+k)}else if(hopAlder<.5&&!trist){const k=hopKraft*Math.exp(-hopAlder*7)*Math.cos(hopAlder*22);x.scale(1-k*.8,1+k)}}
  if(!trist&&ansigtAlder<.32&&!rolig.matches){const k=Math.sin(ansigtAlder/.32*Math.PI)*.16;x.scale(1+k,1+k)}
  x.fillStyle='#1b0508';x.beginPath();x.arc(0,0,r+4,0,7);x.fill();x.fillStyle='#ffd21f';x.beginPath();x.arc(0,0,r,0,7);x.fill();
  // Under omgangen glider ansigtet rundt på bolden og er væk, når den har ryggen til
