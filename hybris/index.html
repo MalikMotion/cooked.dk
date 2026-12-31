@@ -42,6 +42,10 @@ h1{font-size:clamp(42px,6.4vw,88px)}
 .kort blockquote{margin:10px 0 20px;font-weight:900;font-size:clamp(27px,3vw,38px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 .maaler{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;height:16px;margin-top:14px}
 .maaler i{background:#ead9da;border-radius:3px}.maaler i.on{background:var(--red)}
+.maaler i.ny{background:linear-gradient(var(--red),var(--red)) left/100% 100% no-repeat #ead9da}
+@media(prefers-reduced-motion:no-preference){.maaler i.ny{animation:fyld .5s cubic-bezier(.3,.7,.3,1) backwards}}
+@keyframes fyld{from{background-size:0 100%}}
+#pump{white-space:nowrap}
 #svar .acts{margin-top:18px}
 #jord p{font-weight:850;font-size:clamp(20px,2.2vw,26px);line-height:1.25;margin-top:18px;max-width:22em}
 @media(max-width:860px){
@@ -141,7 +145,7 @@ const skala=n=>$('bal').style.transform='scale('+STR[n]+')';
 function vis(i,j){
  valgt=[i,j];niveau=i+1;sidst[i]=j;
  $('trin').textContent=TRIN[i].navn;$('nr').textContent='Trin '+niveau+' af 5';
- $('maaler').innerHTML=TRIN.map((_,k)=>'<i'+(k<=i?' class="on"':'')+'></i>').join('');
+ $('maaler').innerHTML=TRIN.map((_,k)=>'<i'+(k<i?' class="on"':k===i?' class="on ny"':'')+'></i>').join('');
  $('tekst').textContent=TRIN[i].liste[j];$('hvem').textContent=overskrift();
  stime=STIME[(i+j)%STIME.length];$('stime').textContent=stime;$('chance').textContent=CHANCE[i];
  $('hoved').hidden=$('jord').hidden=true;$('svar').hidden=false;
@@ -155,7 +159,24 @@ function brag(){
  $('ballon').classList.remove('t5');$('ballon').classList.add('bang');skala(0);$('pump').textContent='Pump forfra';
  history.replaceState(null,'',location.pathname);
 }
-function pump(){
+// Kortet og knappen glider fra den gamle størrelse til den nye, og knappen følger med ned
+const ROLIG=matchMedia('(prefers-reduced-motion:reduce)'),kort=document.querySelector('.kort');
+let glid=[];
+function skift(lav){
+ if(ROLIG.matches||!kort.animate)return lav();
+ const boks=e=>e.getBoundingClientRect(),h0=boks(kort).height,b0=boks($('pump')).width,y0=boks($('knap')).top;
+ glid.forEach(a=>a.cancel());glid=[];
+ lav();
+ const h1=boks(kort).height,b1=boks($('pump')).width,FJ={duration:520,easing:'cubic-bezier(.3,1.45,.45,1)'},g=(e,f,t)=>glid.push(e.animate(f,t||FJ));
+ if(h1&&!h0)g(kort,[{transform:'scale(.86)',opacity:0},{transform:'none',opacity:1}]);
+ else if(h1&&Math.abs(h1-h0)>1)g(kort,[{height:h0+'px',overflow:'clip'},{height:h1+'px',overflow:'clip'}]);
+ if(Math.abs(b1-b0)>1)g($('pump'),[{width:b0+'px',paddingInline:0},{width:b1+'px',paddingInline:0}]);
+ if(h1&&h0)[$('hvem'),$('tekst')].forEach(e=>g(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'}));
+ const dy=y0-boks($('knap')).top;
+ if(Math.abs(dy)>1)g($('knap'),[{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'});
+}
+function pump(){skift(pumpNu)}
+function pumpNu(){
  $('ballon').classList.add('ned');setTimeout(()=>$('ballon').classList.remove('ned'),150);
  if(niveau===5)return brag();
  const l=TRIN[niveau].liste;let j;do{j=Math.floor(Math.random()*l.length)}while(l.length>1&&j===sidst[niveau]);
