@@ -18,7 +18,7 @@ Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk
 `assets/chat.js` giver de tre foreslåede spørgsmål hver sit faste svar (`FORSLAG`). Skriver man selv, kommer `FOERST` først og derefter tilfældigt fra `SVAR`, uden gentagelser før alle er brugt. Ret dem øverst i filen. Intet bliver sendt eller gemt.
 
 ## Næste kamp og jokes
-Samme job henter Uniteds ligakampe (kun Premier League). `kampe` i `stilling.json` styrer nedtællingen og dommen over den seneste kamp. `sted` er hjemmeholdets stadion fra football-data.org. Gamle navne derfra bliver rettet i `STADION` i `scripts/hent-stilling.mjs`, som skal ses efter hver sommer.
+Samme job henter Uniteds ligakampe (kun Premier League). `kampe` i `stilling.json` styrer nedtællingen og dommen over den seneste kamp. `sted` er hjemmeholdets stadion fra football-data.org. Gamle navne derfra bliver rettet i `STADION` i `scripts/hent-stilling.mjs`, som skal ses efter hver sommer. Ved hjemmekampe vises en joke fra `HJEMME` i `index.html`.
 Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linje til en liste, så kommer den med i rotationen.
 
 ## Hybrisbeviset
