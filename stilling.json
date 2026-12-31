@@ -1,5 +1,5 @@
 {
- "tjekket": "2026-12-30T23:30:29.615Z",
+ "tjekket": "2026-12-31T01:35:06.805Z",
  "hold": [
   {
    "plads": 1,
@@ -145,6 +145,20 @@
     "runde": 20,
     "hjemme": true,
     "modstander": "Newcastle",
+    "fast": true
+   },
+   {
+    "start": "2027-01-16T17:30:00Z",
+    "runde": 21,
+    "hjemme": false,
+    "modstander": "Aston Villa",
+    "fast": true
+   },
+   {
+    "start": "2027-01-24T16:30:00Z",
+    "runde": 22,
+    "hjemme": true,
+    "modstander": "Liverpool",
     "fast": true
    }
   ]
