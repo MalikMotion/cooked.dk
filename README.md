@@ -32,8 +32,6 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 `spil/index.html`. Dommene står i `DOMME` og hændelserne i `HAENDELSER` øverst i scriptet. Links som `spil/#23` udfordrer en ven til at slå 23 point.
 
 ## Flyv fra ansvaret
-Lydene bliver lavet i browseren af `assets/lyd.js`, så der er ingen lydfiler eller rettigheder. Samlet styrke: `STYRKE`.
-
 Efter et uheld kan man bruge en undskyldning og flyve videre, tre gange om dagen (`ANTAL`). Dato og antal ligger i browserens localStorage, bliver først skrevet ved tryk og bliver aldrig sendt.
 
 Top 10 ligger i Supabase (`scripts/flyv-top.sql`): kun navn, point og tidspunkt, slettet efter 30 dage. United står på listen med sine point fra `stilling.json`. Sådan fjerner man et navn: se øverst i sql-filen.
