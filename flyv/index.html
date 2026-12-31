@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Flyv fra ansvaret | Survival Watch</title>
-<script src="../assets/sprog.js?v=10"></script>
+<script src="../assets/sprog.js?v=11"></script>
 <meta name="description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
 <meta property="og:title" content="Flyv fra ansvaret">
 <meta property="og:description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
@@ -18,16 +18,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/side.css">
 <style>
-.spil{background:var(--light)}
+.spil{background:var(--light);box-shadow:inset 0 -3px var(--floor)} /* skyggen skjuler en lys streg over bunden på telefoner */
 .top{padding-block:18px}
 .ramme{position:relative;display:flex;flex-direction:column;height:clamp(470px,calc(100svh - 58px),800px);max-width:900px;margin-inline:auto}
 .bane{position:relative;flex:1;min-height:0;pointer-events:none}
 .kort{pointer-events:auto}
 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tape{height:24px;pointer-events:none}
-.skilt{position:relative;color:#fff;display:flex;align-items:center;gap:18px;height:112px;padding:0 20px}
+.skilt{position:relative;color:#fff;display:flex;align-items:center;gap:12px;height:112px;padding:0 20px}
 .skilt b{color:var(--yellow);font-weight:900;font-stretch:118%;font-size:60px;line-height:1;letter-spacing:-.05em;min-width:1.1em;flex:none;text-align:center;font-variant-numeric:tabular-nums}
-.skilt span{font-weight:750;font-size:clamp(17px,2.6vw,22px);line-height:1.25;text-wrap:balance}
+.skilt span{font-weight:850;font-size:clamp(24px,4vw,34px);line-height:1}
 .kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 32px));background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(20px,4vw,30px)}
 .kort h1{font-size:clamp(34px,6vw,50px)}
 .kort h2{font-size:clamp(27px,5vw,36px)}
@@ -60,7 +60,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 #liste .mig{background:var(--yellow)}
 #fork{font-weight:850;font-size:20px;line-height:1.25}
 footer{padding-block:28px}
-@media(max-width:480px){.skilt{gap:14px;padding:0 16px}.skilt b{font-size:46px}.kort .btn{padding:14px 13px;font-size:16px}.kort .acts{gap:8px;margin-top:16px}.kort p{font-size:17px;margin-top:10px}#fork{font-size:18px}}
+@media(max-width:480px){.skilt{gap:8px;padding:0 16px}.skilt b{font-size:46px}.kort .btn{padding:14px 13px;font-size:16px}.kort .acts{gap:8px;margin-top:16px}.kort p{font-size:17px;margin-top:10px}#fork{font-size:18px}}
 @media(max-width:350px){.kort{padding:16px}.kort h2{font-size:24px}.kort p{font-size:15.5px;margin-top:8px}#fork{font-size:16.5px}.kort .btn{padding:13px 10px;font-size:14.5px}.kort .acts{margin-top:12px;gap:7px}}
 @media(max-height:500px){.top{padding-block:10px}.ramme{height:max(300px,calc(100svh - 42px))}.skilt{height:62px}.tape{height:14px}.skilt b{font-size:38px}.kort{padding:14px 22px;width:min(600px,calc(100% - 32px))}.kort h1,.kort h2{font-size:26px}.kort p{font-size:16px;margin-top:6px}#fork{font-size:17px}.kort .acts{margin-top:10px}.kort .btn{padding:11px 16px}}
 @media(min-width:901px){.ramme{border:6px solid var(--ink);border-bottom:0}}
@@ -81,7 +81,7 @@ footer{padding-block:28px}
    <div class="kort" id="tavle" hidden><h2>Top 10</h2><ol id="liste" tabindex="0" aria-label="Top 10"></ol><p id="tavlesvar" role="status"></p><div class="acts"><button class="btn red" id="flyvigen">Flyv</button><button class="btn" id="tilbage">Tilbage</button></div></div>
   </div>
   <div class="tape" id="tape"></div>
-  <div class="skilt" id="skilt"><b id="p">0</b><span id="u">Næste undskyldning vises her.</span></div>
+  <div class="skilt" id="skilt"><b id="p">0</b><span id="u">point</span></div>
  </div>
 </main>
 <footer class="in">Satire lavet til venligt drilleri. Prøv også <a href="../spil/">Hold United oppe</a> eller <a href="../undskyldning/">undskyldningshjulet</a>. <a href="../privatliv/">Privatliv</a></footer>
@@ -133,8 +133,7 @@ function nyMur(px){
  const h=hul(),f=mure.length?mure[mure.length-1].y:H*.5,lav=H*.07+h/2,hoej=H*.93-h/2;
  mure.push({x:px,y:Math.max(lav,Math.min(hoej,f+(Math.random()-.5)*H*.72)),h,...traek(),forbi:false});
 }
-const naeste=()=>mure.find(q=>!q.forbi);
-const skilt=()=>{$('p').textContent=point;$('u').textContent=naeste().t};
+const skilt=()=>{$('p').textContent=point;$('u').textContent=ENGELSK&&point===1?'point':tr('point')};
 // Efter et uheld kan man bruge en undskyldning og flyve videre med sine point, ANTAL gange om dagen.
 // Browseren husker kun dagens dato og antallet, og først når man trykker. Intet bliver sendt. Gårsdagens tal bliver slettet.
 const ANTAL=3,NAVN='undskyldninger',idag=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
