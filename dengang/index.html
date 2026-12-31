@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d4b2a">
+<title>Dengang-maskinen | Survival Watch</title>
+<meta name="description" content="Vælg en sæson, og se, hvor godt det gik United dengang.">
+<meta property="og:title" content="Dengang-maskinen">
+<meta property="og:description" content="Vælg en sæson, og se, hvor godt det gik United dengang.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cooked.dk/dengang/">
+<meta property="og:image" content="https://cooked.dk/assets/dengang.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/side.css">
+<style>
+main{background:var(--deep);color:#fff;padding-bottom:clamp(48px,7vw,90px)}
+main :focus-visible{outline-color:var(--yellow)}
+h1{font-size:clamp(34px,7.4vw,88px)}
+.intro{font-size:20px;margin-top:14px}
+.graf{position:relative;margin-top:28px}
+.soejler{display:flex;align-items:flex-end;gap:clamp(1px,.35vw,5px);height:clamp(130px,20vw,210px)}
+.soejler i{flex:1;background:var(--surface);border-radius:3px 3px 0 0;min-width:0}
+.soejler i.valgt{background:var(--yellow)}
+.soejler i.nu{background:var(--red);margin-left:clamp(5px,1.2vw,16px);flex:1.6}
+.graf input{position:absolute;left:0;top:0;height:100%;width:var(--b,90%);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.graf:has(input:focus-visible) .soejler{outline:4px solid var(--yellow);outline-offset:6px;border-radius:4px}
+.akse{display:flex;justify-content:space-between;font-size:16px;font-weight:750;margin-top:8px;color:#cfe8d5}
+.kort{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vw,16px);margin-top:26px}
+.kort>div{border-radius:20px;padding:clamp(16px,3vw,32px);color:var(--ink);background:var(--yellow);min-width:0}
+.kort>div:last-child{background:var(--red);color:#fff}
+.kort span{display:block;font-weight:850;font-size:clamp(17px,2.2vw,24px);line-height:1.2}
+.kort b{display:block;font-weight:900;font-stretch:118%;font-size:clamp(78px,17vw,200px);line-height:.85;letter-spacing:-.06em;margin:16px 0 14px;font-variant-numeric:tabular-nums}
+.dom{display:grid;grid-template-columns:1.2fr 1fr;gap:20px clamp(28px,5vw,72px);margin-top:32px;align-items:start}
+#forskel{font-weight:900;font-stretch:112%;font-size:clamp(28px,4.2vw,50px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+#slutning{font-weight:850;font-size:20px;line-height:1.35}
+#joke{margin-top:10px;font-size:20px;line-height:1.4}
+.acts{margin-top:28px}
+.acts .btn{background:var(--yellow);color:var(--ink)}.acts .btn:hover{background:#fff}
+.acts .btn.white{background:#fff}.acts .btn.white:hover{background:#fff4c4}
+@media(max-width:760px){.dom{grid-template-columns:1fr}.top{padding-block:18px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="in top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
+ <div class="in">
+  <h1>Dengang-maskinen</h1>
+  <p class="intro">Træk hen over søjlerne, og rejs tilbage.</p>
+  <div class="graf" id="graf"><div class="soejler" id="soejler" aria-hidden="true"></div><input type="range" id="aar" min="0" step="1" aria-label="Sæson"></div>
+  <div class="akse" aria-hidden="true"><span id="foerst"></span><span>Nu</span></div>
+  <div class="kort"><div><span id="saeson"></span><b id="dp"></b><span class="efter"></span></div><div><span id="nuS">I dag</span><b id="np"></b><span class="efter"></span></div></div>
+  <div class="dom"><p id="forskel"></p><div><p id="slutning"></p><p id="joke"></p></div></div>
+  <div class="acts"><button class="btn" id="hop">Tilfældigt år</button><button class="btn white" id="send">Send den</button></div>
+ </div>
+</main>
+<footer class="in">Point efter lige så mange ligakampe, som United har spillet i denne sæson. Beregnet ud fra alle Premier League-resultater siden 1993. Satire lavet til venligt drilleri.</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+// Én linje til hver sæson. Nøglen er det år, sæsonen begyndte.
+const JOKES={
+ 1993:'Internettet var nyt, og United var gode. Kun den ene af de to ting holdt.',
+ 1994:'De manglede ét point. Dengang kaldte man det en krise.',
+ 1995:'De vandt med et hold fuldt af helt unge spillere. Nu har de bare et ungt pointtal.',
+ 1996:'Fjerde mesterskab på fem år. Resten af landet begyndte at kede sig.',
+ 1997:'Kun en andenplads. Fansene krævede en forklaring.',
+ 1998:'Tre store pokaler på én sæson. Nu er de glade for tre point.',
+ 1999:'Mestre med 18 points forspring. De andre hold overvejede at finde en hobby.',
+ 2000:'Tredje mesterskab i træk. Dengang kaldte ingen det held.',
+ 2001:'Nummer tre. Det blev kaldt en skuffelse. Med alvor i stemmen.',
+ 2002:'Mestre igen. Man var næsten holdt op med at spørge.',
+ 2003:'Kun en FA Cup. Sikke et elendigt år.',
+ 2004:'Ingen pokaler. United-fans troede, at det her var bunden.',
+ 2005:'En Liga Cup og en andenplads. Dengang var det trøstepræmier.',
+ 2006:'Mestre. Det var også et godt år for Nokia.',
+ 2007:'Mestre af både England og Europa. Det var, før nogen fandt på ordet proces.',
+ 2008:'Tredje mesterskab i træk. For anden gang.',
+ 2009:'Ét point fra guld. I dag er ét point en fejring værd.',
+ 2010:'Mesterskab nummer 19. De talte højt om det. Meget højt.',
+ 2011:'De tabte guldet på målscoren. Nævn det ikke til middagen.',
+ 2012:'Det sidste mesterskab. Der var ingen, der sagde det til dem.',
+ 2013:'Nummer syv. Alle var enige om, at det kun var et enkelt dårligt år.',
+ 2014:'Nummer fire blev fejret. Det var her, man skulle have været bekymret.',
+ 2015:'Nummer fem og en FA Cup. Planen var lige om hjørnet.',
+ 2016:'Nummer seks og to pokaler. United var tilbage. Første gang.',
+ 2017:'Nummer to, 19 point efter nummer et. Det tæller også som tæt på.',
+ 2018:'Nummer seks. Ordet proces blev taget i brug.',
+ 2019:'Nummer tre med 66 point. De andre havde vist heller ikke lyst det år.',
+ 2020:'Nummer to i en sæson næsten uden tilskuere. Det hjalp åbenbart.',
+ 2021:'Nummer seks med lige mange mål for og imod. Perfekt balance.',
+ 2022:'Nummer tre og en Liga Cup. United var tilbage. Igen.',
+ 2023:'Nummer otte. Og en FA Cup, så ingen måtte klage.',
+ 2024:'Nummer 15. Endelig et år, man tør sammenligne sig med.',
+ 2025:'Nummer tre i sæsonen lige før denne. Vi forstår det heller ikke.'
+};
+const POKALER={1993:['FA Cuppen'],1995:['FA Cuppen'],1998:['FA Cuppen','Champions League'],2003:['FA Cuppen'],2005:['Liga Cuppen'],2007:['Champions League'],2008:['Liga Cuppen'],2009:['Liga Cuppen'],2015:['FA Cuppen'],2016:['Liga Cuppen','Europa League'],2022:['Liga Cuppen'],2023:['FA Cuppen']};
+// Beregnet af scripts/dengang.py: år: [slutplacering, slutpoint, point efter hver kamp]
+const S={1993:[1,92,[3,6,7,10,13,16,16,19,22,25,28,31,34,37,40,41,44,45,48,49,52,53,56,57,58,61,64,67,68,68,71,72,73,76,76,79,79,82,85,88,91,92]],
+ 1994:[2,88,[3,4,7,10,10,13,13,16,16,19,22,25,28,31,34,35,38,41,41,44,45,46,49,50,53,54,57,60,63,63,66,69,70,70,73,74,77,78,81,84,87,88]],
+ 1995:[1,82,[0,3,6,9,12,15,16,17,20,23,26,26,29,32,33,34,35,35,35,38,41,41,42,45,48,51,54,57,60,61,64,67,70,73,73,76,79,82]],
+ 1996:[1,75,[3,4,5,6,9,12,13,16,19,19,19,19,22,23,26,27,28,31,34,37,38,41,44,47,50,53,54,57,57,60,63,63,66,69,70,71,72,75]],
+ 1997:[2,77,[3,6,7,10,13,16,17,18,18,21,22,25,28,28,31,34,37,40,43,46,46,49,49,49,50,53,56,59,59,60,60,63,66,67,68,71,74,77]],
+ 1998:[1,79,[1,2,5,8,8,11,14,17,18,21,22,25,25,28,29,30,31,31,34,35,38,41,44,47,50,51,54,57,60,63,64,67,68,71,72,75,76,79]],
+ 1999:[1,91,[1,4,7,10,13,16,19,20,21,21,24,24,27,30,33,36,39,42,43,44,47,50,53,53,56,57,58,61,64,67,70,73,76,79,82,85,88,91]],
+ 2000:[1,80,[3,4,5,8,11,14,15,15,18,21,24,27,30,33,36,39,40,40,43,46,47,50,53,56,59,62,63,66,67,70,70,73,76,77,80,80,80,80]],
+ 2001:[3,77,[3,4,5,8,8,11,14,17,17,18,18,21,21,21,21,24,27,30,33,36,39,42,45,45,48,51,54,57,58,61,64,64,67,70,73,76,76,77]],
+ 2002:[1,83,[3,4,5,8,8,8,11,14,17,18,19,22,22,23,26,29,32,35,35,35,38,41,44,47,50,53,54,55,58,61,64,67,70,71,74,77,80,83]],
+ 2003:[3,75,[3,6,9,9,12,13,16,19,22,22,25,28,31,31,34,37,40,43,46,49,50,50,53,56,56,57,58,58,61,62,65,68,68,71,71,71,72,75]],
+ 2004:[3,77,[0,3,4,5,6,9,12,13,14,17,17,18,21,24,27,30,31,34,37,40,43,44,47,50,53,56,59,62,63,66,67,67,67,70,73,74,74,77]],
+ 2005:[2,83,[3,6,9,10,11,11,14,17,18,18,21,24,27,30,31,34,37,40,41,44,45,45,48,48,51,54,57,60,63,66,69,72,75,76,79,79,80,83]],
+ 2006:[1,89,[3,6,9,12,12,13,16,19,22,25,28,31,34,35,38,41,44,44,47,50,53,54,57,57,60,63,66,69,72,75,78,78,81,82,85,88,89,89]],
+ 2007:[1,87,[1,2,2,5,8,11,14,17,20,23,26,27,30,30,33,36,39,42,45,45,48,51,54,57,58,58,61,64,67,70,73,76,77,80,81,81,84,87]],
+ 2008:[1,90,[1,4,4,5,8,11,14,15,18,21,21,24,25,28,31,32,35,38,41,44,47,50,53,56,59,62,65,65,65,68,71,74,77,80,83,86,87,90]],
+ 2009:[2,85,[3,3,6,9,12,15,18,19,22,22,25,25,28,31,34,34,37,37,40,43,44,47,50,53,56,57,57,60,63,66,69,72,72,73,76,79,82,85]],
+ 2010:[1,80,[3,4,7,8,11,12,13,14,17,20,23,24,25,28,31,34,37,38,41,44,45,48,51,54,54,57,60,60,60,63,66,69,70,73,73,76,77,80]],
+ 2011:[2,89,[3,6,9,12,15,16,19,20,20,23,26,29,30,33,36,39,42,45,45,45,48,51,54,55,58,61,64,67,70,73,76,79,79,82,83,83,86,89]],
+ 2012:[1,89,[0,3,6,9,12,12,15,18,21,24,27,27,30,33,36,39,42,43,46,49,52,55,56,59,62,65,68,71,74,77,77,80,81,84,85,85,88,89]],
+ 2013:[7,64,[3,4,4,7,7,7,10,11,14,17,20,21,22,22,22,25,28,31,34,34,37,37,40,40,41,42,45,48,48,51,51,54,57,57,60,60,63,64]],
+ 2014:[4,70,[0,1,2,5,5,8,11,12,13,13,16,19,22,25,28,31,32,35,36,37,37,40,43,44,47,47,50,53,56,59,62,65,65,65,65,68,69,70]],
+ 2015:[5,66,[3,6,7,7,10,13,16,16,19,20,21,24,27,28,29,29,29,29,30,33,34,37,37,40,41,41,44,47,47,50,53,53,56,59,60,63,63,66]],
+ 2016:[6,69,[3,6,9,9,9,12,13,14,14,15,18,19,20,21,24,27,30,33,36,39,40,41,42,45,48,49,52,53,54,57,60,63,64,65,65,65,66,69]],
+ 2017:[2,81,[3,6,9,10,13,16,19,20,20,23,23,26,29,32,35,35,38,41,42,43,44,47,50,53,53,56,56,59,62,65,68,71,71,74,77,77,78,81]],
+ 2018:[6,66,[3,3,3,6,9,10,10,13,14,17,20,20,21,22,23,26,26,29,32,35,38,41,44,45,48,51,52,55,58,58,61,61,64,64,64,65,66,66]],
+ 2019:[3,66,[3,4,4,5,8,8,9,9,10,13,13,16,17,18,21,24,25,25,28,31,31,34,34,34,35,38,41,42,45,46,49,52,55,58,59,62,63,66]],
+ 2020:[2,74,[0,3,3,6,7,7,10,13,16,19,20,23,26,27,30,33,36,37,40,40,41,44,45,46,49,50,51,54,57,60,63,66,67,70,70,70,71,74]],
+ 2021:[6,58,[3,4,7,10,13,13,14,14,14,17,17,17,18,21,24,27,28,31,31,32,35,38,39,40,43,46,47,47,50,51,51,54,54,54,55,58,58,58]],
+ 2022:[3,75,[0,0,3,6,9,12,12,15,16,19,20,23,23,26,29,32,35,38,39,39,42,43,46,49,49,50,50,53,56,59,60,63,63,63,66,69,72,75]],
+ 2023:[8,60,[3,3,6,6,6,9,9,12,15,15,18,21,24,24,27,27,28,28,31,31,32,35,38,41,44,44,44,47,48,48,49,50,53,54,54,54,57,60]],
+ 2024:[15,42,[3,3,3,6,7,7,8,11,11,12,15,16,19,19,19,22,22,22,22,23,26,26,29,29,29,30,33,34,37,37,38,38,38,39,39,39,39,42]],
+ 2025:[3,71,[0,1,4,4,7,7,10,13,16,17,18,18,21,22,25,26,26,29,30,31,32,35,38,41,44,45,48,51,51,54,55,55,58,61,64,65,68,71]]};
+const AAR=Object.keys(S).map(Number),$=id=>document.getElementById(id);
+let nu={kampe:18,point:17},valgt=1998;
+const navn=a=>a+'/'+String(a+1).slice(2),dengang=a=>nu.kampe?S[a][2][Math.min(nu.kampe,S[a][2].length)-1]:0;
+const og=l=>l.length>1?l.slice(0,-1).join(', ')+' og '+l.at(-1):l[0];
+function tegn(){
+ const top=Math.max(...AAR.map(dengang),nu.point,1);
+ $('soejler').innerHTML=AAR.map(a=>'<i data-a="'+a+'" style="height:'+(dengang(a)/top*100)+'%"></i>').join('')+'<i class="nu" style="height:'+Math.max(2,nu.point/top*100)+'%"></i>';
+ const s=$('soejler').children,l=s[AAR.length-1].getBoundingClientRect(),g=$('graf').getBoundingClientRect();$('graf').style.setProperty('--b',(l.right-g.left)+'px');
+ $('np').textContent=nu.point;for(const e of document.querySelectorAll('.efter'))e.textContent='point efter '+nu.kampe+(nu.kampe===1?' kamp':' kampe');
+ vis(valgt);
+}
+function vis(a){
+ valgt=a;const d=dengang(a),f=d-nu.point,[plads,slut,k]=S[a],p=(plads===1?['ligaen']:[]).concat(POKALER[a]||[]);
+ for(const i of $('soejler').children)i.classList.toggle('valgt',+i.dataset.a===a);
+ $('aar').value=AAR.indexOf(a);$('aar').setAttribute('aria-valuetext',navn(a)+', '+d+' point');
+ $('saeson').textContent=navn(a);$('dp').textContent=d;
+ $('forskel').textContent=!nu.kampe?'Sæsonen er ikke begyndt. United er stadig ubesejret.':f>0?f+' point bedre dengang.':f<0?(-f)+' point bedre i dag. Skriv det ned.':'Præcis lige så mange point dengang.';
+ $('slutning').textContent='Dengang sluttede United som nummer '+plads+' med '+slut+' point'+(k.length===42?' i 42 kampe':'')+(p.length?' og vandt '+og(p)+'.':'.');
+ $('joke').textContent=JOKES[a];
+}
+const gem=()=>history.replaceState(null,'','#'+valgt);
+$('aar').max=AAR.length-1;$('aar').oninput=e=>vis(AAR[+e.target.value]);$('aar').onchange=gem;
+// Et tryk på en søjle vælger præcis den søjle
+$('graf').addEventListener('click',e=>{const s=[...$('soejler').children].slice(0,-1),af=s.map(q=>{const r=q.getBoundingClientRect();return Math.abs(e.clientX-r.left-r.width/2)}),i=af.indexOf(Math.min(...af));if(e.detail){vis(AAR[i]);gem()}});
+$('hop').onclick=()=>{let a;do a=AAR[Math.random()*AAR.length|0];while(a===valgt);vis(a);gem()};
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
+$('send').onclick=async()=>{gem();const n=nu.kampe,t='United efter '+n+' kampe i '+navn(valgt)+': '+dengang(valgt)+' point. I dag: '+nu.point+'. '+location.origin+location.pathname+'#'+valgt;
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast('Teksten er kopieret.')}catch(e){prompt('Kopiér teksten:',t)}};
+const fraLink=()=>{const a=+location.hash.slice(1);if(S[a])valgt=a};fraLink();addEventListener('hashchange',()=>{fraLink();vis(valgt)});
+$('foerst').textContent=navn(AAR[0]);tegn();new ResizeObserver(tegn).observe($('graf'));
+fetch('../stilling.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{const u=d.hold.find(h=>h.united);nu={kampe:u.kampe,point:u.point};tegn()}).catch(()=>{});
+</script>
+</body>
+</html>

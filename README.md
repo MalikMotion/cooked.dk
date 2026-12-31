@@ -36,3 +36,6 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 
 ## Bliver United mestre i år?
 `assets/mester.js`. "Ja" flytter sig altid. Drillerierne står i `DRILLERI` øverst i filen. Linket `/#mester` går direkte til spørgsmålet.
+
+## Dengang-maskinen
+`dengang/index.html`. Tallene (`S`) er beregnet af `scripts/dengang.py` ud fra public domain-data fra [football-datasets](https://github.com/datasets/football-datasets). Jokes står i `JOKES`, én pr. sæson. Når en sæson er slut, skal den tilføjes i `S`, `JOKES` og `POKALER`.
