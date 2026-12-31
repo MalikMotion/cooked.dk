@@ -23,9 +23,17 @@ h1{font-size:clamp(34px,7.4vw,88px)}
 .soejler i{flex:1;background:var(--surface);border-radius:3px 3px 0 0;min-width:0}
 .soejler i.valgt{background:var(--yellow)}
 .soejler i.nu{background:var(--red);margin-left:clamp(5px,1.2vw,16px);flex:1.6}
-.graf input{position:absolute;left:0;top:0;height:100%;width:var(--b,90%);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.graf:has(input:focus-visible) .soejler{outline:4px solid var(--yellow);outline-offset:6px;border-radius:4px}
-.akse{display:flex;justify-content:space-between;font-size:16px;font-weight:750;margin-top:8px;color:#cfe8d5}
+.graf{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.graf.drag{cursor:grabbing}
+.graf input{position:absolute;left:0;bottom:0;height:52px;width:var(--b,90%);margin:0;opacity:0;pointer-events:none}
+.bane{position:relative;height:52px;margin-top:12px;width:var(--b,90%)}
+.bane:before,.bane i{content:"";position:absolute;left:0;top:20px;height:12px;border-radius:6px;background:#082a18;width:100%}
+.bane i{background:var(--yellow);width:var(--x,0)}
+.bold{position:absolute;left:-26px;top:0;width:52px;height:52px;transform:translateX(var(--x,0));border-radius:50%}
+.bold svg{display:block;width:100%;height:100%;transform:rotate(var(--r,0rad))}
+.graf:has(input:focus-visible) .bold{outline:4px solid var(--yellow);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.bold,.bold svg{transition:transform .35s cubic-bezier(.2,.8,.3,1)}.bane i{transition:width .35s cubic-bezier(.2,.8,.3,1)}
+.drag .bold,.drag .bold svg,.drag .bane i{transition:none}}
+.akse{display:flex;justify-content:space-between;font-size:16px;font-weight:750;margin-top:6px;color:#cfe8d5}
 .kort{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vw,16px);margin-top:26px}
 .kort>div{border-radius:20px;padding:clamp(16px,3vw,32px);color:var(--ink);background:var(--yellow);min-width:0}
 .kort>div:last-child{background:var(--red);color:#fff}
@@ -46,8 +54,8 @@ h1{font-size:clamp(34px,7.4vw,88px)}
  <div class="in top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
  <div class="in">
   <h1>Dengang-maskinen</h1>
-  <p class="intro">Træk hen over søjlerne, og rejs tilbage.</p>
-  <div class="graf" id="graf"><div class="soejler" id="soejler" aria-hidden="true"></div><input type="range" id="aar" min="0" step="1" aria-label="Sæson"></div>
+  <p class="intro">Træk i bolden, og rejs tilbage.</p>
+  <div class="graf" id="graf"><div class="soejler" id="soejler" aria-hidden="true"></div><div class="bane" id="bane" aria-hidden="true"><i></i><span class="bold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><path d="M50.0 33.0 66.2 44.7 60.0 63.8 40.0 63.8 33.8 44.7Z" fill="#1b0508"/><path d="M50.0 33.0L50.0 17.0M66.2 44.7L81.4 39.8M60.0 63.8L69.4 76.7M40.0 63.8L30.6 76.7M33.8 44.7L18.6 39.8" stroke="#1b0508" stroke-width="5"/><path d="M50.0 17.0 60.7 12.5 63.4 6.0 50.0 4.0 36.6 6.0 39.3 12.5ZM81.4 39.8 89.0 48.6 96.0 49.2 93.7 35.8 87.7 23.6 82.3 28.2ZM69.4 76.7 63.3 86.6 65.0 93.5 77.0 87.2 86.7 77.7 80.7 74.0ZM30.6 76.7 19.3 74.0 13.3 77.7 23.0 87.2 35.0 93.5 36.7 86.6ZM18.6 39.8 17.7 28.2 12.3 23.6 6.3 35.8 4.0 49.2 11.0 48.6Z" fill="#1b0508"/><circle cx="50" cy="50" r="46" fill="none" stroke="#1b0508" stroke-width="7"/></svg></span></div><input type="range" id="aar" min="0" step="1" aria-label="Sæson"></div>
   <div class="akse" aria-hidden="true"><span id="foerst"></span><span>Nu</span></div>
   <div class="kort"><div><span id="saeson"></span><b id="dp"></b><span class="efter"></span></div><div><span id="nuS">I dag</span><b id="np"></b><span class="efter"></span></div></div>
   <div class="dom"><p id="forskel"></p><div><p id="slutning"></p><p id="joke"></p></div></div>
@@ -143,6 +151,7 @@ function vis(a){
  valgt=a;const d=dengang(a),f=d-nu.point,[plads,slut,k]=S[a],p=(plads===1?['ligaen']:[]).concat(POKALER[a]||[]);
  for(const i of $('soejler').children)i.classList.toggle('valgt',+i.dataset.a===a);
  $('aar').value=AAR.indexOf(a);$('aar').setAttribute('aria-valuetext',navn(a)+', '+d+' point');
+ if(!$('graf').classList.contains('drag'))flyt(midter()[AAR.indexOf(a)]);
  $('saeson').textContent=navn(a);$('dp').textContent=d;
  $('forskel').textContent=!nu.kampe?'Sæsonen er ikke begyndt. United er stadig ubesejret.':f>0?f+' point bedre dengang.':f<0?(-f)+' point bedre i dag. Skriv det ned.':'Præcis lige så mange point dengang.';
  $('slutning').textContent='Dengang sluttede United som nummer '+plads+' med '+slut+' point'+(k.length===42?' i 42 kampe':'')+(p.length?' og vandt '+og(p)+'.':'.');
@@ -150,8 +159,15 @@ function vis(a){
 }
 const gem=()=>history.replaceState(null,'','#'+valgt);
 $('aar').max=AAR.length-1;$('aar').oninput=e=>vis(AAR[+e.target.value]);$('aar').onchange=gem;
-// Et tryk på en søjle vælger præcis den søjle
-$('graf').addEventListener('click',e=>{const s=[...$('soejler').children].slice(0,-1),af=s.map(q=>{const r=q.getBoundingClientRect();return Math.abs(e.clientX-r.left-r.width/2)}),i=af.indexOf(Math.min(...af));if(e.detail){vis(AAR[i]);gem()}});
+// Slideren: bolden følger fingeren og lander på den nærmeste sæson. Et tryk på en søjle virker også.
+let traek=null;
+const midter=()=>{const v=$('graf').getBoundingClientRect().left;return [...$('soejler').children].slice(0,-1).map(q=>{const r=q.getBoundingClientRect();return r.left-v+r.width/2})};
+const flyt=x=>{$('bane').style.setProperty('--x',x+'px');$('bane').style.setProperty('--r',x/26+'rad')};
+const peg=e=>{const m=midter(),x=Math.max(m[0],Math.min(m.at(-1),e.clientX-$('graf').getBoundingClientRect().left)),af=m.map(q=>Math.abs(q-x)),a=AAR[af.indexOf(Math.min(...af))];if(a!==valgt)vis(a);return x};
+$('graf').addEventListener('pointerdown',e=>{if(e.button||traek)return;traek={id:e.pointerId,fra:valgt};$('graf').setPointerCapture(e.pointerId);peg(e)});
+$('graf').addEventListener('pointermove',e=>{if(!traek||e.pointerId!==traek.id)return;$('graf').classList.add('drag');flyt(peg(e))});
+const slip=e=>{if(!traek||e.pointerId!==traek.id)return;const fra=traek.fra;traek=null;$('graf').classList.remove('drag');vis(e.type==='pointercancel'?fra:valgt);gem()};
+for(const t of ['pointerup','pointercancel'])$('graf').addEventListener(t,slip);
 $('hop').onclick=()=>{let a;do a=AAR[Math.random()*AAR.length|0];while(a===valgt);vis(a);gem()};
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
 $('send').onclick=async()=>{gem();const n=nu.kampe,t='United efter '+n+' kampe i '+navn(valgt)+': '+dengang(valgt)+' point. I dag: '+nu.point+'. '+location.origin+location.pathname+'#'+valgt;
