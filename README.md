@@ -30,3 +30,6 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 
 ## Spillet
 `spil/index.html`. Dommene står i `DOMME` og hændelserne i `HAENDELSER` øverst i scriptet. Links som `spil/#23` udfordrer en ven til at slå 23 point.
+
+## Flyv fra ansvaret
+`flyv/index.html`. Flappy-spil, hvor hver mur er en undskyldning. Teksterne ligger i `assets/undskyldninger.js` og deles med undskyldningshjulet. Links som `flyv/#12` udfordrer en ven.

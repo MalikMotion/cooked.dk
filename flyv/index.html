@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a6e0a9">
+<title>Flyv fra ansvaret | Survival Watch</title>
+<meta name="description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
+<meta property="og:title" content="Flyv fra ansvaret">
+<meta property="og:description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cooked.dk/flyv/">
+<meta property="og:image" content="https://cooked.dk/assets/flyv.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/side.css">
+<style>
+.spil{background:var(--light)}
+.top{padding-block:18px}
+.ramme{display:flex;flex-direction:column;height:clamp(470px,calc(100svh - 58px),800px);max-width:900px;margin-inline:auto}
+.bane{position:relative;flex:1;min-height:0;overflow:hidden}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tape{height:24px;background:repeating-linear-gradient(120deg,var(--yellow) 0 18px,var(--ink) 18px 36px)}
+.skilt{background:var(--floor);color:#fff;display:flex;align-items:center;gap:18px;height:112px;padding:0 20px}
+.skilt b{color:var(--yellow);font-weight:900;font-stretch:118%;font-size:60px;line-height:1;letter-spacing:-.05em;min-width:1.1em;flex:none;text-align:center;font-variant-numeric:tabular-nums}
+.skilt span{font-weight:750;font-size:clamp(17px,2.6vw,22px);line-height:1.25;text-wrap:balance}
+.kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 32px));background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(20px,4vw,30px)}
+.kort h1{font-size:clamp(34px,6vw,50px)}
+.kort h2{font-size:clamp(27px,5vw,36px)}
+.kort p{margin-top:12px;font-size:18px;line-height:1.4}
+.kort .acts{margin-top:20px}
+.kort .btn{padding:16px 20px}
+#fork{font-weight:850;font-size:20px;line-height:1.25}
+footer{padding-block:28px}
+@media(max-width:480px){.skilt{gap:14px;padding:0 16px}.skilt b{font-size:46px}.kort .btn{padding:14px 13px;font-size:16px}.kort .acts{gap:8px;margin-top:16px}.kort p{font-size:17px;margin-top:10px}#fork{font-size:18px}}
+@media(max-width:350px){.kort{padding:16px}.kort h2{font-size:24px}.kort p{font-size:15.5px;margin-top:8px}#fork{font-size:16.5px}.kort .btn{padding:13px 11px;font-size:15px}.kort .acts{margin-top:12px}}
+@media(max-height:500px){.top{padding-block:10px}.ramme{height:max(300px,calc(100svh - 42px))}.skilt{height:62px}.tape{height:14px}.skilt b{font-size:38px}.kort{padding:14px 22px;width:min(600px,calc(100% - 32px))}.kort h1,.kort h2{font-size:26px}.kort p{font-size:16px;margin-top:6px}#fork{font-size:17px}.kort .acts{margin-top:10px}.kort .btn{padding:11px 16px}}
+@media(min-width:901px){.ramme{border:6px solid var(--ink);border-bottom:0}}
+</style>
+</head>
+<body>
+<main class="spil">
+ <div class="in top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
+ <div class="ramme">
+  <div class="bane" id="bane">
+   <canvas id="c" tabindex="0" role="img" aria-label="Spillebane. Tryk på skærmen eller mellemrum for at flyve op."></canvas>
+   <div class="kort" id="start"><h1>Flyv fra ansvaret.</h1><p id="regler">Tryk for at flyve op. Hver mur er en undskyldning. Rammer du den, er det din.</p><div class="acts"><button class="btn red" id="spil">Flyv</button></div></div>
+   <div class="kort" id="slut" hidden><h2 id="ramte"></h2><p id="fork"></p><p id="sml"></p><div class="acts"><button class="btn red" id="igen">Prøv igen</button><button class="btn" id="udfordr">Udfordr en ven</button></div></div>
+  </div>
+  <div class="tape"></div>
+  <div class="skilt"><b id="p">0</b><span id="u">Næste undskyldning vises her.</span></div>
+ </div>
+</main>
+<footer class="in">Satire lavet til venligt drilleri. Prøv også <a href="../spil/">Hold United oppe</a> eller <a href="../undskyldning/">undskyldningshjulet</a>.</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="../assets/undskyldninger.js"></script>
+<script>
+// Kommentar til resultatet: den første linje, hvor man har højst så mange point. {p} = point
+const DOMME=[
+ [0,'Du nåede ikke forbi en eneste undskyldning. Du er klar til pressemødet.'],
+ [1,'Du slap forbi 1 undskyldning.'],
+ [9,'Du slap forbi {p} undskyldninger.'],
+ [19,'Du slap forbi {p} undskyldninger. Bestyrelsen er imponeret.'],
+ [1e9,'Du slap forbi {p} undskyldninger. Så langt har ingen træner fløjet.']
+];
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),bane=$('bane');
+let W=0,H=0,r=22,tilstand='start',point=0,bedst=0,sidst=0,ryst=0,mure=[],bunke=[],b={x:0,y:0,vy:0},navn='',tid=0;
+const m=location.hash.match(/^#(\d{1,4})$/),ven=m?+m[1]:null;
+if(ven!==null)$('regler').textContent='Din ven klarede '+ven+'. Tryk for at flyve op. Hver mur er en undskyldning. Rammer du den, er det din.';
+
+const fart=()=>H*(.36+Math.min(point,40)*.003),hul=()=>H*(.37-Math.min(point,30)*.003),bredde=()=>Math.max(56,Math.min(84,H*.13)),afstand=()=>H*.82;
+function maal(){
+ const d=Math.min(devicePixelRatio||1,2),gH=H;W=bane.clientWidth;H=bane.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+ r=Math.max(19,H*.045);b.x=Math.min(W*.27,220);
+ if(gH){const k=H/gH;b.y*=k;b.vy*=k;for(const q of mure){q.y*=k;q.h*=k;q.x=b.x+(q.x-b.x)*k}}else b.y=H*.86;
+}
+// Alle undskyldninger bruges, før nogen kommer igen
+function traek(){
+ if(!bunke.length){bunke=HJUL.flatMap(h=>h.liste.map(t=>({k:h,t})));for(let i=bunke.length;i>1;){const j=Math.random()*i--|0;[bunke[i],bunke[j]]=[bunke[j],bunke[i]]}}
+ return bunke.pop();
+}
+function nyMur(px){
+ const h=hul(),f=mure.length?mure[mure.length-1].y:H*.5,lav=H*.07+h/2,hoej=H*.93-h/2;
+ mure.push({x:px,y:Math.max(lav,Math.min(hoej,f+(Math.random()-.5)*H*.72)),h,...traek(),forbi:false});
+}
+const naeste=()=>mure.find(q=>!q.forbi);
+const skilt=()=>{$('p').textContent=point;$('u').textContent=naeste().t};
+function start(){
+ maal();point=0;mure=[];b.y=H*.42;tid=0;nyMur(b.x+H*.95);while(mure[mure.length-1].x<W+afstand())nyMur(mure[mure.length-1].x+afstand());
+ $('start').hidden=$('slut').hidden=true;tilstand='spiller';skilt();flap();c.focus({preventScroll:true});scrollTo(0,0);
+}
+const flap=()=>{b.vy=-H*.74};
+function taber(q){
+ tilstand='falder';ryst=.3;b.vy=Math.min(b.vy,-H*.3);bedst=Math.max(bedst,point);
+ navn=q?(q.k.navn==='VAR'?'VAR':q.k.navn.toLowerCase()):'bunden';
+ $('ramte').textContent='Du ramte '+navn+'.';$('fork').textContent=q?q.t:'Det har klubben også prøvet.';
+ const s=[DOMME.find(d=>point<=d[0])[1].replace('{p}',point)];
+ if(ven!==null)s.push(point>ven?'Din ven klarede kun '+ven+'.':point===ven?'Præcis lige så mange som din ven.':'Din ven klarede '+ven+'.');
+ if(bedst>point)s.push('Dit bedste indtil nu er '+bedst+'.');
+ $('sml').textContent=s.join(' ');
+ setTimeout(()=>{tilstand='slut';$('slut').hidden=false;$('igen').focus({preventScroll:true})},750);
+}
+function trin(dt){
+ b.vy+=H*2.35*dt;b.y+=b.vy*dt;
+ if(tilstand!=='spiller'){b.y=Math.min(b.y,H-r);return}
+ if(b.y<r){b.y=r;b.vy=Math.max(b.vy,0)}
+ const v=fart()*dt,w=bredde();for(const q of mure)q.x-=v;
+ if(mure[0].x<-w)mure.shift();
+ const s=mure[mure.length-1];if(s.x<W+w)nyMur(s.x+afstand());
+ for(const q of mure){
+  const nx=Math.max(q.x,Math.min(b.x,q.x+w)),top=q.y-q.h/2,bund=q.y+q.h/2,rr=r*.86;
+  if(Math.hypot(nx-b.x,Math.min(b.y,top)-b.y)<rr||Math.hypot(nx-b.x,Math.max(b.y,bund)-b.y)<rr)return taber(q);
+  if(!q.forbi&&q.x+w<b.x-r){q.forbi=true;point++;skilt()}
+ }
+ if(b.y>H-r)taber(null);
+}
+function mur(q){
+ const w=bredde(),top=q.y-q.h/2,bund=q.y+q.h/2;x.fillStyle=q.k.farve;x.fillRect(q.x,-9,w,top+9);x.fillRect(q.x,bund,w,H-bund+9);
+ // Navnet skrives på det længste stykke
+ const l=Math.max(top,H-bund),y=top>H-bund?top/2:(bund+H)/2;
+ x.save();x.translate(q.x+w/2,y);x.rotate(-Math.PI/2);x.fillStyle=q.k.tekst;x.textAlign='center';x.textBaseline='middle';
+ let f=w*.46;x.font='900 '+f+'px Archivo';const tb=x.measureText(q.k.navn).width;if(tb>l-24){f*=(l-24)/tb;x.font='900 '+f+'px Archivo'}
+ x.fillText(q.k.navn,0,f*.06);x.restore();
+}
+function bold(){
+ const trist=tilstand==='falder'||tilstand==='slut';x.save();x.translate(b.x,b.y);x.rotate(tilstand==='start'?0:Math.max(-.4,Math.min(.7,b.vy/H*.5)));
+ x.fillStyle='#1b0508';x.beginPath();x.arc(0,0,r+4,0,7);x.fill();x.fillStyle='#ffd21f';x.beginPath();x.arc(0,0,r,0,7);x.fill();
+ x.strokeStyle='#1b0508';x.lineWidth=r*.14;x.lineCap='round';x.beginPath();for(const e of[.02,.5]){x.moveTo(r*e,-r*.32);x.lineTo(r*e,0)}
+ if(trist){x.moveTo(-r*.05,r*.5);x.quadraticCurveTo(r*.27,r*.18,r*.6,r*.5)}else{x.moveTo(-r*.05,r*.32);x.quadraticCurveTo(r*.27,r*.62,r*.6,r*.32)}
+ x.stroke();x.restore();
+}
+function tegn(dt){
+ x.save();x.clearRect(-9,-9,W+18,H+18);
+ if((ryst-=dt)>0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)x.translate((Math.random()-.5)*9,(Math.random()-.5)*9);
+ mure.forEach(mur);bold();x.restore();
+}
+function loekke(t){const dt=Math.min((t-sidst)/1000||0,1/30);sidst=t;if(tilstand==='spiller'||tilstand==='falder')trin(dt);tegn(dt);requestAnimationFrame(loekke)}
+c.addEventListener('pointerdown',e=>{e.preventDefault();if(tilstand==='spiller')flap()});
+c.addEventListener('keydown',e=>{if([' ','Enter','ArrowUp'].includes(e.key)){e.preventDefault();if(!e.repeat&&tilstand==='spiller')flap()}});
+$('spil').onclick=$('igen').onclick=start;
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
+$('udfordr').onclick=async()=>{const t='Jeg slap forbi '+point+(point===1?' undskyldning':' undskyldninger')+', før jeg ramte '+navn+'. Kan du slå det? '+location.origin+location.pathname+'#'+point;
+ if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast('Udfordringen er kopieret.')}catch(e){prompt('Kopiér teksten:',t)}};
+new ResizeObserver(maal).observe(bane);maal();document.fonts.load('900 24px Archivo');requestAnimationFrame(loekke);
+</script>
+</body>
+</html>
