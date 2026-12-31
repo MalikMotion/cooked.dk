@@ -849,4 +849,11 @@ const EN={
 "Kortet på forsiden, eller fra ruten":"The card on the front page, or from the route",
 "Kør turen til {by} i simulatoren":"Drive to {by} in the simulator",
 "Kør selv i simulatoren":"Drive it yourself in the simulator",
-"Simulator i rigtig tid. Fra Old Trafford til næste sæsons udebaner.":"A real-time simulator. From Old Trafford to next season's away grounds."};
+"Simulator i rigtig tid. Fra Old Trafford til næste sæsons udebaner.":"A real-time simulator. From Old Trafford to next season's away grounds.",
+"Rødt. Ligesom trøjen.":"Red. Like the shirt.",
+"Vi holder stille. Det er vi gode til.":"We're standing still. We're good at that.",
+"Endelig noget, vi kan holde.":"Finally, something we can hold.",
+"Kan VAR tjekke, om det var rødt?":"Can VAR check if that was red?",
+"De andre kører. Vi kigger på.":"The others are moving. We're watching.",
+"Rødt lys. Det får vi også karantæne for.":"A red light. We'll get a suspension for that too.",
+"Det er ikke os, der er langsomme. Det er lyset.":"It's not us being slow. It's the light."};

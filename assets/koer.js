@@ -6,18 +6,24 @@ const SNAK=tr([ // Passagererne. Der kommer en ny cirka hvert halve minut
  'Kan vi få VAR til at se på den afkørsel?','GPS\'en siger, vi skal ned. Den mener ligaen.','Vi har haft bolden i bilen 80 % af tiden.','Er der wifi i Championship?','Jeg har glemt mine støvler. Det gør ingen forskel.','Dommeren kører bag os. Han griner.',
  'Hvem valgte musikken? Nå, der er ingen.','Kan vi lade, som om vi er forsinkede?','Jeg så et skilt med Champions League. Det var på en café.','Sig til, når det bliver sjovt.','Bilen har mere fremdrift end angrebet.','Vi blev lige overhalet af en traktor. Den lå nummer 12.']);
 const UDE=tr(['Vi kører på græsset! Endelig noget, vi kender.','Af vejen er også en taktik.','Rabatten har klaget over os.']),DYT=tr(['Dyt! Det var en bil.','Den kørte imod os. Det gør alle.','Han dyttede. Vi vinkede.']);
+const ROEDT=tr(['Rødt. Ligesom trøjen.','Vi holder stille. Det er vi gode til.','Endelig noget, vi kan holde.','Kan VAR tjekke, om det var rødt?','De andre kører. Vi kigger på.','Rødt lys. Det får vi også karantæne for.','Det er ikke os, der er langsomme. Det er lyset.']);
 const GRAENSE={by:48,land:96,motor:112}; // km/t for biler: 30, 60 og 70 mph (gov.uk/speed-limits)
 const VEJE={blackburn:[4,10],derby:[3,69],wolves:[2,11],'west-brom':[2,12],cardiff:[3,150],'west-ham':[6,20],southampton:[3,80]}; // skøn: km by i hver ende, km landevej. Resten er motorvej
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),rolig=matchMedia('(prefers-reduced-motion:reduce)');
 const byer=RUTE.slice(1).map(([navn,km,,,,,min])=>({navn,km,min,id:BYNR(navn)}));
 $('byer').innerHTML=byer.map((b,i)=>`<label><input type="radio" name="by" value="${i}"${i?'':' checked'}>${b.navn}<span>${kmTekst(b.km)}</span><span>${tidTekst(b.min)}</span></label>`).join('');
-let W=0,H=0,by=byer[0],dele=[],trafik=1,tilstand='start',m=0,sek=0,v=0,X=0,styr=0,rat=0,gas=false,biler=[],naesteBil=4,snakTid=6,snakket=[],taleTid=0,sidst=0,taelTid=0,ude=0,dyt=0,laas=null;
+const STREG=4.5; // meter fra øjet til stopstregen, når bilen holder
+const TAB=4; // sekunder, det koster at bremse og komme i gang igen
+let lys=[],W=0,H=0,by=byer[0],dele=[],trafik=1,tilstand='start',m=0,sek=0,v=0,X=0,styr=0,rat=0,gas=false,biler=[],naesteBil=4,snakTid=6,snakket=[],taleTid=0,sidst=0,taelTid=0,ude=0,dyt=0,laas=null;
 const taster={v:false,h:false};
 const klem=(a,b,c)=>Math.max(b,Math.min(c,a)),vaelg=l=>l[Math.random()*l.length|0],hash=n=>{const s=Math.sin(n*127.1+3.7)*43758.5453;return s-Math.floor(s)};
 // Turen: by, landevej, motorvej, landevej, by. Trafikken bliver sat, så en god tur tager lige så lang tid som den rigtige
 function plan(b){
  by=b;$('snitT').textContent=tr('Snit (bil {fart})',{fart:fartTekst(b.km/b.min*60)});const[t,l]=VEJE[b.id],mo=b.km-2*t-l;dele=[];let s=0;for(const[type,km]of[['by',t],['land',l/2],['motor',mo],['land',l/2],['by',t]]){dele.push({type,fra:s,til:s+=km*1000})}
- trafik=Math.min(1,(2*t/GRAENSE.by+l/GRAENSE.land+mo/GRAENSE.motor)/(b.min/60));
+ // Lyskryds i byerne. To ud af tre er røde, og bilen holder 10 til 24 sekunder. Ventetiden er en del af den rigtige køretid
+ lys=[];for(const q of dele)if(q.type==='by')for(let p=q.fra+300;p<q.til-200;p+=620){const n=lys.length;lys.push({m:p,roed:!n||hash(n+b.km)<.66,vent:10+hash(n*3+b.km)*14,holdt:0})}
+ const vent=lys.reduce((s,q)=>s+(q.roed?q.vent+TAB:0),0);
+ trafik=Math.min(1,(2*t/GRAENSE.by+l/GRAENSE.land+mo/GRAENSE.motor)/((b.min*60-vent)/3600));
 }
 const del=d=>dele.find(q=>d<q.til)||dele[dele.length-1];
 // Vejens svinget og retningen, bjergene skal flytte sig efter
@@ -39,6 +45,10 @@ function hus(X0,z,n,F1){const k=F/z,X1=px(X0,z),y=py(z),w=6*k,h=(4.6+hash(n)*1.6
 function faar(X0,z){const k=F/z,X1=px(X0,z),y=py(z);x.fillStyle='#1b0508';x.fillRect(X1-.4*k,y-.4*k,.1*k,.4*k);x.fillRect(X1+.25*k,y-.4*k,.1*k,.4*k);x.fillStyle='#fff';x.beginPath();x.ellipse(X1,y-.65*k,.62*k,.38*k,0,0,7);x.fill();x.fillStyle='#1b0508';x.beginPath();x.arc(X1-.6*k,y-.8*k,.2*k,0,7);x.fill()}
 function lampe(X0,z,F1){const k=F/z,X1=px(X0,z),y=py(z);x.fillStyle='#1b0508';x.fillRect(X1-.07*k,y-6*k,.14*k,6*k);x.fillRect(X1,y-6*k,1.1*k,.14*k);x.fillStyle=nat?'#ffd21f':'#fff';x.fillRect(X1+.7*k,y-5.9*k,.6*k,.18*k)}
 function skilt(X0,z,l1,l2,f){const k=F/z;if(k<4)return;const X1=px(X0,z),y=py(z),w=4.6*k,h=1.9*k,o=y-4.3*k;x.fillStyle='#1b0508';x.fillRect(X1-w*.36,o,.14*k,4.3*k);x.fillRect(X1+w*.33,o,.14*k,4.3*k);x.fillStyle='#fff';x.fillRect(X1-w/2-.1*k,o-.1*k,w+.2*k,h+.2*k);x.fillStyle=f;x.fillRect(X1-w/2,o,w,h);if(k<9)return;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';for(const[t,yy]of[[l1,.3],[l2,.72]]){let s=.62*k;x.font='850 '+s+'px Archivo';const b=x.measureText(t).width;if(b>w*.92){s*=w*.92/b;x.font='850 '+s+'px Archivo'}x.fillText(t,X1,o+h*yy)}}
+function signal(X0,z,q){const k=F/z;if(k<3)return;const X1=px(X0,z),y=py(z),h=2.7*k,w=.62*k,gul=q.roed&&q.vent-q.holdt<1.3;x.fillStyle='#1b0508';x.fillRect(X1-.07*k,y-h,.14*k,h);x.fillRect(X1-w/2,y-h-1.5*k,w,1.7*k);for(const[n,f,paa]of[[0,'#ff3b2f',q.roed],[1,'#ffd21f',gul],[2,'#4be07a',!q.roed]]){x.fillStyle=paa?f:'#4a3034';x.beginPath();x.arc(X1,y-h-1.2*k+n*.54*k,.21*k,0,7);x.fill()}}
+// En bil fra siden, der kører tværs over krydset
+function tvaer(X0,z,f,ret){const k=F/z,X1=px(X0,z),y=py(z);x.save();x.translate(X1,y);x.scale(ret*k,k);x.fillStyle=f;x.beginPath();x.moveTo(-2.1,-.3);x.lineTo(-2.1,-.85);x.lineTo(-1.5,-.95);x.lineTo(-.95,-1.45);x.lineTo(.45,-1.45);x.lineTo(1.05,-.92);x.lineTo(2,-.8);x.lineTo(2.1,-.3);x.fill();x.fillStyle=nat?'#12344b':'#dff0f7';x.fillRect(-.85,-1.33,.6,.4);x.fillRect(-.12,-1.33,.6,.4);x.fillStyle='#1b0508';for(const a of[-1.25,1.25]){x.beginPath();x.arc(a,-.32,.34,0,7);x.fill()}x.restore()}
+const TVAER=['#1d5fa8','#fff','#ffd21f','#8a8f86','#1b0508'];
 function bil(q,F1){const k=F/q.z,X1=px(q.x,q.z),y=py(q.z),w=(q.stor?2.3:1.75)*k,h=(q.stor?2.9:1.35)*k;
  x.fillStyle='#1b0508';x.fillRect(X1-w*.42,y-.3*k,w*.2,.3*k);x.fillRect(X1+w*.22,y-.3*k,w*.2,.3*k);x.fillStyle=q.f;x.fillRect(X1-w/2,y-h*(q.stor?1:.62),w,h*(q.stor?.92:.5));if(!q.stor){x.beginPath();x.moveTo(X1-w*.46,y-h*.6);x.lineTo(X1-w*.33,y-h);x.lineTo(X1+w*.33,y-h);x.lineTo(X1+w*.46,y-h*.6);x.fill()}
  x.fillStyle=nat?'#12344b':'#dff0f7';q.stor?x.fillRect(X1-w*.4,y-h*.86,w*.8,h*(q.mod?.34:.06)):(x.beginPath(),x.moveTo(X1-w*.36,y-h*.63),x.lineTo(X1-w*.27,y-h*.93),x.lineTo(X1+w*.27,y-h*.93),x.lineTo(X1+w*.36,y-h*.63),x.fill());
@@ -53,16 +63,21 @@ function tegn(t){
  x.fillStyle=F1.graes[0];x.fillRect(0,hor,W,H-hor);x.fillStyle=F1.graes[1];
  for(let s=Math.floor(m/24)*24-24;s<m+260;s+=24){const a=Math.max(1.6,s-m),b=Math.min(260,s+12-m);if(b>a)x.fillRect(0,py(b),W,py(a)-py(b))}
  const hoej=z=>5.48+3.65*bred(m+z);
+ const kryds=lys.filter(q=>q.m+11>m+1.6&&q.m<m+250);
+ for(const q of kryds){const a=Math.max(1.6,q.m+1.5-m),b=q.m+10.5-m;x.fillStyle=F1.rabat;x.fillRect(0,py(b+.6),W,py(Math.max(1.6,a-.6))-py(b+.6));x.fillStyle=F1.vej;x.fillRect(0,py(b),W,py(a)-py(b))}
  baand(z=>-2.4-3*bred(m+z),z=>hoej(z)+.7,F1.rabat);baand(z=>-1.83-3*bred(m+z),z=>hoej(z)+.1,F1.vej);
  baand(()=>-1.9,()=>-1.76,F1.streg);baand(z=>hoej(z)-.07,z=>hoej(z)+.07,F1.streg);streger(1.83,F1.streg,()=>true);streger(5.48,F1.streg,s=>bred(s)>.97);
+ for(const q of kryds){const a=Math.max(1.6,q.m+1.5-m),b=q.m+10.5-m;x.fillStyle=F1.vej;x.fillRect(0,py(b),W,py(a)-py(b));if(q.m-m>1.6){const z=q.m-m;x.fillStyle=F1.streg;x.beginPath();x.moveTo(px(-1.76,z),py(z));x.lineTo(px(1.75,z),py(z));x.lineTo(px(1.75,z+.45),py(z+.45));x.lineTo(px(-1.76,z+.45),py(z+.45));x.fill()}}
  // Ting langs vejen og biler, bagfra og frem
  const ting=[];
  for(let n=Math.ceil((m+3)/17);n*17<m+250;n++){const d=n*17,z=d-m,type=del(d).type,a=hash(n),b=hash(n+.5);
   const ve=-5.5-3*bred(d),ho=hoej(z)+4;
-  if(d>by.km*1000+40)continue;
+  if(d>by.km*1000+40||kryds.some(q=>d>q.m-5&&d<q.m+17))continue;
   if(type==='by'){ting.push([z,()=>hus(ve-3.4,z,n,F1)],[z+.1,()=>hus(ho+3.4,z,n+.3,F1)]);if(n%3===0)ting.push([z-.1,()=>lampe(-3.1,z,F1)])}
   else{if(a>.42)ting.push([z,()=>trae(ve-a*9,z,4+b*4,F1)]);if(b>.42)ting.push([z,()=>trae(ho+b*10,z,4+a*4,F1)]);if(type==='land'&&hash(n+.2)>.86)ting.push([z,()=>faar(ve-2-a*5,z)]);if(type==='motor')ting.push([z,()=>{const k=F/z,X1=px(hoej(z)+1.1,z);x.fillStyle='#c9ccc9';x.fillRect(X1-.06*k,py(z)-.8*k,.12*k,.8*k)}])}}
  for(const s of skilte)if(s.m>m+3&&s.m<m+240)ting.push([s.m-m,()=>skilt(-5.6-3*bred(s.m),s.m-m,s.a,s.b,s.f)]);
+ for(const q of kryds){const z=q.m-m;if(z+12>2)ting.push([z+12,()=>{signal(-2.9,z+12,q);signal(6.6,z+12,q)}]);
+  if(q.roed)for(let i=0;i*2.6<q.vent-6;i++){const ret=i%2?-1:1,X0=ret*(-34+13*(q.holdt-i*2.6)),zz=z+(ret>0?8:4.2);if(q.holdt>i*2.6&&Math.abs(X0)<40&&zz>2)ting.push([zz,()=>tvaer(X0,zz,TVAER[i%5],ret)])}}
  for(const q of biler)if(q.z>1.8&&q.z<250)ting.push([q.z,()=>bil(q,F1)]);
  if(bred(m+20)>.9)baand(z=>hoej(z)+1.02,z=>hoej(z)+1.2,'#c9ccc9');
  ting.sort((a,b)=>b[0]-a[0]).forEach(q=>q[1]());
@@ -83,11 +98,11 @@ let skilte=[];
 function saetSkilte(){skilte=[];const f=km=>km>by.km-VEJE[by.id][0]?'#d5121e':del(km*1000).type==='motor'?'#1d5fa8':'#14663a';
  skilte.push({m:120,a:'Old Trafford',b:tr('Farvel'),f:'#14663a'});for(let km=3;km<by.km-1;km+=km<10?3:6)skilte.push({m:km*1000,a:by.navn,b:kmTekst(by.km-km),f:f(km)});
  for(let i=0,km=5;km<by.km-3;km+=11,i++)skilte.push({m:km*1000-400,...[{a:'Championship',b:tr('Lige ud')},{a:'Europa',b:tr('Forkert vej')},{a:tr('Rasteplads'),b:tr('Undskyldninger')}][i%3],f:'#d5121e'})}
-function sig(t,tid=5){$('tale').textContent=t;$('tale').classList.add('vis');taleTid=tid}
+function sig(t,tid=5,lav=false){$('tale').classList.toggle('lav',lav);$('tale').textContent=t;$('tale').classList.add('vis');taleTid=tid}
 function adresse(){history.replaceState(null,'',location.pathname+location.search+'#'+by.id+(m>50?'/'+(m/1000).toFixed(2)+'/'+Math.round(sek):''))}
 const kl=ms=>new Date(ms).toLocaleTimeString(SPROGKODE,{hour:'2-digit',minute:'2-digit'});
 // Hvor mange sekunder resten af turen tager i den fart, trafikken har
-const rest=()=>dele.reduce((s,q)=>s+Math.max(0,q.til-Math.max(m,q.fra))/(GRAENSE[q.type]*trafik/3.6),0);
+const rest=()=>dele.reduce((s,q)=>s+Math.max(0,q.til-Math.max(m,q.fra))/(GRAENSE[q.type]*trafik/3.6),0)+lys.reduce((s,q)=>s+(q.roed&&q.m>m?q.vent-q.holdt+TAB:0),0);
 function tal(){$('fart').textContent=fartTekst(v*3.6);$('snit').textContent=sek>5?fartTekst(m/sek*3.6):fartTekst(0);const r=by.km-m/1000;$('igen').textContent=r<1?(ENGELSK?Math.round(r*1093.6/10)*10+' yards':Math.round(r*100)*10+' m'):r<10?(ENGELSK?(r/1.609344).toFixed(1)+' miles':r.toFixed(1).replace('.',',')+' km'):kmTekst(r);$('fremme').textContent=kl(Date.now()+rest()*1000);$('vejen').style.width=m/by.km/10+'%'}
 function gasKnap(){$('gas').textContent=tr(gas?'Brems':'Giv gas');$('gas').classList.toggle('koerer',gas)}
 function skiftGas(g=!gas){if(tilstand!=='koerer')return;gas=g;gasKnap()}
@@ -103,14 +118,17 @@ function fremme(){tilstand='slut';v=0;tal();$('tale').classList.remove('vis');ga
 function trin(dt){
  sek+=dt;const type=del(m).type,maks=GRAENSE[type]*trafik/3.6*(ude?.35:1);
  if(gas)v+=v<maks?Math.min(maks-v,(v<14?2.4:1.4)*dt):-Math.min(v-maks,(ude?5:1.6)*dt);else v=Math.max(0,v-5*dt);
+ // Rødt lys: bilen bremser selv og holder ved stregen, til der bliver grønt
+ const rl=lys.find(q=>q.roed&&q.m-STREG>m-1);let holder=false;
+ if(rl){const d=rl.m-STREG-m;if(d<.5){v=0;holder=true}else v=Math.min(v,Math.max(.6,Math.sqrt(5*d)));if(d<3&&v<1){if(!rl.holdt){sig(vaelg(ROEDT),6,true);snakTid=Math.max(snakTid,rl.vent+6)}rl.holdt+=dt;if(rl.holdt>=rl.vent)rl.roed=false}}
  const maal=(taster.h?1:0)-(taster.v?1:0);styr+=(maal-styr)*Math.min(1,dt*5);const f=Math.min(1,v/11);
  // Bilen trækker til siden, og svingene skubber lidt til den
  const traek=.17*Math.sin(m/190)+.12*Math.sin(m/67+1)-krum(m)*170*Math.min(1,v/25)*Math.min(1,v/25);
  X=klem(X+(styr*1.9+traek)*f*dt,-3.4,5.6);rat+=(styr*.75-traek*.25*f-rat)*Math.min(1,dt*7);m+=v*dt;
  const var_=X<-1.7-1.5*bred(m)||X>5;if(var_&&!ude)sig(vaelg(UDE),4);ude=var_?1:0;
  // Biler
- naesteBil-=dt;if(naesteBil<0){const mo=bred(m)>.95,f0=vaelg(['#fff','#1b0508','#1d5fa8','#8a8f86','#ffd21f','#46b262']),stor=hash(sek)>.82;naesteBil=3+Math.random()*9;if(!mo)biler.push({x:3.65,z:249,v:-(GRAENSE[type]/3.6)*.9,mod:true,f:f0,stor});else if(v>10)biler.push({x:Math.random()>.35?3.65:7.3,z:1.8,v:v+3+Math.random()*6,f:f0,stor:false})}
- for(const q of biler){q.z+=(q.v-v)*dt;if(q.x<4&&X>1.35&&q.z>2&&q.z<9&&!q.dyt){q.dyt=true;v*=.55;sig(vaelg(DYT),4)}}
+ if(!holder)naesteBil-=dt;if(naesteBil<0){const mo=bred(m)>.95,f0=vaelg(['#fff','#1b0508','#1d5fa8','#8a8f86','#ffd21f','#46b262']),stor=hash(sek)>.82;naesteBil=3+Math.random()*9;if(!mo)biler.push({x:3.65,z:249,v:-(GRAENSE[type]/3.6)*.9,mod:true,f:f0,stor});else if(v>10)biler.push({x:Math.random()>.35?3.65:7.3,z:1.8,v:v+3+Math.random()*6,f:f0,stor:false})}
+ for(const q of biler){const venter=q.mod&&rl&&m+q.z>rl.m+13&&m+q.z<rl.m+20;q.z+=((venter?0:q.v)-v)*dt;if(q.x<4&&X>1.35&&q.z>2&&q.z<9&&!q.dyt){q.dyt=true;v*=.55;sig(vaelg(DYT),4)}}
  biler=biler.filter(q=>q.z>1.7&&q.z<251&&!(q.mod&&bred(m+q.z)>.6));
  snakTid-=dt;if(snakTid<0){const l=SNAK.filter(t=>!snakket.includes(t)),t=vaelg(l.length?l:SNAK);if(!l.length)snakket=[];snakket.push(t);sig(t,5.5);snakTid=24+Math.random()*16}
  if(m>=by.km*1000){m=by.km*1000;fremme()}
