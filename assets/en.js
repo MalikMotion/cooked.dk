@@ -758,4 +758,11 @@ const EN={
 "Undskyldningen er godkendt. Dommeren sukker.":"Excuse accepted. The referee sighs.",
 "Undskyldningen er godkendt. Det var den sidste i dag.":"Excuse accepted. That was the last one today.",
 "Når du bruger en undskyldning":"When you use an excuse",
-"I Flyv fra ansvaret har du tre undskyldninger om dagen. Din browser husker datoen, og hvor mange du har brugt. Det bliver på din enhed og bliver slettet, når du åbner spillet en anden dag.":"In Fly from Blame you get three excuses a day. Your browser remembers the date and how many you have used. It stays on your device and is deleted when you open the game on another day."};
+"I Flyv fra ansvaret har du tre undskyldninger om dagen. Din browser husker datoen, og hvor mange du har brugt. Det bliver på din enhed og bliver slettet, når du åbner spillet en anden dag.":"In Fly from Blame you get three excuses a day. Your browser remembers the date and how many you have used. It stays on your device and is deleted when you open the game on another day.",
+"På forsiden":"On the front page",
+"Bliver på siden":"Stays on the page",
+"Afstemningen midt på forsiden":"The poll halfway down the front page",
+"Nedtælling, afstemning, tabel, pointgraf og alle kortene":"Countdown, poll, table, points chart and all the cards",
+"Linket nederst på alle sider":"The link at the bottom of every page",
+"Den ligger øverst til højre på alle sider og går direkte til forsiden, afstemningen, boksene, dette kort og siderne med sjov. Live chatten skal man selv finde på forsiden, og Privatliv ligger nederst på siderne. Ved siden af menuen kan man skifte mellem dansk og engelsk.":"It's at the top right of every page and goes straight to the front page, the poll, the boxes, this map and the fun pages. You have to find the live chat on the front page yourself, and Privacy is at the bottom of the pages. Next to the menu you can switch between Danish and English.",
+"I Flyv fra ansvaret kan man også bruge en undskyldning og fortsætte, tre gange om dagen. Bagefter kan man skrive sig på top 10, hvor United også er med.":"In Fly from Blame you can also use an excuse and carry on, three times a day. Afterwards you can add yourself to the top 10, where United are listed too."};
