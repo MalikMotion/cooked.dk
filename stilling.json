@@ -1,5 +1,5 @@
 {
- "tjekket": "2026-12-31T01:35:06.805Z",
+ "tjekket": "2026-12-31T02:58:57.418Z",
  "hold": [
   {
    "plads": 1,
@@ -170,5 +170,129 @@
     "fast": true
    }
   ]
+ },
+ "saeson": {
+  "start": 2026,
+  "kampe": 18,
+  "sejre": 4,
+  "maal": 25,
+  "imod": 35,
+  "nuller": 2,
+  "forloeb": [
+   {
+    "m": "Hull City",
+    "h": false,
+    "f": 0,
+    "i": 2
+   },
+   {
+    "m": "Ipswich Town",
+    "h": true,
+    "f": 5,
+    "i": 2
+   },
+   {
+    "m": "Everton",
+    "h": false,
+    "f": 2,
+    "i": 2
+   },
+   {
+    "m": "Man. City",
+    "h": true,
+    "f": 0,
+    "i": 1
+   },
+   {
+    "m": "Fulham",
+    "h": false,
+    "f": 1,
+    "i": 1
+   },
+   {
+    "m": "Tottenham",
+    "h": true,
+    "f": 1,
+    "i": 1
+   },
+   {
+    "m": "Leeds United",
+    "h": false,
+    "f": 1,
+    "i": 1
+   },
+   {
+    "m": "Bournemouth",
+    "h": true,
+    "f": 0,
+    "i": 3
+   },
+   {
+    "m": "Chelsea",
+    "h": false,
+    "f": 0,
+    "i": 2
+   },
+   {
+    "m": "Aston Villa",
+    "h": true,
+    "f": 4,
+    "i": 4
+   },
+   {
+    "m": "Liverpool",
+    "h": false,
+    "f": 0,
+    "i": 4
+   },
+   {
+    "m": "Brentford",
+    "h": true,
+    "f": 0,
+    "i": 4
+   },
+   {
+    "m": "Newcastle",
+    "h": false,
+    "f": 1,
+    "i": 2
+   },
+   {
+    "m": "Coventry City",
+    "h": true,
+    "f": 3,
+    "i": 1
+   },
+   {
+    "m": "Crystal Palace",
+    "h": false,
+    "f": 1,
+    "i": 2
+   },
+   {
+    "m": "Arsenal",
+    "h": false,
+    "f": 2,
+    "i": 3
+   },
+   {
+    "m": "Nottingham Forest",
+    "h": true,
+    "f": 2,
+    "i": 0
+   },
+   {
+    "m": "Sunderland",
+    "h": true,
+    "f": 2,
+    "i": 0
+   }
+  ],
+  "straffe": 3,
+  "kort": {
+   "kampe": 17,
+   "hjoerne": 103,
+   "gule": 37
+  }
  }
 }
