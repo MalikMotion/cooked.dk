@@ -31,7 +31,24 @@ document.head.append(stil);
 const tk=document.createElement('section');tk.className='tk';tk.setAttribute('aria-label',tr('Tudekiks'));
 tk.innerHTML='<div class="tk-k">'+KIKS+'</div><div aria-live="polite"><b></b><p></p></div><div class="tk-v"></div>';
 const b=tk.querySelector('b'),p=tk.querySelector('p'),v=tk.querySelector('.tk-v');b.textContent=TITEL;p.textContent=TEKST;
-const luk=()=>{tk.remove();document.documentElement.classList.remove('tk-aaben')};
-for(const s of SVAR){const k=document.createElement('button');k.type='button';k.textContent=s.knap;k.onclick=()=>{b.textContent=s.svar;p.remove();v.remove();tk.querySelector('.tk-k').innerHTML=KIKS.repeat(s.kiks);setTimeout(luk,2600)};v.append(k)}
+const ro=matchMedia('(prefers-reduced-motion:reduce)').matches||!tk.animate;
+// Boksen glider roligt ned og toner ud, og bagefter toner chatknappen frem på samme plads
+const luk=()=>{
+ const vaek=()=>{if(!tk.isConnected)return;tk.remove();document.documentElement.classList.remove('tk-aaben');if(!ro)document.querySelector('.lc-aabn')?.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'})};
+ if(ro)return vaek();
+ tk.style.pointerEvents='none';
+ tk.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(36px)'}],{duration:1100,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'}).onfinish=vaek;
+};
+// Når der er svaret, toner svaret ind, mens boksen falder til den nye højde
+const svar=s=>{
+ const foer=tk.offsetHeight;b.textContent=s.svar;p.remove();v.remove();tk.querySelector('.tk-k').innerHTML=KIKS.repeat(s.kiks);
+ if(!ro){
+  tk.style.overflow='hidden';tk.style.alignContent='start';
+  tk.animate([{height:foer+'px'},{height:tk.offsetHeight+'px'}],{duration:650,easing:'cubic-bezier(.45,0,.2,1)'});
+  for(const e of tk.children)e.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'});
+ }
+ setTimeout(luk,3000);
+};
+for(const s of SVAR){const k=document.createElement('button');k.type='button';k.textContent=s.knap;k.onclick=()=>svar(s);v.append(k)}
 document.documentElement.classList.add('tk-aaben');document.body.append(tk);
 })();
