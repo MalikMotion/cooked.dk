@@ -90,3 +90,6 @@ Mens kampen er i gang (også i pausen), er tøjsnoren tom, og der hænger en sed
 "Er United cooked?" ligger i `assets/afstemning.js`. Stemmerne tælles i Supabase-projektet "cooked.dk" (gratis plan). `scripts/afstemning.sql` er hele databasen: den gemmer kun et antal pr. dag og svar. Nøglen i koden er offentlig og kan kun stemme og læse resultatet. Siden husker ikke, hvem der har stemt, så man kan stemme igen ved næste besøg. Det timelige job læser resultatet, så databasen ikke går i dvale.
 
 Nulstil stemmerne i Supabase med `delete from privat.stemmer;`.
+
+## Privatliv
+`privatliv/index.html` fortæller, hvad GitHub og Supabase registrerer. Ret den, hver gang siden begynder at sende eller gemme noget nyt.
