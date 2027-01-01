@@ -1,5 +1,5 @@
 {
- "tjekket": "2026-12-31T17:47:18.467Z",
+ "tjekket": "2027-01-01T22:28:47.159Z",
  "hold": [
   {
    "plads": 1,
@@ -21,15 +21,15 @@
   },
   {
    "plads": 4,
-   "navn": "Liverpool",
-   "kampe": 18,
+   "navn": "Leeds United",
+   "kampe": 19,
    "point": 33
   },
   {
    "plads": 5,
-   "navn": "Leeds United",
+   "navn": "Liverpool",
    "kampe": 18,
-   "point": 30
+   "point": 33
   },
   {
    "plads": 6,
@@ -82,7 +82,7 @@
   {
    "plads": 14,
    "navn": "Everton",
-   "kampe": 18,
+   "kampe": 19,
    "point": 19
   },
   {
