@@ -43,7 +43,7 @@ jobs:
 
       # En gratis database går i dvale efter en uge uden besøg. Det her holder den vågen
       - name: Læs afstemningen og ryd op i top 10
-        continue-on-error: true # holder den gratis database vågen og sletter resultater, der er over 30 dage gamle
+        continue-on-error: true # holder den gratis database vågen og sletter top 10 den 1. juli
         run: |
           noegle="$(sed -n "s/.*NOEGLE='\([^']*\)'.*/\1/p" assets/afstemning.js | head -1)"
           db="$(sed -n "s/.*DB='\([^']*\)'.*/\1/p" assets/afstemning.js | head -1)"

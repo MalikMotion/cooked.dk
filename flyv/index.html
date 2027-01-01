@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Flyv fra ansvaret | Survival Watch</title>
-<script src="../assets/sprog.js?v=28"></script>
+<script src="../assets/sprog.js?v=29"></script>
 <meta name="description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
 <meta property="og:title" content="Flyv fra ansvaret">
 <meta property="og:description" content="Hver mur er en undskyldning. Hvor mange kan du flyve forbi?">
@@ -102,7 +102,7 @@ const MOD_UNITED=tr({
  reddet:['Du har {p} point og bliver oppe. United har {u}.']
 });
 const DB='https://qxwkheltezzkdjsavqxh.supabase.co',NOEGLE='sb_publishable_S7Q7n16mKS4AhNzht7044Q_onhXsmIS'; // offentlig nøgle, se scripts/flyv-top.sql
-const VILKAAR=tr('Alle kan se navn og point i 30 dage.');
+const VILKAAR=tr('Alle kan se navn og point sæsonen ud.');
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),bane=$('bane');
 let W=0,H=0,r=22,tilstand='start',point=0,bedst=0,sidst=0,ryst=0,mure=[],bunke=[],b={x:0,y:0,vy:0},navn='',landet=false,T=24,S=112,snor={u:0,v:0,fri:true},tekstTid=0,ansigtAlder=9,foerAnsigt='',gnister=[],lys=[],fest=9,ansigt='',ansigtTid=-1,sidsteAnsigt='',nuFart=.36;
 const rolig=matchMedia('(prefers-reduced-motion:reduce)');

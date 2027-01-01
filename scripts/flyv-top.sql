@@ -1,4 +1,4 @@
--- Top 10 i Flyv fra ansvaret. Der gemmes kun navn, point og tidspunkt, og alt bliver slettet efter 30 dage.
+-- Top 10 i Flyv fra ansvaret. Der gemmes kun navn, point og tidspunkt, og alt bliver slettet 1. juli, når sæsonen er slut.
 -- Et navn står kun én gang med sit bedste resultat. Fjern et navn: delete from privat.flyv_point where noegle = 'navnet med småt';
 create table privat.flyv_point (
   noegle text primary key,
@@ -13,7 +13,7 @@ alter table privat.flyv_bremse enable row level security;
 
 create function public.flyv_top() returns json language plpgsql volatile security definer set search_path = '' as $$
 begin
-  delete from privat.flyv_point where tid < now() - interval '30 days';
+  delete from privat.flyv_point where tid < (date_trunc('year', (now() at time zone 'Europe/Copenhagen') - interval '6 months') + interval '6 months') at time zone 'Europe/Copenhagen'; -- seneste 1. juli
   return (select coalesce(json_agg(json_build_object('navn', t.navn, 'point', t.point) order by t.point desc, t.tid), '[]'::json)
     from (select navn, point, tid from privat.flyv_point order by point desc, tid limit 10) t);
 end $$;
@@ -47,3 +47,4 @@ end $$;
 revoke all on function public.flyv_top() from public;
 revoke all on function public.flyv_gem(text, int) from public;
 grant execute on function public.flyv_top(), public.flyv_gem(text, int) to anon, authenticated;
+select cron.schedule('ryd-top-10', '10 3 * * *', 'select public.flyv_top()'); -- sletter til tiden, også uden besøg (kræver pg_cron, se start-opdatering.sql)

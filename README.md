@@ -34,7 +34,7 @@ Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilf
 ## Flyv fra ansvaret
 Efter et uheld kan man bruge en undskyldning og flyve videre, tre gange om dagen (`ANTAL`). Dato og antal ligger i browserens localStorage, bliver først skrevet ved tryk og bliver aldrig sendt.
 
-Top 10 ligger i Supabase (`scripts/flyv-top.sql`): kun navn, point og tidspunkt, slettet efter 30 dage. United står på listen med sine point fra `stilling.json`. Sådan fjerner man et navn: se øverst i sql-filen.
+Top 10 ligger i Supabase (`scripts/flyv-top.sql`): kun navn, point og tidspunkt, slettet 1. juli, når sæsonen er slut. United står på listen med sine point fra `stilling.json`. Sådan fjerner man et navn: se øverst i sql-filen.
 
 `flyv/index.html`. Flappy-spil, hvor hver mur er en undskyldning. Teksterne ligger i `assets/undskyldninger.js` og deles med undskyldningshjulet. Links som `flyv/#12` udfordrer en ven. Hullerne er mål med net (`maalnet`). Taber man, falder bolden gennem nedrykningsstregen (`fald`, `streg`), og ordet Nedrykning glider ind. Ansigterne står i `ANSIGTER` og `ansigtet`, hoppet i `flap`, og festen for hvert 5. mål (`RYK`) i `fejr`. Trykker man hurtigt i over et sekund, snurrer bolden (`presset`).
 
