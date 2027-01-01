@@ -57,6 +57,19 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .kan{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.radio button{height:48px;min-width:0;border:0;border-radius:5px;background:#34343a;color:#d9ffe0;font-weight:900;font-size:18px;box-shadow:inset 0 3px 0 #55555d,inset 0 -5px 0 #111113,0 0 0 2px #000;padding:0 0 3px;-webkit-tap-highlight-color:transparent}
 .radio button:active,.kan [aria-pressed=true]{background:#1f3a27!important;color:#6dff86!important;box-shadow:inset 0 4px 0 #0c0c0e,0 0 0 2px #000!important;padding:3px 0 0!important}
 .radio .knapper{display:flex;gap:10px;margin-left:4px}.radio .knapper button{width:48px;display:grid;place-items:center}.radio #rSluk{border-radius:50%;color:#ff6a5e}.radio #rSluk:disabled{color:#77777f}
+.rum{position:absolute;left:50%;bottom:0;width:min(600px,100%);margin-left:calc(min(600px,100%)/-2);padding:10px 8px 0;background:#2b2024;border-radius:20px 20px 0 0;box-shadow:0 0 0 4px var(--ink);color:#fff;perspective:700px;z-index:1}.rum[hidden]{display:none}
+.hul{position:relative;width:94%;height:clamp(104px,20svh,176px);margin:auto;border-radius:14px 14px 0 0;box-shadow:0 0 0 5px #6b6b74,0 0 0 8px var(--ink);background:#39424b;overflow:hidden}
+.hul>svg{position:absolute;inset:0;width:100%;height:100%}
+.hylde button{position:absolute;bottom:var(--b);left:var(--l);width:24%;height:min(74%,120px);border:0;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hylde button::before{content:"";position:absolute;left:12%;right:12%;bottom:0;height:16%;border-radius:50%;background:rgba(27,5,8,.38)}
+.hylde svg{position:relative;top:8%;display:block;width:100%;height:100%;overflow:visible;font-family:inherit;transform:rotate(var(--r));transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.hylde [aria-pressed=true]{z-index:3!important}.hylde [aria-pressed=true] svg{transform:translateY(-9%) scale(1.14);filter:drop-shadow(0 0 5px #ffd21f) drop-shadow(0 0 2px #ffd21f)}
+.hylde button:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:12px}
+.laage{position:relative;display:flex;align-items:center;gap:10px;min-height:76px;margin:3px 0 0;padding:12px 7% 16px;background:#55555c;clip-path:polygon(2.5% 0,97.5% 0,100% 100%,0 100%);transform-origin:50% 0}
+.laage::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--ink)}
+.laage::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:9px;margin-left:-32px;border-radius:6px 6px 0 0;background:var(--yellow)}
+.laage p{flex:1;margin:0;font-size:17px;font-weight:650;line-height:1.25}.laage p b{font-weight:900;color:var(--yellow)}
+.laage button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
 .ramme:has(.kort:not([hidden])) :is(.rum,.rumknap,.radio,.radioknap,.sluk){display:none}
 .kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(18px,3.4vw,28px);z-index:2}
 .kort h1,.kort h2{font-size:clamp(28px,5vw,42px)}
