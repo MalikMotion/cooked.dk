@@ -20,7 +20,11 @@ const KOL=116,RAE=40;let rul=0,stoej=0;const soejler=[2,3,4,3,2,3,4,2];
 function tegnRadio(){
  if(tilstand!=='koerer'||plads!=='p'||document.hidden)return;
  const k=KANALER[kanal],fr=k?frek(k[0]):ENGELSK?'--.-':'--,-',t=performance.now();
- if(!radioAaben){const s=k?fr:'RADIO',n=32;return matrix($('mini'),n,11,S=>skriv(S,s,Math.round((n-bredde(s)+1)/2),2),k?1:.7)}
+ if(!radioAaben){ // den lille radio: kanalens navn på en eller to linjer, alt efter hvad der giver de største bogstaver
+  const e=$('mini'),w=e.clientWidth,h=e.clientHeight,navn=k?tr(k[1]):'RADIO',[o,...u]=navn.split(' ');
+  const[celle,l]=[[navn],[o,u.join(' ')]].slice(0,u.length?2:1).map(l=>[Math.min(w/(Math.max(...l.map(bredde))+3),h/(l.length*9+1),4),l]).sort((a,b)=>b[0]-a[0])[0];
+  const n=Math.floor(w/celle),r=Math.floor(h/celle),top=Math.round((r-l.length*9+2)/2);
+  return matrix(e,n,r,S=>l.forEach((q,i)=>skriv(S,q,Math.round((n-bredde(q)+1)/2),top+i*9)),k?1:.7)}
  const navn=k?tr(k[1]):tr('Slukket'),sang=k?tr(k[2])+'. '+tr(k[3]):tr('Vælg en kanal. De spiller alle sammen noget trist.'),L=bredde(sang)+24;
  matrix($('rSkaerm'),KOL,RAE,S=>{
   if(t<stoej){for(let i=0;i<900;i++)S(Math.random()*KOL|0,Math.random()*RAE|0);return}
