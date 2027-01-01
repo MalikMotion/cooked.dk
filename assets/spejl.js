@@ -16,13 +16,12 @@ const SPIL=[
  [19.2,{px:-.65,py:0}],[19.9,VEJEN],[21.6,{...DIG,lo:.8,sk:.85}],[23.3,{...VEJEN,sk:0}],
  // Kæmper mod søvnen. Brynene løfter, men lågene vil ned
  [24.6,{lo:.58,bi:.25,bo:.3}],[25.7,{lo:.4,bi:.5,bo:.55,hy:.06}],[26.7,{lo:.12,py:.25,hy:.16,bi:.3}],[27.4,{lo:.66,py:-.1,hy:0,bi:.75,bo:.7}],[28.2,{lo:.34,bi:.45,bo:.4,hy:.1}],[28.9,{lo:.1,px:.2,py:.4,hy:.22,bi:.1,bo:0}],[29.5,{lo:.3,hy:.15}],[30,{lo:0,un:.05,hy:.34,bi:-.05,bo:-.15}],
- // Lukker kun øjnene et øjeblik. Springer op, stivner, ryster på hovedet: hvad skete der lige?
+ // Lukker kun øjnene et øjeblik. Springer op, stivner, blinker to gange og kigger sig omkring. Ingen hovedrysten (Tobias' ønske)
  [31,{un:.35,bi:-.6,st:.88,hy:.4}],[VAAGN,{lo:1.28,un:-.08,px:0,py:-.05,ps:.45,bi:1,bo:.8,hy:-.06,st:1.13}],[31.5,{st:1}],
- [31.95,{lo:.42,un:.34,bi:-.35,bo:0,ps:.8,hx:-.55}],[32.09,{hx:.55}],[32.25,{hx:-.5}],[32.41,{hx:.4}],[32.57,{hx:-.2}],[32.72,{hx:0}],
- [32.85,{lo:1.12,un:0,ps:.65,bi:.75,bo:.5,sk:.6,...VEJEN}],[33.35,{px:-.7}],[33.65,{px:.7}],[33.95,{...VEJEN,lo:1,ps:.8,bi:.6,sk:0,hy:0}],
+ [32.2,{lo:1.12,un:0,ps:.65,bi:.75,bo:.5,sk:.6,...VEJEN}],[33.35,{px:-.7}],[33.65,{px:.7}],[33.95,{...VEJEN,lo:1,ps:.8,bi:.6,sk:0,hy:0}],
  // Kigger på dig for at se, om du opdagede det
  [35.3,{...DIG,lo:.92,bi:.75,bo:.1}],[36.2,{px:-.6,py:-.35}],[37.3,{...VEJEN,lo:.8,un:.06,ps:1,bi:.1,bo:.1}],[39.7,{bi:-.4,lo:.72}]];
-const BLINK=[2.25,4.5,6.72,10.1,13.3,14.55,16.9,17.25,19.9,21.55,23.3,32.9,33.12,34.5,35.25,37.25,39.6];
+const BLINK=[2.25,4.5,6.72,10.1,13.3,14.55,16.9,17.25,19.9,21.55,23.3,32.25,32.47,34.5,35.25,37.25,39.6];
 const TAARE=[12.2,14.62,15.9]; // vokser, slipper, er væk
 /* Mimikken til svarene. Hver sætning i et svar har sin egen: [sekunder efter at sætningen begynder, mål]. n.blink = blink undervejs */
 const NEUTRAL={lo:.82,un:.08,ps:1,bi:.1,bo:.1,sk:0,hy:0,hx:0,st:1,...DIG};
