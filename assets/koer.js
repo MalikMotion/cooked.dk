@@ -1,20 +1,12 @@
 /* Køresimulatoren /koer/. Destinationer og køretid kommer fra RUTE i rutekort.js.
    Ruterne i koer/ruter/ er de rigtige veje fra OpenStreetMap (via Overture Maps): sving, rundkørsler, lyskryds, vejnavne og fartgrænser. scripts/ruter/ laver dem.
    Et sekund i spillet er et sekund i virkeligheden. Hvor langt man er nået, står kun i adressen (#cardiff/12.3/900), så man kan genindlæse uden at miste turen. Intet bliver gemt eller sendt. */
-const SNAK=tr([ // Passagererne. Der kommer en ny cirka hvert halve minut
- 'Er vi der snart?','Skal vi ikke bare vende om?','Er det her Europa?','Hvem har spist min madpakke?','Jeg troede, vi skulle flyve.','Kan du køre lidt langsommere? Vi har ikke travlt.',
- 'Sidste gang sad jeg også på bænken.','Træneren siger, det er en proces.','Må man tage undskyldninger med i håndbagagen?','Jeg skal tisse.','Jeg skal stadig tisse.','Der var en rasteplads. Nu er den væk.',
- 'Kan vi få VAR til at se på den afkørsel?','GPS\'en siger, vi skal ned. Den mener ligaen.','Vi har haft bolden i bilen 80 % af tiden.','Er der wifi i Championship?','Jeg har glemt mine støvler. Det gør ingen forskel.','Dommeren kører bag os. Han griner.',
- 'Hvem valgte musikken? Nå, der er ingen.','Kan vi lade, som om vi er forsinkede?','Jeg så et skilt med Champions League. Det var på en café.','Sig til, når det bliver sjovt.','Bilen har mere fremdrift end angrebet.','Vi blev lige overhalet af en traktor. Den lå nummer 12.','Regn. Så er alt, som det plejer.','Viskerne arbejder hårdere end midtbanen.','Det er ikke regn. Det er fans, der græder.']);
-const UDE=tr(['Vi kører på græsset! Endelig noget, vi kender.','Af vejen er også en taktik.','Rabatten har klaget over os.']),DYT=tr(['Dyt! Det var en bil.','Den kørte imod os. Det gør alle.','Han dyttede. Vi vinkede.']);
-const ROEDT=tr(['Rødt. Ligesom trøjen.','Vi holder stille. Det er vi gode til.','Endelig noget, vi kan holde.','Kan VAR tjekke, om det var rødt?','De andre kører. Vi kigger på.','Rødt lys. Det får vi også karantæne for.','Det er ikke os, der er langsomme. Det er lyset.']);
-const RUNDT=tr(['Rundkørsel. Vi kører i ring igen.','Rundt om sig selv. Det er vores spil.','Tag den sidste frakørsel. Den hedder Championship.','Kan vi tage en runde til? Så ligner det en plan.','Endelig noget med retning.']);
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),rolig=matchMedia('(prefers-reduced-motion:reduce)');
 const byer=RUTE.slice(1).map(([navn,km,,,,,min])=>({navn,km,min,id:BYNR(navn)}));
 $('byer').innerHTML=byer.map((b,i)=>`<label><input type="radio" name="by" value="${i}"${i?'':' checked'}>${b.navn}<span>${kmTekst(b.km)}</span><span>${tidTekst(b.min)}</span></label>`).join('');
 const STREG=4.5; // meter fra øjet til stopstregen, når bilen holder
 const TAB=4; // sekunder, det koster at bremse og komme i gang igen
-let lys=[],W=0,H=0,by=byer[0],trafik=1,tilstand='start',m=0,sek=0,v=0,X=0,styr=0,rat=0,biler=[],naesteBil=4,snakTid=6,snakket=[],taleTid=0,sidst=0,taelTid=0,ude=0,dyt=0,laas=null;
+let lys=[],W=0,H=0,by=byer[0],trafik=1,tilstand='start',m=0,sek=0,v=0,X=0,styr=0,rat=0,biler=[],naesteBil=4,taleTid=0,sidst=0,taelTid=0,ude=0,dyt=0,laas=null;
 const taster={v:false,h:false};
 const klem=(a,b,c)=>Math.max(b,Math.min(c,a)),vaelg=l=>l[Math.random()*l.length|0],hash=n=>{const s=Math.sin(n*127.1+3.7)*43758.5453;return s-Math.floor(s)};
 /* ---------- Ruten ---------- */
@@ -160,7 +152,7 @@ let skilte=[];
 function saetSkilte(){skilte=[];const f=km=>type(km*1000)===3?'#d5121e':type(km*1000)?'#14663a':'#1d5fa8';
  skilte.push({m:150,a:'Old Trafford',b:tr('Farvel'),f:'#14663a'});for(let km=3;km<by.km-1;km+=km<10?3:6)skilte.push({m:km*1000,a:by.navn,b:kmTekst(by.km-km),f:f(km)});
  for(let i=0,km=5;km<by.km-3;km+=11,i++)skilte.push({m:km*1000-400,...[{a:'Championship',b:tr('Lige ud')},{a:'Europa',b:tr('Forkert vej')},{a:tr('Rasteplads'),b:tr('Undskyldninger')}][i%3],f:'#d5121e'})}
-function sig(t,tid=5,lav=false){$('tale').classList.toggle('lav',lav);$('tale').textContent=t;$('tale').classList.add('vis');taleTid=tid}
+function sig(t,tid=5){$('tale').textContent=t;$('tale').classList.add('vis');taleTid=tid}
 function adresse(){history.replaceState(null,'',location.pathname+location.search+'#'+by.id+(m>50?'/'+(m/1000).toFixed(2)+'/'+Math.round(sek):''))}
 const kl=ms=>new Date(ms).toLocaleTimeString(SPROGKODE,{hour:'2-digit',minute:'2-digit'});
 // Hvor mange sekunder resten af turen tager i den fart, trafikken har
@@ -169,7 +161,7 @@ function tal(){$('fart').textContent=fartTekst(v*3.6);$('snit').textContent=sek>
 async function vaagen(til){try{if(til&&!laas&&navigator.wakeLock){laas=await navigator.wakeLock.request('screen');laas.onrelease=()=>laas=null}else if(!til&&laas){await laas.release();laas=null}}catch(e){laas=null}}
 function vis(k){for(const id of['start','pause','slut'])$(id).hidden=id!==k}
 async function afsted(b,m0=0,s0=0){
- let d;try{d=await hent(b)}catch(e){return toast(tr('Vejen kunne ikke hentes. Prøv igen.'))}plan(b,d);m=m0;sek=s0;v=0;X=0;styr=rat=0;biler=[];naesteBil=4;snakTid=8;snakket=[];ude=dyt=0;for(const q of lys)if(q.m<m+5)q.roed=false;saetSkilte();nat=(h=>h<8||h>=16)(time());tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true});scrollTo(0,0);tal();adresse();sig(m0?tr('Vi kører videre. Desværre.'):tr('Næste stop: {by}. Vi er der kl. {kl}.',{by:b.navn,kl:kl(Date.now()+rest()*1000)}),6)}
+ let d;try{d=await hent(b)}catch(e){return toast(tr('Vejen kunne ikke hentes. Prøv igen.'))}plan(b,d);m=m0;sek=s0;v=0;X=0;styr=rat=0;biler=[];naesteBil=4;ude=dyt=0;for(const q of lys)if(q.m<m+5)q.roed=false;saetSkilte();nat=(h=>h<8||h>=16)(time());tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true});scrollTo(0,0);tal();adresse();sig(tr('Næste stop: {by}. Vi er der kl. {kl}.',{by:b.navn,kl:kl(Date.now()+rest()*1000)}),6)}
 function pause(){if(tilstand!=='koerer')return;$('tale').classList.remove('vis');tilstand='pause';v=0;taster.v=taster.h=false;adresse();vaagen(false);$('pauseT').textContent=tr('Du er kørt {km} og mangler {rest}. Turen kører ikke videre uden dig.',{km:kmTekst(m/1000),rest:kmTekst(by.km-m/1000)});vis('pause');$('videre').focus({preventScroll:true})}
 function videre(){if(tilstand!=='pause')return;tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true})}
 function hjem(){tilstand='start';vis('start');m=sek=v=0;vaagen(false);history.replaceState(null,'',location.pathname+location.search);tal()}
@@ -181,18 +173,16 @@ function trin(dt){
  v+=v<maks?Math.min(maks-v,(v<14?2.4:1.6)*dt):-Math.min(v-maks,6*dt);
  // Rødt lys: bilen bremser selv og holder ved stregen, til der bliver grønt
  const rl=lys.find(q=>q.roed&&q.m-STREG>m-1);let holder=false;
- if(rl){const d=rl.m-STREG-m;if(d<.5){v=0;holder=true}else v=Math.min(v,Math.max(.6,Math.sqrt(5*d)));if(d<3&&v<1){if(!rl.holdt){sig(vaelg(ROEDT),6,true);snakTid=Math.max(snakTid,rl.vent+6)}rl.holdt+=dt;if(rl.holdt>=rl.vent)rl.roed=false}}
+ if(rl){const d=rl.m-STREG-m;if(d<.5){v=0;holder=true}else v=Math.min(v,Math.max(.6,Math.sqrt(5*d)));if(d<3&&v<1){rl.holdt+=dt;if(rl.holdt>=rl.vent)rl.roed=false}}
  const maal=(taster.h?1:0)-(taster.v?1:0);styr+=(maal-styr)*Math.min(1,dt*5);const f=Math.min(1,v/11);
  // Bilen trækker til siden, og svingene skubber lidt til den
  const traek=.17*Math.sin(m/190)+.12*Math.sin(m/67+1)-klem(v*v*kr,-2.6,2.6)*.22;
  X=klem(X+(styr*1.9+traek)*f*dt,-3.4,Math.max(3.2,ved(R.hb,m)));rat+=(styr*.6+klem(kr*14,-1.7,1.7)-rat)*Math.min(1,dt*7);m+=v*dt;
- const var_=X<-1.7-.5*ved(R.vb,m)||X>ved(R.hb,m)-.4;if(var_&&!ude)sig(vaelg(UDE),4);ude=var_?1:0;
- const ring=iRing(m);if(ring&&!ring.sagt&&!holder){ring.sagt=true;sig(vaelg(RUNDT),5);snakTid=Math.max(snakTid,12)}
+ ude=X<-1.7-.5*ved(R.vb,m)||X>ved(R.hb,m)-.4?1:0;
  // Biler
  if(!holder)naesteBil-=dt;if(naesteBil<0){const mo=ty<2,f0=vaelg(['#fff','#1b0508','#1d5fa8','#8a8f86','#ffd21f','#46b262']),stor=hash(sek)>.82;naesteBil=3+Math.random()*9;if(ty===4||iRing(m,40));else if(!mo)biler.push({x:3.65,z:249,v:-R.gr[Math.round(m/DS)]*.8,mod:true,f:f0,stor});else if(v>10)biler.push({x:Math.random()>.35?3.65:7.3,z:1.8,v:v+3+Math.random()*6,f:f0,stor:false})}
- for(const q of biler){const venter=q.mod&&rl&&m+q.z>rl.m+13&&m+q.z<rl.m+20;q.z+=((venter?0:q.v)-v)*dt;if(q.x<4&&X>1.35&&q.z>2&&q.z<9&&!q.dyt){q.dyt=true;v*=.55;sig(vaelg(DYT),4)}}
+ for(const q of biler){const venter=q.mod&&rl&&m+q.z>rl.m+13&&m+q.z<rl.m+20;q.z+=((venter?0:q.v)-v)*dt;if(q.x<4&&X>1.35&&q.z>2&&q.z<9&&!q.dyt){q.dyt=true;v*=.55}}
  biler=biler.filter(q=>q.z>1.7&&q.z<251&&!(q.mod&&(ved(R.hb,m+q.z)>7||ved(R.hb,m+q.z)<4.4))&&(q.mod||ved(R.hb,m+q.z)>7));
- snakTid-=dt;if(snakTid<0){const l=SNAK.filter(t=>!snakket.includes(t)),t=vaelg(l.length?l:SNAK);if(!l.length)snakket=[];snakket.push(t);sig(t,5.5);snakTid=24+Math.random()*16}
  if(m>=by.km*1000){m=by.km*1000;fremme()}
 }
 const dialog=()=>document.querySelector('dialog[open]');
