@@ -8,14 +8,9 @@ const arm=(a,b,c1,w)=>{streg([a,b,c1],'#1b0508',w+5);streg([a,b,c1],'#d5121e',w)
 const kasse=(a,b,w,h,r,f)=>{x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=f;x.fill();x.strokeStyle='#1b0508';x.lineWidth=3.5;x.stroke()};
 inde=(t,bund)=>{plads==='b'?bagsaede(t,bund):forsaede(t,bund)};
 const ryst=t=>rolig.matches?0:Math.sin(t*7)*Math.min(1,v/15)*.9;
-function forsaede(t,bund){ // rattet og chaufføren til højre
- const r=Math.min(H*.17,W*.2),X1=W-Math.min(r*.95,W*.1),y=bund+H*.1,hr=Math.min(H*.12,W*.15),hx=W-hr*.5,hy=bund-H*.2+ryst(t);
- x.fillStyle='#1b0508';x.beginPath();x.roundRect(hx-hr*.2,hy+hr*.2,hr*2,H,hr*.5);x.fill();x.fillStyle='#d5121e';x.beginPath();x.roundRect(hx-hr*.1,hy+hr*.95,hr*2,H,hr*.5);x.fill();
- x.save();x.translate(X1,y);x.rotate(-.18);x.scale(.5,1);x.lineWidth=r*.2;x.strokeStyle='#55555c';x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.rotate(rat);x.lineWidth=r*.15;x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(0,0);x.lineTo(0,r);x.stroke();x.restore();
- const a=-2.5+rat*.5;arm([hx+hr*.3,hy+hr*1.7],[hx-hr*.5,hy+hr*2.3],[X1+Math.cos(a)*r*.5,y+Math.sin(a)*r],hr*.5);
- x.save();x.translate(hx,hy);x.fillStyle='#1b0508';x.beginPath();x.arc(0,0,hr+3,0,7);x.fill();x.fillStyle='#ffd21f';x.beginPath();x.arc(0,0,hr,0,7);x.fill();
- x.fillStyle='#1b0508';x.beginPath();x.arc(0,0,hr+2,3.5,6.4);x.fill();x.beginPath();x.roundRect(-hr*1.35,-hr*.46,hr*1.2,hr*.18,hr*.09);x.fill(); // kasketten
- x.strokeStyle='#1b0508';x.lineWidth=hr*.13;x.lineCap='round';x.beginPath();if(t%4.1<.13){x.moveTo(-hr*.72,-hr*.08);x.lineTo(-hr*.48,-hr*.08)}else{x.moveTo(-hr*.6,-hr*.2);x.lineTo(-hr*.6,hr*.06)}x.moveTo(-hr*.78,hr*.56);x.quadraticCurveTo(-hr*.5,hr*.3,-hr*.16,hr*.5);x.stroke();x.restore()}
+function forsaede(t,bund){ // kun rattet til højre. Tobias ville ikke have chaufføren med her
+ const r=Math.min(H*.17,W*.2),X1=W-Math.min(r*.95,W*.1),y=bund+H*.1;
+ x.save();x.translate(X1,y);x.rotate(-.18);x.scale(.5,1);x.lineWidth=r*.2;x.strokeStyle='#55555c';x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.rotate(rat);x.lineWidth=r*.15;x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(0,0);x.lineTo(0,r);x.stroke();x.restore()}
 function bagsaede(t,bund){
  // Kabinen med forrude og to sideruder
  x.beginPath();x.rect(0,0,W,H);rudeForan(bund);for(const s of[0,1]){const q=a=>s?W-a*W:a*W;x.moveTo(q(0),H*.17);x.lineTo(q(.085),H*.14);x.lineTo(q(.028),bund-H*.01);x.lineTo(q(0),bund);x.closePath()}
