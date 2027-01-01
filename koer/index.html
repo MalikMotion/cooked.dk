@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Kør turen selv | Survival Watch</title>
-<script src="../assets/sprog.js?v=31"></script>
+<script src="../assets/sprog.js?v=32"></script>
 <meta name="description" content="Kør fra Old Trafford til næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
 <meta property="og:title" content="Kør turen selv">
 <meta property="og:description" content="Næste stop er næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
@@ -39,14 +39,21 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .vejen{position:relative;height:6px;margin:0 18px 14px;border-radius:3px;background:#275b3c}
 .vejen i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--yellow)}
 .rumknap{position:absolute;right:8px;bottom:4px;width:clamp(66px,24%,190px);height:calc(15% - 12px);min-height:30px;padding:8px 4px 0;border:0;border-radius:8px;background:#55555c;color:#fff;font-weight:800;font-size:clamp(14px,1.8vw,17px);line-height:1;box-shadow:inset 0 0 0 2px #77777f;-webkit-tap-highlight-color:transparent}
+.rumknap[aria-expanded=true]{visibility:hidden}
 .rumknap::before{content:"";position:absolute;left:50%;top:4px;width:26px;height:4px;margin-left:-13px;border-radius:2px;background:var(--yellow)}
-.rum{position:absolute;left:50%;bottom:0;width:min(560px,100%);margin-left:calc(min(560px,100%)/-2);background:#55555c;color:#fff;border-radius:18px 18px 0 0;box-shadow:0 0 0 4px var(--ink);padding:10px 12px 12px;display:grid;gap:10px;z-index:1}.rum[hidden]{display:none}
-.rum header{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px}
-.rum header button{display:grid;place-items:center;width:44px;height:40px;margin:-4px -4px -4px 0;border:0;border-radius:10px;background:#fff;color:var(--ink)}
-.hylde{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;border-radius:12px;background:var(--ink)}
-.hylde button{min-width:0;border:0;border-radius:10px;background:#eef5ee;padding:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.hylde [aria-pressed=true]{box-shadow:0 0 0 4px var(--yellow)}
-.hylde svg{display:block;width:100%;height:clamp(48px,9svh,84px);font-family:inherit}
-.rum p{margin:0;min-height:2.6em;font-size:17px;font-weight:650;line-height:1.3}.rum p b{font-weight:900;color:var(--yellow)}
+.rum{position:absolute;left:50%;bottom:0;width:min(600px,100%);margin-left:calc(min(600px,100%)/-2);padding:10px 8px 0;background:#2b2024;border-radius:20px 20px 0 0;box-shadow:0 0 0 4px var(--ink);color:#fff;perspective:700px;z-index:1}.rum[hidden]{display:none}
+.hul{position:relative;width:94%;height:clamp(104px,20svh,176px);margin:auto;border-radius:14px 14px 0 0;box-shadow:0 0 0 5px #6b6b74,0 0 0 8px var(--ink);background:#39424b;overflow:hidden}
+.hul>svg{position:absolute;inset:0;width:100%;height:100%}
+.hylde button{position:absolute;bottom:var(--b);left:var(--l);width:27%;height:min(74%,120px);border:0;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hylde button::before{content:"";position:absolute;left:12%;right:12%;bottom:0;height:16%;border-radius:50%;background:rgba(27,5,8,.38)}
+.hylde svg{position:relative;top:8%;display:block;width:100%;height:100%;overflow:visible;font-family:inherit;transform:rotate(var(--r));transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.hylde [aria-pressed=true]{z-index:3!important}.hylde [aria-pressed=true] svg{transform:translateY(-9%) scale(1.14);filter:drop-shadow(0 0 5px #ffd21f) drop-shadow(0 0 2px #ffd21f)}
+.hylde button:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:12px}
+.laage{position:relative;display:flex;align-items:center;gap:10px;min-height:76px;margin:3px 0 0;padding:12px 7% 16px;background:#55555c;clip-path:polygon(2.5% 0,97.5% 0,100% 100%,0 100%);transform-origin:50% 0}
+.laage::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--ink)}
+.laage::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:9px;margin-left:-32px;border-radius:6px 6px 0 0;background:var(--yellow)}
+.laage p{flex:1;margin:0;font-size:17px;font-weight:650;line-height:1.25}.laage p b{font-weight:900;color:var(--yellow)}
+.laage button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
 .ramme:has(.kort:not([hidden])) :is(.rum,.rumknap){display:none}
 .kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(18px,3.4vw,28px);z-index:2}
 .kort h1,.kort h2{font-size:clamp(28px,5vw,42px)}
@@ -65,7 +72,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 footer{padding-block:28px}
 @media(max-width:359px){.byer label{gap:6px;padding:8px;font-size:15px}.byer span{font-size:14px}.kort{padding:14px}}
 @media(max-width:600px){.tal{grid-template-columns:1fr 1fr;padding:10px 16px 12px}.tal dd{font-size:21px}.greb button{height:56px}.vejen{margin:0 16px 10px}}
-@media(max-height:560px){.rum{width:100%;margin-left:-50%;grid-template-columns:1fr 1fr;padding:8px 12px;gap:6px 12px}.rum header{grid-area:1/2}.hylde{grid-area:1/1/3/2;padding:8px}.rum p{grid-area:2/2;font-size:16px}.rumknap{padding-top:10px}.rumknap::before{top:3px}.vejskilt{padding:4px 16px 0;min-height:32px}.vejskilt i{width:28px;height:28px;font-size:13px;box-shadow:inset 0 0 0 3px var(--red)}.vejskilt b{font-size:15px;padding:3px 10px}.ramme{height:max(380px,calc(100svh - 42px))}.top{padding-block:10px}.greb{padding:6px 10px}.greb button{height:44px}.tal{padding:6px 16px;grid-template-columns:repeat(4,1fr)}.tal dt{font-size:14px}.tal dd{font-size:18px}.vejen{margin-bottom:8px}.kort{padding:14px 20px}}
+@media(max-height:560px){.hul{height:max(88px,22svh)}.laage{min-height:56px;padding-block:8px 12px}.laage p{font-size:16px}.rumknap{padding-top:10px}.rumknap::before{top:3px}.vejskilt{padding:4px 16px 0;min-height:32px}.vejskilt i{width:28px;height:28px;font-size:13px;box-shadow:inset 0 0 0 3px var(--red)}.vejskilt b{font-size:15px;padding:3px 10px}.ramme{height:max(380px,calc(100svh - 42px))}.top{padding-block:10px}.greb{padding:6px 10px}.greb button{height:44px}.tal{padding:6px 16px;grid-template-columns:repeat(4,1fr)}.tal dt{font-size:14px}.tal dd{font-size:18px}.vejen{margin-bottom:8px}.kort{padding:14px 20px}}
 @media(min-width:1001px){.ramme{border:6px solid var(--ink);border-bottom:0}}
 </style>
 </head>
@@ -77,7 +84,7 @@ footer{padding-block:28px}
    <canvas id="c" tabindex="0" role="img" aria-label="Udsigten fra førersædet. Styr med piletasterne eller knapperne."></canvas>
    <div class="tale" id="tale" role="status"></div>
    <button class="rumknap" id="rumKnap" aria-expanded="false" aria-controls="rum">Handskerum</button>
-   <section class="rum" id="rum" aria-label="Handskerum" hidden><header>Handskerummet<button id="rumLuk" aria-label="Luk handskerummet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></header><div class="hylde" id="hylde"></div><p id="rumT" aria-live="polite"></p></section>
+   <section class="rum" id="rum" aria-label="Handskerum" hidden><div class="hul"><svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400L362 12H38Z" fill="#242b32"/><path d="M38 12H362V90H38Z" fill="#56616c"/><path d="M0 150L38 90H362L400 150Z" fill="#7f8b96"/><path d="M38 12V90M362 12V90M38 90H362M0 150 38 90M400 150 362 90" stroke="#2c343b" stroke-width="2"/><path d="M200 12L330 90H70Z" fill="#ffe9a0" opacity=".2"/><path d="M178 8H222V16H178Z" fill="#ffe9a0"/><path d="M62 90L70 38 134 46 128 90Z" fill="#dfe5dc" stroke="#1b0508" stroke-width="2"/><path d="M82 54 118 58M80 66 116 69M79 77 100 79" stroke="#8a8f86" stroke-width="3"/><path d="M262 90 256 50 322 40 330 90Z" fill="#b9323a" stroke="#1b0508" stroke-width="2"/><path d="M272 62 308 56" stroke="#fff" stroke-width="4"/><path d="M20 136Q70 116 110 134T206 128 300 138 372 122" fill="none" stroke="#1b0508" stroke-width="3"/></svg><div class="hylde" id="hylde"></div></div><div class="laage" id="laage"><p id="rumT" aria-live="polite"></p><button id="rumLuk" aria-label="Luk handskerummet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div></section>
    <div class="kort" id="start"><h1>Kør turen selv.</h1><p>Vælg en af næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.</p><fieldset class="byer" id="byer" aria-label="Destination"></fieldset><div class="acts"><button class="btn red" id="afsted">Sæt dig ind</button></div><p class="lille">Bilen trækker til siden. Det gør holdet også.</p></div>
    <div class="kort" id="pause" hidden><h2>Bilen holder.</h2><p id="pauseT"></p><div class="acts"><button class="btn red" id="videre">Kør videre</button><button class="btn" id="stigaf">Stig af</button></div></div>
    <div class="kort" id="slut" hidden><h2 id="slutH"></h2><p id="slutT"></p><p id="slutJ"></p><div class="acts"><button class="btn red" id="ny">Kør en ny tur</button><button class="btn" id="del">Udfordr en ven</button></div></div>
@@ -93,7 +100,7 @@ footer{padding-block:28px}
 <script>sprogSide()</script>
 <script src="../assets/rutekort.js?v=5"></script>
 <script src="../assets/koer.js?v=6"></script>
-<script src="../assets/handskerum.js?v=1"></script>
+<script src="../assets/handskerum.js?v=2"></script>
 <script src="../assets/menu.js?v=10" defer></script>
 </body>
 </html>

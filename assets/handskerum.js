@@ -28,11 +28,12 @@ function aabn(){
  if(tilstand!=='koerer')return;
  if(bunke.length<4)bunke=TING.map((_,i)=>i).filter(i=>!tidl.includes(i)).sort(()=>Math.random()-.5);
  tidl=bunke.splice(0,4);if(!bunke.length)bunke=[];
- hylde.innerHTML='';tidl.forEach((i,n)=>{const[navn,l,svg]=TING[i],b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr(navn));b.setAttribute('aria-pressed','false');b.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${svg.replace('SNØFT',tr('SNØFT'))}</svg>`;
-  b.onclick=()=>{for(const q of hylde.children)q.setAttribute('aria-pressed',q===b);sig(tr(navn)+'.',tr(l));bevaeg(b.firstChild,[{transform:'none'},{transform:'translateY(-7px) rotate(-9deg) scale(1.12)'},{transform:'rotate(6deg)'},{transform:'none'}],{duration:420,easing:'ease-out'})};
-  hylde.append(b);bevaeg(b,[{opacity:0,transform:'translateY(26px) scale(.8)'},{opacity:1,transform:'none'}],{duration:260,delay:140+n*70,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'})});
+ hylde.innerHTML='';const skub=(a,b)=>a+Math.random()*(b-a);tidl.forEach((i,n)=>{const[navn,l,svg]=TING[i],b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr(navn));b.setAttribute('aria-pressed','false');b.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${svg.replace('SNØFT',tr('SNØFT'))}</svg>`;
+  b.style.cssText=`--l:${[2,25,49,71][n]+skub(-2,2)}%;--b:${n%2?skub(13,19):skub(3,7)}%;--r:${skub(7,20)*(Math.random()<.5?-1:1)}deg;z-index:${n%2?0:1}`; // tingene ligger og roder, to bagest og to forrest
+  b.onclick=()=>{for(const q of hylde.children)q.setAttribute('aria-pressed',q===b);sig(tr(navn)+'.',tr(l))};
+  hylde.append(b);bevaeg(b,[{transform:'translateY(-14px) rotate(8deg)'},{transform:'translateY(3px) rotate(-3deg)'},{transform:'none'}],{duration:380,delay:120+n*50,easing:'ease-out',fill:'backwards'})});
  rum.hidden=false;rumAaben=true;knap.setAttribute('aria-expanded','true');$('tale').classList.remove('vis');sig('',tr('Tryk på en ting.'));
- bevaeg(rum,[{transform:'translateY(100%)'},{transform:'none'}],{duration:280,easing:'ease-out'});hylde.firstChild.focus({preventScroll:true})}
+ bevaeg(rum,[{transform:'translateY(100%)'},{transform:'none'}],{duration:220,easing:'ease-out'});bevaeg($('laage'),[{transform:'rotateX(88deg)'},{transform:'rotateX(-8deg)',offset:.75},{transform:'none'}],{duration:420,delay:120,easing:'ease-out',fill:'backwards'});hylde.firstChild.focus({preventScroll:true})}
 lukRum=()=>{if(!rumAaben)return;rumAaben=false;knap.setAttribute('aria-expanded','false');const a=bevaeg(rum,[{transform:'none'},{transform:'translateY(100%)'}],{duration:200,easing:'ease-in'}),faerdig=()=>{if(!rumAaben)rum.hidden=true};if(a)a.onfinish=faerdig;else faerdig();if(tilstand==='koerer')c.focus({preventScroll:true})};
 knap.onclick=()=>rumAaben?lukRum():aabn();$('rumLuk').onclick=()=>lukRum();
 })();

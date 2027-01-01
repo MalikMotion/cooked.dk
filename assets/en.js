@@ -1060,7 +1060,6 @@ const EN={
 "Drømmenes Teater. Publikum vågnede midt i det hele.":"The Theatre of Dreams. The crowd woke up halfway through.",
 "Der var kø ved udgangen længe før slutfløjtet.":"There was a queue at the exit long before the final whistle.",
 "Handskerum":"Glovebox",
-"Handskerummet":"The glovebox",
 "Luk handskerummet":"Close the glovebox",
 "Tryk på en ting.":"Tap an item.",
 "SNØFT":"SNIFF",
