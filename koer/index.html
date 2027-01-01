@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Kør turen selv | Survival Watch</title>
-<script src="../assets/sprog.js?v=30"></script>
+<script src="../assets/sprog.js?v=31"></script>
 <meta name="description" content="Kør fra Old Trafford til næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
 <meta property="og:title" content="Kør turen selv">
 <meta property="og:description" content="Næste stop er næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
@@ -38,6 +38,16 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .vejskilt i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 4px var(--red);font-style:normal;font-weight:900;font-size:16px}.vejskilt i:empty{visibility:hidden}
 .vejen{position:relative;height:6px;margin:0 18px 14px;border-radius:3px;background:#275b3c}
 .vejen i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--yellow)}
+.rumknap{position:absolute;right:8px;bottom:4px;width:clamp(66px,24%,190px);height:calc(15% - 12px);min-height:30px;padding:8px 4px 0;border:0;border-radius:8px;background:#55555c;color:#fff;font-weight:800;font-size:clamp(14px,1.8vw,17px);line-height:1;box-shadow:inset 0 0 0 2px #77777f;-webkit-tap-highlight-color:transparent}
+.rumknap::before{content:"";position:absolute;left:50%;top:4px;width:26px;height:4px;margin-left:-13px;border-radius:2px;background:var(--yellow)}
+.rum{position:absolute;left:50%;bottom:0;width:min(560px,100%);margin-left:calc(min(560px,100%)/-2);background:#55555c;color:#fff;border-radius:18px 18px 0 0;box-shadow:0 0 0 4px var(--ink);padding:10px 12px 12px;display:grid;gap:10px;z-index:1}.rum[hidden]{display:none}
+.rum header{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px}
+.rum header button{display:grid;place-items:center;width:44px;height:40px;margin:-4px -4px -4px 0;border:0;border-radius:10px;background:#fff;color:var(--ink)}
+.hylde{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;border-radius:12px;background:var(--ink)}
+.hylde button{min-width:0;border:0;border-radius:10px;background:#eef5ee;padding:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.hylde [aria-pressed=true]{box-shadow:0 0 0 4px var(--yellow)}
+.hylde svg{display:block;width:100%;height:clamp(48px,9svh,84px);font-family:inherit}
+.rum p{margin:0;min-height:2.6em;font-size:17px;font-weight:650;line-height:1.3}.rum p b{font-weight:900;color:var(--yellow)}
+.ramme:has(.kort:not([hidden])) :is(.rum,.rumknap){display:none}
 .kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(18px,3.4vw,28px);z-index:2}
 .kort h1,.kort h2{font-size:clamp(28px,5vw,42px)}
 .kort p{margin-top:10px;font-size:17px;line-height:1.4}
@@ -55,7 +65,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 footer{padding-block:28px}
 @media(max-width:359px){.byer label{gap:6px;padding:8px;font-size:15px}.byer span{font-size:14px}.kort{padding:14px}}
 @media(max-width:600px){.tal{grid-template-columns:1fr 1fr;padding:10px 16px 12px}.tal dd{font-size:21px}.greb button{height:56px}.vejen{margin:0 16px 10px}}
-@media(max-height:560px){.vejskilt{padding:4px 16px 0;min-height:32px}.vejskilt i{width:28px;height:28px;font-size:13px;box-shadow:inset 0 0 0 3px var(--red)}.vejskilt b{font-size:15px;padding:3px 10px}.ramme{height:max(380px,calc(100svh - 42px))}.top{padding-block:10px}.greb{padding:6px 10px}.greb button{height:44px}.tal{padding:6px 16px;grid-template-columns:repeat(4,1fr)}.tal dt{font-size:14px}.tal dd{font-size:18px}.vejen{margin-bottom:8px}.kort{padding:14px 20px}}
+@media(max-height:560px){.rum{width:100%;margin-left:-50%;grid-template-columns:1fr 1fr;padding:8px 12px;gap:6px 12px}.rum header{grid-area:1/2}.hylde{grid-area:1/1/3/2;padding:8px}.rum p{grid-area:2/2;font-size:16px}.rumknap{padding-top:10px}.rumknap::before{top:3px}.vejskilt{padding:4px 16px 0;min-height:32px}.vejskilt i{width:28px;height:28px;font-size:13px;box-shadow:inset 0 0 0 3px var(--red)}.vejskilt b{font-size:15px;padding:3px 10px}.ramme{height:max(380px,calc(100svh - 42px))}.top{padding-block:10px}.greb{padding:6px 10px}.greb button{height:44px}.tal{padding:6px 16px;grid-template-columns:repeat(4,1fr)}.tal dt{font-size:14px}.tal dd{font-size:18px}.vejen{margin-bottom:8px}.kort{padding:14px 20px}}
 @media(min-width:1001px){.ramme{border:6px solid var(--ink);border-bottom:0}}
 </style>
 </head>
@@ -66,6 +76,8 @@ footer{padding-block:28px}
   <div class="bane" id="bane">
    <canvas id="c" tabindex="0" role="img" aria-label="Udsigten fra førersædet. Styr med piletasterne eller knapperne."></canvas>
    <div class="tale" id="tale" role="status"></div>
+   <button class="rumknap" id="rumKnap" aria-expanded="false" aria-controls="rum">Handskerum</button>
+   <section class="rum" id="rum" aria-label="Handskerum" hidden><header>Handskerummet<button id="rumLuk" aria-label="Luk handskerummet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></header><div class="hylde" id="hylde"></div><p id="rumT" aria-live="polite"></p></section>
    <div class="kort" id="start"><h1>Kør turen selv.</h1><p>Vælg en af næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.</p><fieldset class="byer" id="byer" aria-label="Destination"></fieldset><div class="acts"><button class="btn red" id="afsted">Sæt dig ind</button></div><p class="lille">Bilen trækker til siden. Det gør holdet også.</p></div>
    <div class="kort" id="pause" hidden><h2>Bilen holder.</h2><p id="pauseT"></p><div class="acts"><button class="btn red" id="videre">Kør videre</button><button class="btn" id="stigaf">Stig af</button></div></div>
    <div class="kort" id="slut" hidden><h2 id="slutH"></h2><p id="slutT"></p><p id="slutJ"></p><div class="acts"><button class="btn red" id="ny">Kør en ny tur</button><button class="btn" id="del">Udfordr en ven</button></div></div>
@@ -80,7 +92,8 @@ footer{padding-block:28px}
 <div class="toast" id="toast" role="status" hidden></div>
 <script>sprogSide()</script>
 <script src="../assets/rutekort.js?v=5"></script>
-<script src="../assets/koer.js?v=5"></script>
+<script src="../assets/koer.js?v=6"></script>
+<script src="../assets/handskerum.js?v=1"></script>
 <script src="../assets/menu.js?v=10" defer></script>
 </body>
 </html>

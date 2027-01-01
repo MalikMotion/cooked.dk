@@ -8,6 +8,7 @@ const STREG=4.5; // meter fra øjet til stopstregen, når bilen holder
 const TAB=4; // sekunder, det koster at bremse og komme i gang igen
 let lys=[],W=0,H=0,by=byer[0],trafik=1,tilstand='start',m=0,sek=0,v=0,X=0,styr=0,rat=0,biler=[],naesteBil=4,taleTid=0,sidst=0,taelTid=0,ude=0,dyt=0,laas=null;
 const taster={v:false,h:false};
+let rumAaben=false,lukRum=()=>{}; // handskerum.js
 const klem=(a,b,c)=>Math.max(b,Math.min(c,a)),vaelg=l=>l[Math.random()*l.length|0],hash=n=>{const s=Math.sin(n*127.1+3.7)*43758.5453;return s-Math.floor(s)};
 /* ---------- Ruten ---------- */
 const DS=2; // et punkt for hver 2 meter
@@ -161,7 +162,7 @@ function tal(){$('fart').textContent=fartTekst(v*3.6);$('snit').textContent=sek>
 async function vaagen(til){try{if(til&&!laas&&navigator.wakeLock){laas=await navigator.wakeLock.request('screen');laas.onrelease=()=>laas=null}else if(!til&&laas){await laas.release();laas=null}}catch(e){laas=null}}
 function vis(k){for(const id of['start','pause','slut'])$(id).hidden=id!==k}
 async function afsted(b,m0=0,s0=0){
- let d;try{d=await hent(b)}catch(e){return toast(tr('Vejen kunne ikke hentes. Prøv igen.'))}plan(b,d);m=m0;sek=s0;v=0;X=0;styr=rat=0;biler=[];naesteBil=4;ude=dyt=0;for(const q of lys)if(q.m<m+5)q.roed=false;saetSkilte();nat=(h=>h<8||h>=16)(time());tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true});scrollTo(0,0);tal();adresse();sig(tr('Næste stop: {by}. Vi er der kl. {kl}.',{by:b.navn,kl:kl(Date.now()+rest()*1000)}),6)}
+ let d;try{d=await hent(b)}catch(e){return toast(tr('Vejen kunne ikke hentes. Prøv igen.'))}plan(b,d);lukRum();m=m0;sek=s0;v=0;X=0;styr=rat=0;biler=[];naesteBil=4;ude=dyt=0;for(const q of lys)if(q.m<m+5)q.roed=false;saetSkilte();nat=(h=>h<8||h>=16)(time());tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true});scrollTo(0,0);tal();adresse();sig(tr('Næste stop: {by}. Vi er der kl. {kl}.',{by:b.navn,kl:kl(Date.now()+rest()*1000)}),6)}
 function pause(){if(tilstand!=='koerer')return;$('tale').classList.remove('vis');tilstand='pause';v=0;taster.v=taster.h=false;adresse();vaagen(false);$('pauseT').textContent=tr('Du er kørt {km} og mangler {rest}. Turen kører ikke videre uden dig.',{km:kmTekst(m/1000),rest:kmTekst(by.km-m/1000)});vis('pause');$('videre').focus({preventScroll:true})}
 function videre(){if(tilstand!=='pause')return;tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true})}
 function hjem(){tilstand='start';vis('start');m=sek=v=0;vaagen(false);history.replaceState(null,'',location.pathname+location.search);tal()}
@@ -177,7 +178,7 @@ function trin(dt){
  const maal=(taster.h?1:0)-(taster.v?1:0);styr+=(maal-styr)*Math.min(1,dt*5);const f=Math.min(1,v/11);
  // Bilen trækker til siden, og svingene skubber lidt til den
  const traek=.17*Math.sin(m/190)+.12*Math.sin(m/67+1)-klem(v*v*kr,-2.6,2.6)*.22;
- X=klem(X+(styr*1.9+traek)*f*dt,-3.4,Math.max(3.2,ved(R.hb,m)));rat+=(styr*.6+klem(kr*14,-1.7,1.7)-rat)*Math.min(1,dt*7);m+=v*dt;
+ X=klem(X+(styr*1.9+traek)*f*dt,-3.4,Math.max(3.2,ved(R.hb,m)));if(rumAaben&&!maal)X-=X*Math.min(1,dt*2);rat+=(styr*.6+klem(kr*14,-1.7,1.7)-rat)*Math.min(1,dt*7);m+=v*dt;
  ude=X<-1.7-.5*ved(R.vb,m)||X>ved(R.hb,m)-.4?1:0;
  // Biler
  if(!holder)naesteBil-=dt;if(naesteBil<0){const mo=ty<2,f0=vaelg(['#fff','#1b0508','#1d5fa8','#8a8f86','#ffd21f','#46b262']),stor=hash(sek)>.82;naesteBil=3+Math.random()*9;if(ty===4||iRing(m,40));else if(!mo)biler.push({x:3.65,z:249,v:-R.gr[Math.round(m/DS)]*.8,mod:true,f:f0,stor});else if(v>10)biler.push({x:Math.random()>.35?3.65:7.3,z:1.8,v:v+3+Math.random()*6,f:f0,stor:false})}
@@ -193,7 +194,7 @@ for(const[id,k]of[['v','v'],['h','h']]){const b=$(id),ned=n=>{taster[k]=n;b.clas
 // Man kan også holde fingeren på venstre eller højre side af ruden
 c.addEventListener('pointerdown',e=>{if(tilstand!=='koerer')return;e.preventDefault();const k=e.offsetX<W/2?'v':'h';taster.v=taster.h=false;taster[k]=true;try{c.setPointerCapture(e.pointerId)}catch(f){}});
 for(const h of['pointerup','pointercancel'])c.addEventListener(h,()=>taster.v=taster.h=false);
-addEventListener('keydown',e=>{if(tilstand!=='koerer'||dialog())return;const k={ArrowLeft:'v',a:'v',ArrowRight:'h',d:'h'}[e.key];if(k){e.preventDefault();taster[k]=true}else if(e.key==='Escape')pause()});
+addEventListener('keydown',e=>{if(tilstand!=='koerer'||dialog())return;const k={ArrowLeft:'v',a:'v',ArrowRight:'h',d:'h'}[e.key];if(k){e.preventDefault();taster[k]=true}else if(e.key==='Escape')rumAaben?lukRum():pause()});
 addEventListener('keyup',e=>{const k={ArrowLeft:'v',a:'v',ArrowRight:'h',d:'h'}[e.key];if(k)taster[k]=false});
 $('afsted').onclick=()=>afsted(byer[+document.querySelector('[name=by]:checked').value]);$('videre').onclick=()=>sek?videre():0;$('stigaf').onclick=$('ny').onclick=hjem;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
