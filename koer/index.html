@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Kør turen selv | Survival Watch</title>
-<script src="../assets/sprog.js?v=33"></script>
+<script src="../assets/sprog.js?v=34"></script>
 <meta name="description" content="Kør fra Old Trafford til næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
 <meta property="og:title" content="Kør turen selv">
 <meta property="og:description" content="Næste stop er næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
@@ -24,7 +24,7 @@
 .bane{position:relative;flex:1;min-height:0;overflow:hidden}
 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tale{position:absolute;left:50%;top:clamp(74px,17%,110px);transform:translateX(-50%);max-width:min(420px,calc(100% - 28px));width:max-content;background:#fff;border-radius:14px;padding:10px 16px;font-weight:800;font-size:17px;line-height:1.25;text-align:center;box-shadow:0 0 0 3px var(--ink);opacity:0;transition:opacity .25s;pointer-events:none}
-.tale.vis{opacity:1}
+.tale.vis{opacity:1}.ramme[data-plads=b] .tale{top:clamp(84px,24%,136px)}
 .greb{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;background:var(--ink)}
 .greb button{height:60px;border:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:900;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .greb button:active,.greb .nede{background:var(--yellow)}
@@ -38,9 +38,25 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .vejskilt i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 4px var(--red);font-style:normal;font-weight:900;font-size:16px}.vejskilt i:empty{visibility:hidden}
 .vejen{position:relative;height:6px;margin:0 18px 14px;border-radius:3px;background:#275b3c}
 .vejen i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--yellow)}
-.rumknap{position:absolute;right:8px;bottom:4px;width:clamp(66px,24%,190px);height:calc(15% - 12px);min-height:30px;padding:8px 4px 0;border:0;border-radius:8px;background:#55555c;color:#fff;font-weight:800;font-size:clamp(14px,1.8vw,17px);line-height:1;box-shadow:inset 0 0 0 2px #77777f;-webkit-tap-highlight-color:transparent}
-.rumknap[aria-expanded=true]{visibility:hidden}
-.rumknap::before{content:"";position:absolute;left:50%;top:4px;width:26px;height:4px;margin-left:-13px;border-radius:2px;background:var(--yellow)}
+.rumknap,.radioknap{position:absolute;bottom:10px;height:calc(26% - 42px);min-height:44px;border:0;border-radius:8px;background:#55555c;color:#fff;font-weight:800;font-size:clamp(15px,1.8vw,18px);line-height:1;box-shadow:inset 0 0 0 2px #77777f;-webkit-tap-highlight-color:transparent}
+.rumknap{left:max(10px,3%);width:40%;padding:8px 4px 0}.radioknap{left:46%;width:27%;background:#111a14;display:flex;align-items:center;justify-content:center;gap:8px;color:#8fe3a4;font-variant-numeric:tabular-nums}
+.radioknap.on{color:var(--yellow)}
+.rumknap[aria-expanded=true],.radioknap[aria-expanded=true]{visibility:hidden}
+.ramme:not([data-plads=p]) :is(.rumknap,.radioknap),.ramme:not([data-plads=f]) .greb,.ramme:not([data-plads=b]) .sporg{display:none}
+.rumknap::before{content:"";position:absolute;left:50%;top:5px;width:34px;height:5px;margin-left:-17px;border-radius:3px;background:var(--yellow)}
+.sluk{position:absolute;left:10px;top:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 3px var(--ink)}.sluk[hidden]{display:none}
+.saeder{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 10px 0;padding:4px;border-radius:12px;background:var(--ink)}
+.saeder button{height:40px;min-width:0;border:0;border-radius:9px;background:none;color:#fff;font-weight:800;font-size:16px}.saeder [aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.sporg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:var(--ink)}
+.sporg button{min-height:52px;border:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:850;font-size:17px;line-height:1.1;padding:4px 6px;-webkit-tap-highlight-color:transparent}.sporg button:active{background:var(--yellow)}
+.radio{position:absolute;left:50%;bottom:0;width:min(600px,100%);margin-left:calc(min(600px,100%)/-2);padding:14px 14px 16px;background:#2b2024;border-radius:20px 20px 0 0;box-shadow:0 0 0 4px var(--ink);color:#fff;display:grid;grid-template-columns:1fr auto;gap:12px;z-index:1}.radio[hidden]{display:none}
+.skaerm{grid-column:1/3;position:relative;overflow:hidden;padding:12px 16px;border-radius:12px;background:#111a14;color:#8fe3a4;box-shadow:inset 0 0 0 3px #55555c}.on .skaerm{color:var(--yellow)}
+.skaerm div{display:flex;align-items:baseline;gap:12px;font-weight:900;font-size:19px}.skaerm #rFrek{font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.skaerm p{margin:6px 0 0;min-height:2.5em;font-size:16px;font-weight:650;line-height:1.25;color:#fff}
+.skaerm span{position:absolute;right:14px;top:14px;display:flex;gap:3px;align-items:flex-end;height:22px}.skaerm i{width:5px;height:4px;background:currentColor}
+@media(prefers-reduced-motion:no-preference){.on .skaerm i{animation:sus 1.9s ease-in-out infinite alternate}.skaerm i:nth-child(2){animation-delay:-.7s!important}.skaerm i:nth-child(3){animation-delay:-1.4s!important}.skaerm i:nth-child(4){animation-delay:-2.2s!important}}@keyframes sus{to{height:20px}}
+.kan{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.radio button{height:48px;min-width:0;border:0;border-radius:10px;background:#55555c;color:#fff;font-weight:900;font-size:18px}.kan [aria-pressed=true]{background:var(--yellow)!important;color:var(--ink)!important}
+.radio .knapper{display:flex;gap:6px}.radio .knapper button{width:48px;display:grid;place-items:center}.radio #rLuk{background:#fff;color:var(--ink)}.radio #rSluk{background:var(--red)}.radio #rSluk:disabled{background:#55555c;opacity:.5}
 .rum{position:absolute;left:50%;bottom:0;width:min(600px,100%);margin-left:calc(min(600px,100%)/-2);padding:10px 8px 0;background:#2b2024;border-radius:20px 20px 0 0;box-shadow:0 0 0 4px var(--ink);color:#fff;perspective:700px;z-index:1}.rum[hidden]{display:none}
 .hul{position:relative;width:94%;height:clamp(104px,20svh,176px);margin:auto;border-radius:14px 14px 0 0;box-shadow:0 0 0 5px #6b6b74,0 0 0 8px var(--ink);background:#39424b;overflow:hidden}
 .hul>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -54,14 +70,14 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .laage::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:9px;margin-left:-32px;border-radius:6px 6px 0 0;background:var(--yellow)}
 .laage p{flex:1;margin:0;font-size:17px;font-weight:650;line-height:1.25}.laage p b{font-weight:900;color:var(--yellow)}
 .laage button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
-.ramme:has(.kort:not([hidden])) :is(.rum,.rumknap){display:none}
+.ramme:has(.kort:not([hidden])) :is(.rum,.rumknap,.radio,.radioknap,.sluk){display:none}
 .kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(18px,3.4vw,28px);z-index:2}
 .kort h1,.kort h2{font-size:clamp(28px,5vw,42px)}
 .kort p{margin-top:10px;font-size:17px;line-height:1.4}
 .kort .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .kort#start .acts{position:sticky;bottom:calc(-1*clamp(18px,3.4vw,28px));background:#fff;margin:6px 0 0;padding:10px 0 14px}
 .kort .btn{padding:14px 20px;font-size:18px}
-.ramme:has(#start:not([hidden])) :is(.greb,.tal,.vejen,.vejskilt){display:none}
+.ramme:has(#start:not([hidden])) :is(.greb,.saeder,.sporg,.tal,.vejen,.vejskilt){display:none}
 .byer{min-width:0;grid-template-columns:minmax(0,1fr);border:0;margin:14px 0 0;padding:0;display:grid;gap:6px}
 .byer label{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:#eef5ee;font-weight:850;font-size:17px;line-height:1.25;cursor:pointer}
 .byer label:has(:checked){background:var(--yellow)}
@@ -71,25 +87,30 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .lille{font-size:15px!important}
 footer{padding-block:28px}
 @media(max-width:359px){.byer label{gap:6px;padding:8px;font-size:15px}.byer span{font-size:14px}.kort{padding:14px}}
-@media(max-width:600px){.tal{grid-template-columns:1fr 1fr;padding:10px 16px 12px}.tal dd{font-size:21px}.greb button{height:56px}.vejen{margin:0 16px 10px}}
-@media(max-height:560px){.hul{height:max(88px,22svh)}.laage{min-height:56px;padding-block:8px 12px}.laage p{font-size:16px}.rumknap{padding-top:10px}.rumknap::before{top:3px}.vejskilt{padding:4px 16px 0;min-height:32px}.vejskilt i{width:28px;height:28px;font-size:13px;box-shadow:inset 0 0 0 3px var(--red)}.vejskilt b{font-size:15px;padding:3px 10px}.ramme{height:max(380px,calc(100svh - 42px))}.top{padding-block:10px}.greb{padding:6px 10px}.greb button{height:44px}.tal{padding:6px 16px;grid-template-columns:repeat(4,1fr)}.tal dt{font-size:14px}.tal dd{font-size:18px}.vejen{margin-bottom:8px}.kort{padding:14px 20px}}
+@media(max-width:600px){.sporg{grid-template-columns:1fr 1fr}.sporg button{min-height:46px;font-size:16px}.tal{grid-template-columns:1fr 1fr;padding:10px 16px 12px}.tal dd{font-size:21px}.greb button{height:56px}.vejen{margin:0 16px 10px}}
+@media(max-height:560px){.hul{height:max(88px,22svh)}.laage{min-height:56px;padding-block:8px 12px}.laage p{font-size:16px}.saeder{margin-top:6px;padding:2px}.saeder button{height:32px;font-size:15px}.sporg{padding:6px 10px}.sporg button{min-height:42px;font-size:15px}.radio{padding:8px 12px 10px;gap:8px}.skaerm{padding:8px 12px}.skaerm p{min-height:0;margin-top:3px;font-size:15px}.skaerm #rFrek{font-size:22px}.radio button{height:42px}.rumknap,.radioknap{bottom:4px;height:calc(26% - 14px);min-height:32px}.vejskilt{padding:4px 16px 0;min-height:32px}.vejskilt i{width:28px;height:28px;font-size:13px;box-shadow:inset 0 0 0 3px var(--red)}.vejskilt b{font-size:15px;padding:3px 10px}.ramme{height:max(380px,calc(100svh - 42px))}.top{padding-block:10px}.greb{padding:6px 10px}.greb button{height:44px}.tal{padding:6px 16px;grid-template-columns:repeat(4,1fr)}.tal dt{font-size:14px}.tal dd{font-size:18px}.vejen{margin-bottom:8px}.kort{padding:14px 20px}}
 @media(min-width:1001px){.ramme{border:6px solid var(--ink);border-bottom:0}}
 </style>
 </head>
 <body>
 <main class="spil">
  <div class="in top"><a href="../">Survival Watch</a><a class="back" href="../">Til forsiden</a></div>
- <div class="ramme">
+ <div class="ramme" id="ramme" data-plads="f">
   <div class="bane" id="bane">
    <canvas id="c" tabindex="0" role="img" aria-label="Udsigten fra førersædet. Styr med piletasterne eller knapperne."></canvas>
    <div class="tale" id="tale" role="status"></div>
    <button class="rumknap" id="rumKnap" aria-expanded="false" aria-controls="rum">Handskerum</button>
+   <button class="radioknap" id="radioKnap" aria-expanded="false" aria-controls="radio"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V5l11-2v12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.5" fill="currentColor"/><circle cx="17" cy="15" r="3.5" fill="currentColor"/></svg><span>Radio</span></button>
+   <button class="sluk" id="sluk" aria-label="Sluk radioen" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 18V5l11-2v12M3 3l18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="18" r="3.5" fill="currentColor"/></svg></button>
+   <section class="radio" id="radio" aria-label="Radio" hidden><div class="skaerm" aria-live="polite"><div><b id="rFrek"></b><b id="rNavn"></b></div><p id="rSang"></p><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><div class="kan" id="rKan" role="group" aria-label="Kanaler"></div><div class="knapper"><button id="rSluk" aria-label="Sluk radioen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button><button id="rLuk" aria-label="Luk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div></section>
    <section class="rum" id="rum" aria-label="Handskerum" hidden><div class="hul"><svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400L362 12H38Z" fill="#242b32"/><path d="M38 12H362V90H38Z" fill="#56616c"/><path d="M0 150L38 90H362L400 150Z" fill="#7f8b96"/><path d="M38 12V90M362 12V90M38 90H362M0 150 38 90M400 150 362 90" stroke="#2c343b" stroke-width="2"/><path d="M200 12L330 90H70Z" fill="#ffe9a0" opacity=".2"/><path d="M178 8H222V16H178Z" fill="#ffe9a0"/><path d="M62 90L70 38 134 46 128 90Z" fill="#dfe5dc" stroke="#1b0508" stroke-width="2"/><path d="M82 54 118 58M80 66 116 69M79 77 100 79" stroke="#8a8f86" stroke-width="3"/><path d="M262 90 256 50 322 40 330 90Z" fill="#b9323a" stroke="#1b0508" stroke-width="2"/><path d="M272 62 308 56" stroke="#fff" stroke-width="4"/><path d="M20 136Q70 116 110 134T206 128 300 138 372 122" fill="none" stroke="#1b0508" stroke-width="3"/></svg><div class="hylde" id="hylde"></div></div><div class="laage" id="laage"><p id="rumT" aria-live="polite"></p><button id="rumLuk" aria-label="Luk handskerummet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div></section>
    <div class="kort" id="start"><h1>Kør turen selv.</h1><p>Vælg en af næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.</p><fieldset class="byer" id="byer" aria-label="Destination"></fieldset><div class="acts"><button class="btn red" id="afsted">Sæt dig ind</button></div><p class="lille">Bilen trækker til siden. Det gør holdet også.</p></div>
    <div class="kort" id="pause" hidden><h2>Bilen holder.</h2><p id="pauseT"></p><div class="acts"><button class="btn red" id="videre">Kør videre</button><button class="btn" id="stigaf">Stig af</button></div></div>
    <div class="kort" id="slut" hidden><h2 id="slutH"></h2><p id="slutT"></p><p id="slutJ"></p><div class="acts"><button class="btn red" id="ny">Kør en ny tur</button><button class="btn" id="del">Udfordr en ven</button></div></div>
   </div>
   <div class="greb"><button id="v" aria-label="Styr til venstre"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="h" aria-label="Styr til højre"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="sporg" id="sporg" role="group" aria-label="Spørg chaufføren"></div>
+  <div class="saeder" id="saeder" role="group" aria-label="Plads i bilen"><button data-p="f" aria-pressed="true">Fører</button><button data-p="p" aria-pressed="false">Forsæde</button><button data-p="b" aria-pressed="false">Bagsæde</button></div>
   <div class="vejskilt"><b id="vejnavn"></b><i id="graense"></i></div>
   <dl class="tal"><div><dt>Fart</dt><dd id="fart">0</dd></div><div class="g"><dt id="snitT"></dt><dd id="snit">0</dd></div><div><dt>Mangler</dt><dd id="igen">0</dd></div><div><dt>Fremme kl.</dt><dd id="fremme">-</dd></div></dl>
   <div class="vejen" aria-hidden="true"><i id="vejen"></i></div>
@@ -99,8 +120,9 @@ footer{padding-block:28px}
 <div class="toast" id="toast" role="status" hidden></div>
 <script>sprogSide()</script>
 <script src="../assets/rutekort.js?v=5"></script>
-<script src="../assets/koer.js?v=6"></script>
-<script src="../assets/handskerum.js?v=4"></script>
+<script src="../assets/koer.js?v=7"></script>
+<script src="../assets/handskerum.js?v=5"></script>
+<script src="../assets/pladser.js?v=1"></script>
 <script src="../assets/menu.js?v=10" defer></script>
 </body>
 </html>

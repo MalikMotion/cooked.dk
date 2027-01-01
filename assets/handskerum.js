@@ -11,15 +11,15 @@ const TING=[ // [navn, tekst, tegning i 64 x 64]
  ['Målmandshandsker','De passer perfekt i et handskerum. Helt ubrugte.',p('M12 56V38L6 28Q8 22 14 28V14Q17 8 20 14V10Q24 5 27 11V15Q32 11 33 18V40L30 56Z',M)+p('M36 56L35 42V30Q37 24 41 27Q44 22 47 27Q51 24 53 30V38L59 34Q62 40 54 48V56Z',R)+p('M12 47H31M36 49H54')],
  ['Parkeringsbøde','For at parkere bussen foran målet.',p('M14 6H50V58L44 53L38 58L32 53L26 58L20 53L14 58Z',G)+o(32,21,10,S)+t(32,27,16,'P',V)+p('M22 39H42M22 46H36')]];
 const knap=$('rumKnap'),rum=$('rum'),hylde=$('hylde'),tekst=$('rumT');
-knap.textContent=tr('Handskerum').replace('skerum','ske\u00adrum');
+
 const bevaeg=(e,f,v)=>rolig.matches?null:e.animate(f,v);
 function sig(navn,l){tekst.innerHTML='';if(navn){const b=document.createElement('b');b.textContent=navn;tekst.append(b,' ')}tekst.append(l);bevaeg(tekst,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})}
 function aabn(){
- if(tilstand!=='koerer')return;
+ if(tilstand!=="koerer")return;lukRadio();
  hylde.innerHTML='';TING.forEach(([navn,l,svg],n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr(navn));b.setAttribute('aria-pressed','false');b.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${svg.replace('SNØFT',tr('SNØFT'))}</svg>`;
   b.style.cssText=`--l:${[2,17,32,46,59,74][n]}%;--b:${[3,27,5,30,3,20][n]}%;--r:${[-9,7,-6,-8,6,11][n]}deg;z-index:${n%2?0:1}`; // tingene ligger og roder, tre bagest og tre forrest
   b.vaelg=()=>{for(const q of hylde.children)q.setAttribute('aria-pressed',q===b);sig(tr(navn)+'.',tr(l))};
-  hylde.append(b);});
+  hylde.append(b)});
  rum.hidden=false;rumAaben=true;knap.setAttribute('aria-expanded','true');$('tale').classList.remove('vis');sig('',tr('Tryk på en ting.'));
  bevaeg(rum,[{transform:'translateY(100%)'},{transform:'none'}],{duration:220,easing:'ease-out'});bevaeg($('laage'),[{transform:'rotateX(88deg)'},{transform:'rotateX(-8deg)',offset:.75},{transform:'none'}],{duration:420,delay:120,easing:'ease-out',fill:'backwards'});hylde.firstChild.focus({preventScroll:true})}
 lukRum=()=>{if(!rumAaben)return;rumAaben=false;knap.setAttribute('aria-expanded','false');const a=bevaeg(rum,[{transform:'none'},{transform:'translateY(100%)'}],{duration:200,easing:'ease-in'}),faerdig=()=>{if(!rumAaben)rum.hidden=true};if(a)a.onfinish=faerdig;else faerdig();if(tilstand==='koerer')c.focus({preventScroll:true})};
