@@ -66,19 +66,8 @@ function baand(a,b,farve){flade([...ZN.map(z=>sted(a(m+z),z)),...ZN.map(z=>sted(
 function streger(X0,f,fra){ // stiplet: 2 meter streg og 7 meter luft
  for(let s=Math.floor(m/9)*9;s<m+130;s+=9){const a=Math.max(1.2,s-m),b=s+2.6-m;if(b<=a||b>zmaks||ved(R.hb,s)<fra)continue;flade([sted(X0-.08,a),sted(X0+.08,a),sted(X0+.08,b),sted(X0-.08,b)],f)}}
 const paaJord=l=>l.map(q=>cam(q[0],q[1]));
-function trae(X0,z,h,F1){const q0=pt(X0,z);if(!q0)return;const k=q0.k,X1=q0.x,y=q0.y;x.fillStyle='#1b0508';x.fillRect(X1-.18*k,y-h*.4*k,.36*k,h*.4*k);x.fillStyle=F1.tree;x.beginPath();x.arc(X1,y-h*.68*k,h*.34*k,0,7);x.fill()}
-function hus(X0,z,n,F1){const q0=pt(X0,z);if(!q0)return;const k=q0.k,X1=q0.x,y=q0.y,w=6*k,h=(4.6+hash(n)*1.6)*k;x.fillStyle=hash(n+5)>.5?F1.hus:nat?'#33302c':'#e9dcc6';x.fillRect(X1-w/2,y-h,w,h);x.fillStyle='#1b0508';x.beginPath();x.moveTo(X1-w*.56,y-h);x.lineTo(X1,y-h*1.42);x.lineTo(X1+w*.56,y-h);x.fill();x.fillStyle=F1.lys;for(const[a,b]of[[-.3,.78],[.12,.78],[.12,.36]])x.fillRect(X1+a*w,y-b*h,w*.18,h*.2);x.fillStyle='#d5121e';x.fillRect(X1-.3*w,y-.42*h,w*.17,h*.42)}
-function faar(X0,z){const q0=pt(X0,z);if(!q0)return;const k=q0.k,X1=q0.x,y=q0.y;x.fillStyle='#1b0508';x.fillRect(X1-.4*k,y-.4*k,.1*k,.4*k);x.fillRect(X1+.25*k,y-.4*k,.1*k,.4*k);x.fillStyle='#fff';x.beginPath();x.ellipse(X1,y-.65*k,.62*k,.38*k,0,0,7);x.fill();x.fillStyle='#1b0508';x.beginPath();x.arc(X1-.6*k,y-.8*k,.2*k,0,7);x.fill()}
-function lampe(X0,z,F1){const q0=pt(X0,z);if(!q0)return;const k=q0.k,X1=q0.x,y=q0.y;x.fillStyle='#1b0508';x.fillRect(X1-.07*k,y-6*k,.14*k,6*k);x.fillRect(X1,y-6*k,1.1*k,.14*k);x.fillStyle=nat?'#ffd21f':'#fff';x.fillRect(X1+.7*k,y-5.9*k,.6*k,.18*k)}
 function skilt(X0,z,l1,l2,f){const q0=pt(X0,z);if(!q0||q0.k<4)return;const k=q0.k,X1=q0.x,y=q0.y,w=4.6*k,h=1.9*k,o=y-4.3*k;x.fillStyle='#1b0508';x.fillRect(X1-w*.36,o,.14*k,4.3*k);x.fillRect(X1+w*.33,o,.14*k,4.3*k);x.fillStyle='#fff';x.fillRect(X1-w/2-.1*k,o-.1*k,w+.2*k,h+.2*k);x.fillStyle=f;x.fillRect(X1-w/2,o,w,h);if(k<9)return;x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';for(const[t,yy]of[[l1,.3],[l2,.72]]){let s=.62*k;x.font='850 '+s+'px Archivo';const b=x.measureText(t).width;if(b>w*.92){s*=w*.92/b;x.font='850 '+s+'px Archivo'}x.fillText(t,X1,o+h*yy)}}
-function signal(X0,z,q){const q0=pt(X0,z);if(!q0||q0.k<3)return;const k=q0.k,X1=q0.x,y=q0.y,h=2.7*k,w=.62*k,gul=q.roed&&q.vent-q.holdt<1.3;x.fillStyle='#1b0508';x.fillRect(X1-.07*k,y-h,.14*k,h);x.fillRect(X1-w/2,y-h-1.5*k,w,1.7*k);for(const[n,f,paa]of[[0,'#ff3b2f',q.roed],[1,'#ffd21f',gul],[2,'#4be07a',!q.roed]]){x.fillStyle=paa?f:'#4a3034';x.beginPath();x.arc(X1,y-h-1.2*k+n*.54*k,.21*k,0,7);x.fill()}}
-// En bil fra siden, der kører tværs over krydset
-function tvaer(X0,z,f,ret){const q0=pt(X0,z);if(!q0)return;const k=q0.k,X1=q0.x,y=q0.y;x.save();x.translate(X1,y);x.scale(ret*k,k);x.fillStyle=f;x.beginPath();x.moveTo(-2.1,-.3);x.lineTo(-2.1,-.85);x.lineTo(-1.5,-.95);x.lineTo(-.95,-1.45);x.lineTo(.45,-1.45);x.lineTo(1.05,-.92);x.lineTo(2,-.8);x.lineTo(2.1,-.3);x.fill();x.fillStyle=nat?'#12344b':'#dff0f7';x.fillRect(-.85,-1.33,.6,.4);x.fillRect(-.12,-1.33,.6,.4);x.fillStyle='#1b0508';for(const a of[-1.25,1.25]){x.beginPath();x.arc(a,-.32,.34,0,7);x.fill()}x.restore()}
 const TVAER=['#1d5fa8','#fff','#ffd21f','#8a8f86','#1b0508'];
-function bil(q,F1){const q0=pt(q.x,q.z);if(!q0)return;const k=q0.k,X1=q0.x,y=q0.y,w=(q.stor?2.3:1.75)*k,h=(q.stor?2.9:1.35)*k;
- x.fillStyle='#1b0508';x.fillRect(X1-w*.42,y-.3*k,w*.2,.3*k);x.fillRect(X1+w*.22,y-.3*k,w*.2,.3*k);x.fillStyle=q.f;x.fillRect(X1-w/2,y-h*(q.stor?1:.62),w,h*(q.stor?.92:.5));if(!q.stor){x.beginPath();x.moveTo(X1-w*.46,y-h*.6);x.lineTo(X1-w*.33,y-h);x.lineTo(X1+w*.33,y-h);x.lineTo(X1+w*.46,y-h*.6);x.fill()}
- x.fillStyle=nat?'#12344b':'#dff0f7';q.stor?x.fillRect(X1-w*.4,y-h*.86,w*.8,h*(q.mod?.34:.06)):(x.beginPath(),x.moveTo(X1-w*.36,y-h*.63),x.lineTo(X1-w*.27,y-h*.93),x.lineTo(X1+w*.27,y-h*.93),x.lineTo(X1+w*.36,y-h*.63),x.fill());
- x.fillStyle=q.mod?'#fff6c4':'#ff5a4d';for(const s of[-1,1])x.fillRect(X1+s*w*.4-w*.08,y-h*(q.stor?.2:.45),w*.16,h*(q.stor?.07:.12))}
 function ansigt(X1,y,r,i,t){x.fillStyle='#1b0508';x.beginPath();x.arc(X1,y,r+2.5,0,7);x.fill();x.fillStyle='#ffd21f';x.beginPath();x.arc(X1,y,r,0,7);x.fill();x.strokeStyle='#1b0508';x.lineWidth=r*.15;x.lineCap='round';const sover=i===2,blink=sover||(t+i*1.7)%4.3<.13;x.beginPath();for(const s of[-1,1]){if(blink){x.moveTo(X1+s*r*.36-r*.14,y-r*.12);x.lineTo(X1+s*r*.36+r*.14,y-r*.12)}else{x.moveTo(X1+s*r*.36,y-r*.3);x.lineTo(X1+s*r*.36,y)}}x.moveTo(X1-r*.36,y+r*.52);x.quadraticCurveTo(X1,y+r*(sover?.5:.16),X1+r*.36,y+r*.52);x.stroke()}
 function landskab(F1){
  const ringe=R.rund.filter(q=>q.b>m-60&&q.a<m+250),kryds=lys.filter(q=>q.m+11>m+1.6&&q.m<m+zmaks),retMod=z=>Math.abs(ved(R.th,m+z)-kam.t)<.5;
@@ -89,18 +78,23 @@ function landskab(F1){
  const lige=kryds.filter(q=>q.m-m>-9&&retMod(q.m-m+6)&&!iRing(q.m+6,4)),tvaers=(a,b,f)=>{a=Math.max(1.2,a);if(b>a){x.fillStyle=f;x.fillRect(0,py(b),W,py(a)-py(b))}};
  for(const q of lige){const z=q.m-m;tvaers(z+.9,z+11.1,F1.rabat);tvaers(z+1.5,z+10.5,F1.vej)}
  for(const q of ringe){flade(paaJord(q.ude),F1.vej);flade(paaJord(q.oe),F1.bakke)}
- const h=d=>ved(R.hb,d),v0=d=>ved(R.vb,d);
+ const h=d=>ved(R.hb,d),v0=d=>ved(R.vb,d),byen=d=>type(d)===3?1:0;
  baand(d=>-2.4-v0(d),d=>h(d)+.7,F1.rabat);baand(d=>-1.83-v0(d),d=>h(d)+.1,F1.vej);
+ // Dækspor og himlens genskin på den våde asfalt, og fortovene i byen
+ for(const l of[-.78,.78,2.9,4.4])baand(d=>l-.24,d=>h(d)>l+.5?l+.24:l-.24,nat?'rgba(0,0,0,.2)':'rgba(20,22,28,.17)');baand(d=>-1.83-v0(d),d=>h(d)+.1,glans());
+ baand(d=>-2.5-v0(d)-1.9*byen(d),d=>-2.5-v0(d)+.45*byen(d),nat?'#33383c':'#a3a39c');baand(d=>h(d)+.6,d=>h(d)+.6+1.9*byen(d),nat?'#33383c':'#a3a39c');baand(d=>-2.08-v0(d),d=>-2.08-v0(d)+.15*byen(d),nat?'#565c60':'#cfcfc8');baand(d=>h(d)+.45,d=>h(d)+.45+.15*byen(d),nat?'#565c60':'#cfcfc8');
  baand(()=>-1.9,()=>-1.76,F1.streg);baand(d=>h(d)-.07,d=>h(d)+.07,F1.streg);streger(1.83,F1.streg,4.6);streger(5.48,F1.streg,8.8);
- for(const q of lige){const z=q.m-m;tvaers(z+1.5,z+10.5,F1.vej)}
+ for(const q of lige){const z=q.m-m;tvaers(z+1.5,z+10.5,F1.vej);tvaers(z+1.5,z+10.5,glans())}
  for(const q of kryds){const z=q.m-m;if(z>1.2&&z<zmaks)flade([sted(-1.76,z),sted(Math.min(1.75,h(q.m)),z),sted(Math.min(1.75,h(q.m)),z+.45),sted(-1.76,z+.45)],F1.streg)}
  // Ting langs vejen og biler, bagfra og frem
  const ting=[],naer=z=>z>1.6&&z<zmaks;
- for(let n=Math.ceil((m+3)/17);n*17<m+zmaks;n++){const d=n*17,z=d-m,ty=type(d),a=hash(n),b=hash(n+.5);
+ for(let n=Math.ceil((m-15)/17);n*17<m+zmaks;n++){const d=n*17,z=d-m,ty=type(d),a=hash(n),b=hash(n+.5);
   if(d>R.slut+40||iRing(d,16)||Math.abs(ved(R.kr,d))>.02||kryds.some(q=>d>q.m-5&&d<q.m+17)||R.sving.some(q=>Math.abs(q-d)<24))continue;
   const ve=-5.5-v0(d),ho=h(d)+4;
-  if(ty===3){ting.push([z,()=>hus(ve-3.4,z,n,F1)],[z+.1,()=>hus(ho+3.4,z,n+.3,F1)]);if(n%3===0)ting.push([z-.1,()=>lampe(-3.1,z,F1)])}
-  else{if(a>.42)ting.push([z,()=>trae(ve-a*9,z,4+b*4,F1)]);if(b>.42)ting.push([z,()=>trae(ho+b*10,z,4+a*4,F1)]);if(ty===2&&hash(n+.2)>.8||ty===1&&hash(n+.2)>.93)ting.push([z,()=>faar(ve-2-a*5,z)]);if(ty<2)ting.push([z,()=>{const q=pt(h(d)+1.1,z);if(q){x.fillStyle='#c9ccc9';x.fillRect(q.x-.06*q.k,q.y-.8*q.k,.12*q.k,.8*q.k)}}])}}
+  const fri=![0,17].some(e=>iRing(d+e,16)||kryds.some(q=>d+e>q.m-5&&d+e<q.m+17)||R.sving.some(q=>Math.abs(q-d-e)<24));
+  if(ty===3){ting.push([z+.3,()=>hus(d,-1,7.6+v0(d),n,F1)],[z+.3,()=>hus(d,1,h(d)+5.6,n+.3,F1)]);if(z>4&&n%2)ting.push([z-.1,()=>lampe(-2.5,z,F1)]);
+   if(fri)for(const[l,i]of[[e=>-4.5-v0(e),0],[e=>h(e)+2.6,.3]])ting.push([z+.1,()=>hash(n+i+.6)>.45?raekke(d+.6,12,l,.85,.25,'#9a5a48','#c9bfae',0):raekke(d+.6,12,l,1.15,.7,'#2b6344','#417f58',.22)])}
+  else{if(ty===2&&fri)for(const l of[e=>-3.9-v0(e),e=>h(e)+2.3])if(hash(n+(l(d)>0?.9:.4))>.25)ting.push([z+.1,()=>raekke(d,17.2,l,1.25,1,'#2f6a49','#4b8a61',.35)]);if(a>.42)ting.push([z,()=>trae(ve-1-a*9,z,5.5+b*5,F1,n)]);if(b>.42)ting.push([z,()=>trae(ho+1+b*10,z,5.5+a*5,F1,n+.5)]);if(ty===2&&hash(n+.2)>.8||ty===1&&hash(n+.2)>.93)ting.push([z,()=>faar(ve-2-a*5,z)]);if(ty<2&&z>2)ting.push([z,()=>{const q=pt(h(d)+1.1,z);if(q){x.fillStyle='#c9ccc9';x.fillRect(q.x-.06*q.k,q.y-.8*q.k,.12*q.k,.8*q.k)}}])}}
  for(const s of skilte)if(naer(s.m-m)&&!iRing(s.m,12))ting.push([s.m-m,()=>skilt(-5.6-v0(s.m),s.m-m,s.a,s.b,s.f)]);
  for(const q of ringe){const z0=q.a-38-m;if(naer(z0))ting.push([z0,()=>rundtavle(-3.4,z0)]);const e0=ved(R.x,q.a),e1=ved(R.y,q.a),l=Math.hypot(q.x-e0,q.y-e1),n=Math.min(6.5,l);for(let i=0;i<3;i++){const d=i?q.a+i*22:q.a;if(i&&d>q.b-8||q.r<14&&i)break;const X1=ved(R.x,d),Y1=ved(R.y,d),L=Math.hypot(q.x-X1,q.y-Y1)||1,[r2,f2]=cam(X1+(q.x-X1)/L*n,Y1+(q.y-Y1)/L*n);if(f2>2.5&&f2<200)ting.push([f2,()=>pile(r2,f2)])}
   const[r1,f1]=cam(q.x,q.y);if(f1>3&&f1<200)ting.push([f1,()=>{const k0=F/f1,X1=cx+r1*k0,y=hor+HOEJ*k0,k=k0*(q.r>25?2.2:1);x.fillStyle='#d9dcd4';x.fillRect(X1-.8*k,y-1.5*k,1.6*k,1.5*k);x.fillRect(X1-1.05*k,y-1.75*k,2.1*k,.3*k);x.fillStyle='#1b0508';if(k>14){x.font='800 '+.3*k+'px Archivo';x.textAlign='center';x.textBaseline='middle';x.fillText(tr('Pokal'),X1,y-1*k);x.fillText(tr('mangler'),X1,y-.6*k)}}])}
@@ -113,27 +107,18 @@ function landskab(F1){
 function pile(r1,f1){const k=F/f1,X1=cx+r1*k,y=hor+HOEJ*k;x.fillStyle='#1b0508';x.fillRect(X1-1.9*k,y-1.6*k,3.8*k,1.2*k);x.strokeStyle='#fff';x.lineWidth=.24*k;x.lineCap='butt';x.lineJoin='miter';x.beginPath();for(const a of[-1.1,0,1.1]){x.moveTo(X1+(a+.3)*k,y-1.45*k);x.lineTo(X1+(a-.3)*k,y-1*k);x.lineTo(X1+(a+.3)*k,y-.55*k)}x.stroke()}
 function rundtavle(X0,z){const q=pt(X0,z);if(!q||q.k<4)return;const k=q.k,y=q.y-2.7*k;x.fillStyle='#1b0508';x.fillRect(q.x-.06*k,y,.12*k,2.7*k);x.fillStyle='#1d5fa8';x.beginPath();x.arc(q.x,y,.62*k,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=.13*k;x.lineCap='butt';for(let i=0;i<3;i++){const a=i*2.094;x.beginPath();x.arc(q.x,y,.34*k,a,a+1.35);x.stroke();const b=a+1.5,c=Math.cos(b),d=Math.sin(b);x.fillStyle='#fff';x.beginPath();x.moveTo(q.x+(c*.34-d*.2)*k,y+(d*.34+c*.2)*k);x.lineTo(q.x+c*.52*k,y+d*.52*k);x.lineTo(q.x+c*.16*k,y+d*.16*k);x.fill()}}
 function tegn(t){
- const F1=FARVER(),bund=H*(plads==='b'?.62:plads==='p'?.74:.8);hor=H*(plads==='b'?.37:plads==='p'?.4:.43)+(v>1&&!rolig.matches?Math.sin(t*9)*Math.min(1,v/20)*(ude?2.5:.5):0);F=Math.min(W*.95,H*1.05);cx=W/2;if(R)kamera();
- x.fillStyle=F1.himmel;x.fillRect(0,0,W,H);
- {x.fillStyle=nat?'#15304a':'#8698a1';for(let i=0;i<9;i++){const s=H*(.045+hash(i+9)*.035),X1=((hash(i+3)*W*1.6-kam.t*F*.6-t*2)%(W*1.4)+W*1.4)%(W*1.4)-W*.2,y=hor*(.04+hash(i+20)*.4);x.beginPath();x.arc(X1,y,s,0,7);x.arc(X1+s*1.1,y-s*.35,s*1.15,0,7);x.arc(X1+s*2.3,y,s*.9,0,7);x.fill()}}
- x.fillStyle=F1.bakke;x.beginPath();x.moveTo(0,hor+2);for(let i=0;i<=W+12;i+=12){const a=i/F+kam.t;x.lineTo(i,hor-H*(.035+.028*Math.sin(a*5)+.017*Math.sin(a*11+2)))}x.lineTo(W+12,hor+2);x.fill();
- x.fillStyle=F1.graes[0];x.fillRect(0,hor,W,H-hor);x.fillStyle=F1.graes[1];
- for(let s=Math.floor(m/24)*24-24;s<m+260;s+=24){const a=Math.max(1.2,s-m),b=Math.min(260,s+12-m);if(b>a)x.fillRect(0,py(b),W,py(a)-py(b))}
+ const F1=FARVER(),bund=H*(plads==='b'?.62:plads==='p'?.74:.8);hor=H*(plads==='b'?.37:plads==='p'?.4:.43)+krop.dyk*H*.0035;F=Math.min(W*.95,H*1.05);cx=W/2;if(R)kamera();
+ affjedring(t);const sk=plads==='f'?-W*.1:plads==='p'?W*.1:0;x.save();x.translate(cx,hor);x.scale(1.04,1.04);x.rotate(-krop.kraeng*.011);x.translate(-cx,-hor);
+ himmel(t);jord(F1);x.fillStyle=nat?'rgba(0,10,8,.14)':'rgba(20,70,40,.09)';
+ for(let s=Math.floor(m/24)*24-24;s<m+120;s+=24){const a=Math.max(1.2,s-m),b=Math.min(260,s+12-m);if(b>a)x.fillRect(-60,py(b),W+120,py(a)-py(b))}
  if(R)landskab(F1);
  if(nat){const g=x.createLinearGradient(0,bund,0,hor);g.addColorStop(0,'rgba(255,240,170,.3)');g.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx-W*.42,bund);x.lineTo(cx-W*.05,hor);x.lineTo(cx+W*.05,hor);x.lineTo(cx+W*.42,bund);x.fill()}
+ x.restore();
  regn(t,bund);
- // Bilen indefra, med motorhjelmen i rødt
- if(plads==='b'){x.save();x.beginPath();rudeForan(bund);x.clip();x.translate(cx,0);x.scale(.84,1);x.translate(-cx,0)}else{
- x.fillStyle='#1b0508';x.beginPath();x.moveTo(0,0);x.lineTo(W*.035,0);x.lineTo(0,H*.5);x.fill();x.beginPath();x.moveTo(W,0);x.lineTo(W*.965,0);x.lineTo(W,H*.5);x.fill()}
- x.fillStyle='#1b0508';x.beginPath();x.moveTo(W*.02,H);x.lineTo(W*.05,bund+H*.01);x.quadraticCurveTo(W*.14,bund-H*.065,W/2,bund-H*.07);x.quadraticCurveTo(W*.86,bund-H*.065,W*.95,bund+H*.01);x.lineTo(W*.98,H);x.fill();
- x.fillStyle='#d5121e';x.beginPath();x.moveTo(W*.03,H);x.lineTo(W*.06,bund+H*.014);x.quadraticCurveTo(W*.15,bund-H*.055,W/2,bund-H*.06);x.quadraticCurveTo(W*.85,bund-H*.055,W*.94,bund+H*.014);x.lineTo(W*.97,H);x.fill();
- x.strokeStyle='#a90b15';x.lineWidth=Math.max(2,H*.006);x.beginPath();x.moveTo(W*.3,bund+H*.06);x.lineTo(W*.36,bund-H*.05);x.moveTo(W*.7,bund+H*.06);x.lineTo(W*.64,bund-H*.05);x.stroke();
- rude(t,bund);if(plads==='b'){x.restore();return inde(t,bund)}
- x.fillStyle='#1b0508';x.beginPath();x.moveTo(0,H);x.lineTo(0,bund+H*.05);x.quadraticCurveTo(W/2,bund-H*.01,W,bund+H*.05);x.lineTo(W,H);x.fill();
- if(plads==='p')inde(t,bund);else{
- const rr=Math.min(H*.2,W*.25),ry=H+rr*.28;x.save();x.translate(cx,ry);x.rotate(rat);x.lineWidth=rr*.2;x.strokeStyle='#55555c';x.beginPath();x.arc(0,0,rr,0,7);x.stroke();x.lineWidth=rr*.15;x.beginPath();for(const a of[-2.8,-.34]){x.moveTo(0,0);x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.moveTo(0,0);x.lineTo(0,rr);x.stroke();x.fillStyle='#ffd21f';x.beginPath();x.arc(0,-rr*.06,rr*.27,0,7);x.fill();x.strokeStyle='#1b0508';x.lineWidth=rr*.045;x.lineCap='round';x.beginPath();for(const s of[-1,1]){x.moveTo(s*rr*.09,-rr*.15);x.lineTo(s*rr*.09,-rr*.07)}x.moveTo(-rr*.11,rr*.08);x.quadraticCurveTo(0,-rr*.01,rr*.11,rr*.08);x.stroke();x.restore()}
- // Bakspejlet med holdet
- const sw=Math.min(W*.5,250,H*.72),sh=sw*.26,sy=8;x.fillStyle='#1b0508';x.beginPath();x.roundRect(cx-sw/2-4,sy-4,sw+8,sh+8,12);x.fill();x.save();x.beginPath();x.roundRect(cx-sw/2,sy,sw,sh,9);x.clip();x.fillStyle=nat?'#3a2a2c':'#e9eef3';x.fillRect(cx-sw/2,sy,sw,sh);for(let i=0;i<3;i++){const X1=cx+(i-1)*sw*.29,hop=rolig.matches?0:Math.sin(t*7+i*2)*Math.min(1,v/15)*(ude?3:.8);x.fillStyle='#d5121e';x.beginPath();x.roundRect(X1-sh*.42,sy+sh*.76+hop,sh*.84,sh*.5,6);x.fill();ansigt(X1,sy+sh*.5+hop,sh*.29,i,t)}x.restore();
+ // Bilen indefra, med motorhjelmen i rødt. Selve grafikken ligger i grafik.js
+ if(plads==='b'){x.save();x.beginPath();rudeForan(bund);x.clip();x.translate(cx,0);x.scale(.84,1);x.translate(-cx,0)}
+ forende(bund-krop.dyk*.6,sk);rude(t,bund);if(plads==='b'){x.restore();return inde(t,bund)}
+ pude(bund);stolper(bund,plads==='f'?1:-1);spejlet(t,cx+sk*.75);plads==='p'?inde(t,bund):foererplads(t,bund)
 }
 
 /* ---------- Regnen ---------- */

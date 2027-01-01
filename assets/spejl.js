@@ -49,12 +49,15 @@ function svarOejne(saetninger,mimik){
  saetninger.forEach((s,i)=>{const navn=mimik[Math.min(i,mimik.length-1)];tider.push(d);n.push([d-.07,navn]);const l=.55+s.length*.042;if(l>1.5)blink.push(d+l-.25);d+=Math.max(navn==='nej'?.95:1.15,l)});
  if(!igang)ojeStop=t; // manuskriptet venter, mens der bliver svaret
  svar={fra:t,slut:t+d+1.1,n,blink,vaekket};return tider}
-const oje={};let ojeT=-1,ojeFra=0,ojeStop=0;
+const oje={};let ojeT=-1,ojeFra=0,ojeStop=0,sidstTryk=0,blundEfter=null;
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>{sidstTryk=performance.now()/1000},{passive:true});
 for(const k in FJEDER)oje[k]={p:SPIL[0][1][k],v:0};
 const blink=d=>d<0||d>.34?1:d<.07?1-d/.07:d<.11?0:1-Math.pow(1-(d-.11)/.23,2); // hurtigt i, langsommere op
 function oejne(t){ // flytter alle kanaler frem til tiden t
  if(svar&&t>=svar.slut){ // tilbage til manuskriptet. Er føreren blevet vækket, sover det ikke videre
-  const q0=(ojeStop-ojeFra)%RUNDE;ojeFra=t-(q0>24?36.2:q0);svar=null}
+  const q0=(ojeStop-ojeFra)%RUNDE;ojeFra=t-(q0>24?36.2:q0);svar=null;if(q0>24&&blundEfter!==null){ojeFra=t-blundEfter;blundEfter=null}}
+ // Trykker ingen på noget, blunder føreren mellem hvert humør
+ if(!svar){const q1=((t-ojeFra)%RUNDE+RUNDE)%RUNDE;if(blundEfter!==null){if(q1>=37.3||q1<24){ojeFra=t-blundEfter;blundEfter=null}}else if(t-sidstTryk>7)for(const g of[9.6,17.1])if(q1>=g&&q1<g+.4){blundEfter=g+.5;ojeFra=t-24.2;break}}
  const ser=!!svar,q=(((ser?ojeStop:t)-ojeFra)%RUNDE+RUNDE)%RUNDE,M={},sd=ser?t-svar.fra:0;
  if(ser){Object.assign(M,NEUTRAL,{bi:.3,bo:.35});if(svar.vaekket&&sd<.55)Object.assign(M,SPIL.find(s=>s[0]===VAAGN)[1]);
   for(const[d,navn]of svar.n)if(sd>=d){Object.assign(M,NEUTRAL);for(const[s,o]of MIMIK[navn])if(sd-d>=s||rolig.matches)Object.assign(M,o)}
@@ -70,10 +73,11 @@ function oejne(t){ // flytter alle kanaler frem til tiden t
  for(const k in FJEDER){const o=oje[k],[w,z]=FJEDER[k];if(hop){o.p=M[k];o.v=0;continue}const n=Math.ceil(dt/.008)||1,h=dt/n;for(let i=0;i<n;i++){o.v+=(w*w*(M[k]-o.p)-2*z*w*o.v)*h;o.p+=o.v*h}}
  let b=1;if(!rolig.matches){for(const s of ser?svar.blink:BLINK)b=Math.min(b,blink((ser?sd:q)-s));if(ser)b=Math.min(b,blink(t-svar.slut+.45))}
  return{q,b,ser,taare:!ser&&q>TAARE[0]&&q<TAARE[2]}}
-function startOejne(){svar=null;ojeFra=performance.now()/1000;ojeT=-1}
+function startOejne(){svar=null;blundEfter=null;ojeFra=performance.now()/1000;ojeT=-1}
 function tegnOejne(t,X0,Y0,w,h){ // X0,Y0 = midten af spejlet
  const o=oejne(t),e=k=>oje[k].p,st=klem(e('st'),.8,1.25),HUD='#ffd21f',LAAG='#f0b90f',SORT='#1b0508',rx=h*.33,ry=h*.255;
  x.save();x.translate(X0+e('hx')*h*.4,Y0+e('hy')*h*.5+h*.09);x.scale(1/Math.sqrt(st),st);x.lineCap=x.lineJoin='round';
+ x.strokeStyle='rgba(150,100,0,.55)';x.lineWidth=h*.035;x.beginPath();x.moveTo(-h*.1,h*.02);x.quadraticCurveTo(-h*.17,h*.3,-h*.2,h*.62);x.moveTo(h*.1,h*.02);x.quadraticCurveTo(h*.17,h*.3,h*.2,h*.62);x.stroke(); // næseryggen
  for(const s of[-1,1]){const a=s*w*.185,lo=klem((e('lo')-e('py')*.14)*o.b,0,1.3),un=klem(e('un')+(1-o.b)*.12,-.1,.6),stor=1+Math.max(0,lo-1)*.55;
   x.save();x.translate(a,0);x.save();x.beginPath();x.ellipse(0,0,rx*(1+(stor-1)*.4),ry*stor,0,0,7);x.fillStyle='#fff';x.fill();x.clip();
   const px=e('px')*rx*.55,py=e('py')*ry*.55,pr=h*.118;x.fillStyle=SORT;x.beginPath();x.ellipse(px,py,pr*(.55+.45*e('ps')),pr*(.55+.45*e('ps')),0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(px-pr*.3,py-pr*.38,pr*.28,0,7);x.fill();

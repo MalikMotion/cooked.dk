@@ -3,39 +3,31 @@
 /* ---------- Tegningen ---------- */
 function rudeForan(b){x.moveTo(W*.17,H*.1);x.lineTo(W*.83,H*.1);x.quadraticCurveTo(W*.86,H*.1,W*.865,H*.13);x.lineTo(W*.92,b+H*.012);x.lineTo(W*.08,b+H*.012);x.lineTo(W*.135,H*.13);x.quadraticCurveTo(W*.14,H*.1,W*.17,H*.1);x.closePath()}
 let spurgt=0;
-const streg=(l,f,b)=>{x.strokeStyle=f;x.lineWidth=b;x.lineCap=x.lineJoin='round';x.beginPath();l.forEach(q=>x.lineTo(q[0],q[1]));x.stroke()};
-const arm=(a,b,c1,w)=>{streg([a,b,c1],'#1b0508',w+5);streg([a,b,c1],'#d5121e',w);x.fillStyle='#1b0508';x.beginPath();x.arc(c1[0],c1[1],w*.58+2.5,0,7);x.fill();x.fillStyle='#ffd21f';x.beginPath();x.arc(c1[0],c1[1],w*.58,0,7);x.fill()};
-const kasse=(a,b,w,h,r,f)=>{x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=f;x.fill();x.strokeStyle='#1b0508';x.lineWidth=3.5;x.stroke()};
 inde=(t,bund)=>{plads==='b'?bagsaede(t,bund):forsaede(t,bund)};
 const ryst=t=>rolig.matches?0:Math.sin(t*7)*Math.min(1,v/15)*.9;
 function forsaede(t,bund){ // rattet til højre og kun førerens arme og hænder. Tobias vil ikke have resten af chaufføren med her
  const r=Math.min(H*.17,W*.2),X1=W-Math.min(r*.95,W*.13),y=bund+H*.1,ry=ryst(t)*2,w=r*.3;
  const p=a=>{const u=Math.cos(a)*r*.5,o=Math.sin(a)*r;return[X1+u*Math.cos(.18)+o*Math.sin(.18),y-u*Math.sin(.18)+o*Math.cos(.18)]}; // et sted på ratkransen
  const d=klem(rat*.55,-.6,.6),fj=p(-.75+d),na=p(Math.PI+.12+d);
- const aerme=(a,b,e,s)=>{x.lineCap='round';x.lineJoin='round';const vej=()=>{x.beginPath();x.moveTo(...a);x.quadraticCurveTo(b[0],b[1],e[0],e[1]);x.stroke()};x.strokeStyle='#1b0508';x.lineWidth=s+6;vej();x.strokeStyle='#d5121e';x.lineWidth=s;vej()};
- const haand=(e,fra,s)=>{const g=Math.atan2(e[1]-fra[1],e[0]-fra[0]);x.save();x.translate(...e);x.rotate(g);x.fillStyle='#fff';x.strokeStyle='#1b0508';x.lineWidth=3;x.beginPath();x.roundRect(-s*1.5,-s*.66,s*.5,s*1.32,s*.14);x.fill();x.stroke(); // manchetten
-  x.fillStyle='#ffd21f';x.beginPath();x.roundRect(-s*1.05,-s*.56,s*1.35,s*1.12,s*.45);x.fill();x.stroke();x.beginPath();x.roundRect(-s*.12,-s*.62,s*.66,s*1.24,s*.28);x.fill();x.stroke();x.lineWidth=2;x.beginPath();for(const i of[-.31,0,.31]){x.moveTo(-s*.02,i*s);x.lineTo(s*.5,i*s)}x.stroke();x.restore()};
  // Den fjerne arm ligger bag rattet, den nære foran
- const f0=[W+w*2,y+r*.25+ry],f1=[W+w*.4,y-r*.1+ry],n0=[W+w*1.6,y+r*1.05+ry],n1=[X1+r*.1,y+r*.95+ry],ind=(e,b,s)=>{const q=Math.hypot(e[0]-b[0],e[1]-b[1])||1;return[e[0]-(e[0]-b[0])/q*s,e[1]-(e[1]-b[1])/q*s]};
- aerme(f0,f1,ind(fj,f1,w*1.1),w*.95);
- x.save();x.translate(X1,y);x.rotate(-.18);x.scale(.5,1);x.lineWidth=r*.2;x.strokeStyle='#55555c';x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.rotate(rat);x.lineWidth=r*.15;x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(0,0);x.lineTo(0,r);x.stroke();x.restore();
- haand(fj,f1,w*.72);aerme(n0,n1,ind(na,n1,w*1.2),w*1.15);haand(na,n1,w*.86)}
+ const f0=[W+w*2,y+r*.25+ry],f1=[W+w*.4,y-r*.1+ry],n0=[W+w*1.6,y+r*1.05+ry],n1=[X1+r*.1,y+r*.95+ry];
+ aermet(f0,f1,fj,w*.95);
+ x.save();x.translate(X1,y);x.rotate(-.18);x.scale(.5,1);x.rotate(rat);krans(r);eger(r);x.restore();
+ haand(fj,f1,w*.74,-1);aermet(n0,n1,na,w*1.2);haand(na,n1,w*.9,-1)}
 function bagsaede(t,bund){
  // Kabinen med forrude og to sideruder
  x.beginPath();x.rect(0,0,W,H);rudeForan(bund);for(const s of[0,1]){const q=a=>s?W-a*W:a*W;x.moveTo(q(0),H*.17);x.lineTo(q(.085),H*.14);x.lineTo(q(.028),bund-H*.01);x.lineTo(q(0),bund);x.closePath()}
- x.fillStyle='#2b2024';x.fill('evenodd');x.strokeStyle='#1b0508';x.lineWidth=4;x.stroke();
- x.fillStyle='#1b0508';x.beginPath();x.moveTo(W*.05,H);x.lineTo(W*.07,bund+H*.03);x.quadraticCurveTo(W/2,bund-H*.02,W*.93,bund+H*.03);x.lineTo(W*.95,H);x.fill();
- // Chaufføren sidder til højre, som i England
- const u=Math.min(W*.4,H*.5),a=W/2+Math.min(W*.24,u*.85),b=W-a,hr=u*.25,hy=H*.53+ryst(t),r=u*.34,ry=bund+H*.07;
- x.strokeStyle='#55555c';x.lineWidth=r*.2;x.beginPath();x.arc(a,ry,r,0,7);x.stroke();
- const k=(s)=>{const g=(s<0?Math.PI+.25:-.25)+rat*.5;return[a+Math.cos(g)*r,ry+Math.sin(g)*r]};
- x.fillStyle='#1b0508';x.beginPath();x.roundRect(a-u*.5-3,H*.69-3,u+6,H,u*.2);x.fill();x.fillStyle='#d5121e';x.beginPath();x.roundRect(a-u*.5,H*.69,u,H,u*.2);x.fill();
- for(const s of[-1,1])arm([a+s*u*.42,H*.76],[a+s*u*.5,H*.7],k(s),u*.13);
- x.fillStyle='#1b0508';x.beginPath();x.arc(a,hy,hr+3,0,7);x.fill();x.fillStyle='#ffd21f';for(const s of[-1,1]){x.beginPath();x.arc(a+s*hr,hy+hr*.12,hr*.2,0,7);x.fill();x.strokeStyle='#1b0508';x.lineWidth=2.5;x.stroke()}x.beginPath();x.arc(a,hy,hr,0,7);x.fill();
- x.fillStyle='#1b0508';x.beginPath();x.arc(a,hy,hr+2,Math.PI-.12,.12);x.quadraticCurveTo(a,hy+hr*.3,a-hr,hy);x.fill();x.strokeStyle='#ffd21f';x.lineWidth=hr*.09;x.beginPath();x.arc(a,hy+hr*.02,hr*.32,Math.PI,0);x.stroke(); // kasketten bagfra
- for(const q of[b,a]){const ty=H*.69;streg([[q-u*.1,ty],[q-u*.1,ty-H*.05]],'#1b0508',6);streg([[q+u*.1,ty],[q+u*.1,ty-H*.05]],'#1b0508',6);kasse(q-u*.23,H*.585,u*.46,H*.085,u*.07,'#6b6b74');kasse(q-u*.4,ty,u*.8,H*.5,u*.12,'#55555c');kasse(q-u*.27,ty+H*.1,u*.54,H*.3,u*.05,'#6b6b74')}
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,nat?'#1f161a':'#4a3d43');g.addColorStop(.16,nat?'#251b20':'#3b2f34');g.addColorStop(1,'#150a0d');x.fillStyle=g;x.fill('evenodd');x.strokeStyle='#1b0508';x.lineWidth=4;x.stroke();
+ x.save();x.beginPath();x.moveTo(W*.05,H);x.lineTo(W*.07,bund+H*.03);x.quadraticCurveTo(W/2,bund-H*.02,W*.93,bund+H*.03);x.lineTo(W*.95,H);x.clip();pude(bund-H*.02);x.restore();
+ // Dørene med håndtag og armlæn
+ for(const s of[-1,1]){const q=a=>s<0?a*W:W-a*W;x.fillStyle=nat?'#1b1216':'#33282d';x.beginPath();x.moveTo(q(0),bund+H*.03);x.lineTo(q(.06),bund+H*.035);x.lineTo(q(.075),H);x.lineTo(q(0),H);x.fill();x.fillStyle=nat?'#2a1f24':'#4c3f45';x.beginPath();x.moveTo(q(0),H*.8);x.lineTo(q(.07),H*.77);x.lineTo(q(.075),H*.81);x.lineTo(q(0),H*.86);x.fill()}
+ // Chaufføren sidder til højre, som i England. Det meste af kroppen er skjult bag sædet
+ const u=Math.min(W*.385,H*.54),a=W/2+Math.min(W*.23,u*.72),b=W-a,y0=H*.7;
+ konsol(bund,u);chauffoer(a,u,y0,t);saede(b,u,y0,true);saede(a,u,y0);
  // Bakspejlet med chaufførens øjne (spejl.js)
- const sw=Math.min(W*.54,270,H*.62),sh=sw*.3,sy=Math.max(6,H*.045),cy=sy+sh*.52;kasse(cx-sw/2-3,sy-3,sw+6,sh+6,11,'#1b0508');x.save();x.beginPath();x.roundRect(cx-sw/2,sy,sw,sh,9);x.clip();x.fillStyle='#ffd21f';x.fillRect(cx-sw/2,sy,sw,sh);
+ const sw=Math.min(W*.54,270,H*.62),sh=sw*.3,sy=Math.max(6,H*.045),cy=sy+sh*.52;x.fillStyle='#17171a';x.beginPath();x.moveTo(cx-9,-9);x.lineTo(cx+9,-9);x.lineTo(cx+14,sy);x.lineTo(cx-14,sy);x.fill();
+ x.fillStyle=metal(cy,sh*.6,'#4a3f44','#1b0f13');x.beginPath();x.roundRect(cx-sw/2-6,sy-6,sw+12,sh+12,sh*.27);x.fill();x.strokeStyle='#1b0508';x.lineWidth=2.5;x.stroke();x.save();x.beginPath();x.roundRect(cx-sw/2,sy,sw,sh,sh*.2);x.clip();
+ const hg=x.createLinearGradient(cx-sw/2,0,cx+sw/2,0);hg.addColorStop(0,'#e0a90a');hg.addColorStop(.2,'#ffd21f');hg.addColorStop(.8,'#ffd21f');hg.addColorStop(1,'#e0a90a');x.fillStyle=hg;x.fillRect(cx-sw/2,sy,sw,sh);
  tegnOejne(t,cx,cy,sw,sh);x.restore()}
 /* ---------- Bagsædet: det eneste, man kan, er at spørge ---------- */
 const SPORG=[
