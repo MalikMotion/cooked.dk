@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Kør turen selv | Survival Watch</title>
-<script src="../assets/sprog.js?v=34"></script>
+<script src="../assets/sprog.js?v=35"></script>
 <meta name="description" content="Kør fra Old Trafford til næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
 <meta property="og:title" content="Kør turen selv">
 <meta property="og:description" content="Næste stop er næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
@@ -39,11 +39,13 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .vejen{position:relative;height:6px;margin:0 18px 14px;border-radius:3px;background:#275b3c}
 .vejen i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--yellow)}
 .rumknap,.radioknap{position:absolute;bottom:10px;height:calc(26% - 42px);min-height:44px;border:0;border-radius:8px;background:#55555c;color:#fff;font-weight:800;font-size:clamp(15px,1.8vw,18px);line-height:1;box-shadow:inset 0 0 0 2px #77777f;-webkit-tap-highlight-color:transparent}
-.rumknap{left:max(10px,3%);width:40%;padding:8px 4px 0}.radioknap{left:46%;width:30%;padding:7px;background:#1a1a1d;box-shadow:inset 0 0 0 2px #3c3c42,inset 0 4px 0 #4a4a51;display:grid;place-items:center}
+.rumknap{left:max(10px,3%);width:40%;padding:8px 4px 0}.radioknap{left:46%;width:27%;padding:7px;background:#1a1a1d;box-shadow:inset 0 0 0 2px #3c3c42,inset 0 4px 0 #4a4a51;display:grid;place-items:center}
 .radioknap canvas{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:4px;background:#0b2413}
 .rumknap[aria-expanded=true],.radioknap[aria-expanded=true]{visibility:hidden}
-.ramme:not([data-plads=p]) :is(.rumknap,.radioknap),.ramme:not([data-plads=f]) .greb,.ramme:not([data-plads=b]) .sporg{display:none}
+.ramme:not([data-plads=p]) :is(.rumknap,.radioknap),.ramme:not([data-plads=f]) :is(.greb,.tlf),.ramme:not([data-plads=b]) .sporg{display:none}
 .rumknap::before{content:"";position:absolute;left:50%;top:5px;width:34px;height:5px;margin-left:-17px;border-radius:3px;background:var(--yellow)}
+.tlf{position:absolute;left:8px;bottom:8px;height:clamp(140px,42%,230px);aspect-ratio:.66;padding:4px;border:0;border-radius:13px;background:#0d0d0f;box-shadow:0 0 0 2px #77777f,0 0 0 4px var(--ink);-webkit-tap-highlight-color:transparent}
+.tlf.stor{height:clamp(min(190px,100% - 16px),100% - 70px,430px);aspect-ratio:.72;padding:6px;border-radius:20px}.tlf canvas{position:static;border-radius:10px;touch-action:manipulation}.tlf.stor canvas{border-radius:15px}
 .sluk{position:absolute;left:10px;top:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 3px var(--ink)}.sluk[hidden]{display:none}
 .saeder{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 10px 0;padding:4px;border-radius:12px;background:var(--ink)}
 .saeder button{height:40px;min-width:0;border:0;border-radius:9px;background:none;color:#fff;font-weight:800;font-size:16px}.saeder [aria-pressed=true]{background:var(--yellow);color:var(--ink)}
@@ -70,7 +72,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .laage::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:9px;margin-left:-32px;border-radius:6px 6px 0 0;background:var(--yellow)}
 .laage p{flex:1;margin:0;font-size:17px;font-weight:650;line-height:1.25}.laage p b{font-weight:900;color:var(--yellow)}
 .laage button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
-.ramme:has(.kort:not([hidden])) :is(.rum,.rumknap,.radio,.radioknap,.sluk){display:none}
+.ramme:has(.kort:not([hidden])) :is(.rum,.rumknap,.radio,.radioknap,.sluk,.tlf){display:none}
 .kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(18px,3.4vw,28px);z-index:2}
 .kort h1,.kort h2{font-size:clamp(28px,5vw,42px)}
 .kort p{margin-top:10px;font-size:17px;line-height:1.4}
@@ -98,6 +100,7 @@ footer{padding-block:28px}
  <div class="ramme" id="ramme" data-plads="f">
   <div class="bane" id="bane">
    <canvas id="c" tabindex="0" role="img" aria-label="Udsigten fra førersædet. Styr med piletasterne eller knapperne."></canvas>
+   <button class="tlf" id="tlf" aria-expanded="false" aria-label="Telefon med kort. Lavt batteri. Tryk for at gøre kortet større eller mindre."><canvas id="gps" aria-hidden="true"></canvas></button>
    <div class="tale" id="tale" role="status"></div>
    <button class="rumknap" id="rumKnap" aria-expanded="false" aria-controls="rum">Handskerum</button>
    <button class="radioknap" id="radioKnap" aria-expanded="false" aria-controls="radio" aria-label="Radio"><canvas id="mini" aria-hidden="true"></canvas></button>
@@ -123,7 +126,8 @@ footer{padding-block:28px}
 <script src="../assets/koer.js?v=7"></script>
 <script src="../assets/handskerum.js?v=5"></script>
 <script src="../assets/radioskaerm.js?v=2"></script>
-<script src="../assets/pladser.js?v=3"></script>
+<script src="../assets/pladser.js?v=4"></script>
+<script src="../assets/gps.js?v=1"></script>
 <script src="../assets/menu.js?v=10" defer></script>
 </body>
 </html>

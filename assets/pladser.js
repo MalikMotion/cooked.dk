@@ -8,9 +8,18 @@ const arm=(a,b,c1,w)=>{streg([a,b,c1],'#1b0508',w+5);streg([a,b,c1],'#d5121e',w)
 const kasse=(a,b,w,h,r,f)=>{x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=f;x.fill();x.strokeStyle='#1b0508';x.lineWidth=3.5;x.stroke()};
 inde=(t,bund)=>{plads==='b'?bagsaede(t,bund):forsaede(t,bund)};
 const ryst=t=>rolig.matches?0:Math.sin(t*7)*Math.min(1,v/15)*.9;
-function forsaede(t,bund){ // kun rattet til højre. Tobias ville ikke have chaufføren med her
- const r=Math.min(H*.17,W*.2),X1=W-Math.min(r*.95,W*.1),y=bund+H*.1;
- x.save();x.translate(X1,y);x.rotate(-.18);x.scale(.5,1);x.lineWidth=r*.2;x.strokeStyle='#55555c';x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.rotate(rat);x.lineWidth=r*.15;x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(0,0);x.lineTo(0,r);x.stroke();x.restore()}
+function forsaede(t,bund){ // rattet til højre og kun førerens arme og hænder. Tobias vil ikke have resten af chaufføren med her
+ const r=Math.min(H*.17,W*.2),X1=W-Math.min(r*.95,W*.13),y=bund+H*.1,ry=ryst(t)*2,w=r*.3;
+ const p=a=>{const u=Math.cos(a)*r*.5,o=Math.sin(a)*r;return[X1+u*Math.cos(.18)+o*Math.sin(.18),y-u*Math.sin(.18)+o*Math.cos(.18)]}; // et sted på ratkransen
+ const d=klem(rat*.55,-.6,.6),fj=p(-.75+d),na=p(Math.PI+.12+d);
+ const aerme=(a,b,e,s)=>{x.lineCap='round';x.lineJoin='round';const vej=()=>{x.beginPath();x.moveTo(...a);x.quadraticCurveTo(b[0],b[1],e[0],e[1]);x.stroke()};x.strokeStyle='#1b0508';x.lineWidth=s+6;vej();x.strokeStyle='#d5121e';x.lineWidth=s;vej()};
+ const haand=(e,fra,s)=>{const g=Math.atan2(e[1]-fra[1],e[0]-fra[0]);x.save();x.translate(...e);x.rotate(g);x.fillStyle='#fff';x.strokeStyle='#1b0508';x.lineWidth=3;x.beginPath();x.roundRect(-s*1.5,-s*.66,s*.5,s*1.32,s*.14);x.fill();x.stroke(); // manchetten
+  x.fillStyle='#ffd21f';x.beginPath();x.roundRect(-s*1.05,-s*.56,s*1.35,s*1.12,s*.45);x.fill();x.stroke();x.beginPath();x.roundRect(-s*.12,-s*.62,s*.66,s*1.24,s*.28);x.fill();x.stroke();x.lineWidth=2;x.beginPath();for(const i of[-.31,0,.31]){x.moveTo(-s*.02,i*s);x.lineTo(s*.5,i*s)}x.stroke();x.restore()};
+ // Den fjerne arm ligger bag rattet, den nære foran
+ const f0=[W+w*2,y+r*.25+ry],f1=[W+w*.4,y-r*.1+ry],n0=[W+w*1.6,y+r*1.05+ry],n1=[X1+r*.1,y+r*.95+ry],ind=(e,b,s)=>{const q=Math.hypot(e[0]-b[0],e[1]-b[1])||1;return[e[0]-(e[0]-b[0])/q*s,e[1]-(e[1]-b[1])/q*s]};
+ aerme(f0,f1,ind(fj,f1,w*1.1),w*.95);
+ x.save();x.translate(X1,y);x.rotate(-.18);x.scale(.5,1);x.lineWidth=r*.2;x.strokeStyle='#55555c';x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.rotate(rat);x.lineWidth=r*.15;x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(0,0);x.lineTo(0,r);x.stroke();x.restore();
+ haand(fj,f1,w*.72);aerme(n0,n1,ind(na,n1,w*1.2),w*1.15);haand(na,n1,w*.86)}
 function bagsaede(t,bund){
  // Kabinen med forrude og to sideruder
  x.beginPath();x.rect(0,0,W,H);rudeForan(bund);for(const s of[0,1]){const q=a=>s?W-a*W:a*W;x.moveTo(q(0),H*.17);x.lineTo(q(.085),H*.14);x.lineTo(q(.028),bund-H*.01);x.lineTo(q(0),bund);x.closePath()}
@@ -27,7 +36,20 @@ function bagsaede(t,bund){
  for(const q of[b,a]){const ty=H*.69;streg([[q-u*.1,ty],[q-u*.1,ty-H*.05]],'#1b0508',6);streg([[q+u*.1,ty],[q+u*.1,ty-H*.05]],'#1b0508',6);kasse(q-u*.23,H*.585,u*.46,H*.085,u*.07,'#6b6b74');kasse(q-u*.4,ty,u*.8,H*.5,u*.12,'#55555c');kasse(q-u*.27,ty+H*.1,u*.54,H*.3,u*.05,'#6b6b74')}
  // Bakspejlet med chaufførens øjne
  const sw=Math.min(W*.44,230,H*.6),sh=sw*.27,sy=Math.max(6,H*.045),cy=sy+sh*.52;kasse(cx-sw/2-3,sy-3,sw+6,sh+6,11,'#1b0508');x.save();x.beginPath();x.roundRect(cx-sw/2,sy,sw,sh,9);x.clip();x.fillStyle='#ffd21f';x.fillRect(cx-sw/2,sy,sw,sh);
- const sur=Math.min(1,spurgt/8),ser=performance.now()<svarTid;for(const s of[-1,1]){const ex=cx+s*sw*.18;x.fillStyle='#fff';x.beginPath();x.ellipse(ex,cy+sh*.08,sh*.3,sh*(t%3.7<.13?.04:.25-.07*sur),0,0,7);x.fill();x.strokeStyle='#1b0508';x.lineWidth=2.5;x.stroke();if(t%3.7>=.13){x.fillStyle='#1b0508';x.beginPath();x.arc(ex+(ser?0:sh*.1),cy+sh*(ser?.1:-.01),sh*.11,0,7);x.fill()}streg([[ex-s*sh*.34,cy-sh*(.3-.14*sur)],[ex+s*sh*.34,cy-sh*(.3+.06*sur)]],'#1b0508',sh*.1)}x.restore()}
+ const h=humoer(t),ser=performance.now()<svarTid,sover=ser?0:h.luk,sur=Math.min(1,h.sur+spurgt/12),blink=!h.vaagner&&t%3.7<.13;
+ for(const s of[-1,1]){const ex=cx+s*sw*.18,ey=cy+sh*.08,aaben=blink?.04:Math.max(.035,(h.vaagner?.33:.25-.07*sur)*(1-sover));
+  if(aaben<.06)streg([[ex-sh*.28,ey-sh*.02],[ex,ey+sh*.06],[ex+sh*.28,ey-sh*.02]],'#1b0508',sh*.07);
+  else{x.fillStyle='#fff';x.beginPath();x.ellipse(ex,ey,sh*.3,sh*aaben,0,0,7);x.fill();x.strokeStyle='#1b0508';x.lineWidth=2.5;x.stroke();x.save();x.clip();x.fillStyle='#1b0508';x.beginPath();x.arc(ex+(ser||h.vaagner?0:sh*.1),cy+sh*(ser?.1:-.01+.16*sover),sh*(h.vaagner?.08:.11),0,7);x.fill();x.restore()}
+  const op=h.vaagner?sh*.1:0,ned=h.graed*.2; // brynene: skrå indad, når chaufføren er sur, og skrå udad ved gråd
+  streg([[ex-s*sh*.34,cy-sh*(.3-.14*sur+ned)-op],[ex+s*sh*.34,cy-sh*(.3+.06*sur-ned)-op]],'#1b0508',sh*.1)}
+ if(h.taare>=0){const q=h.taare,d=sh*.1*Math.min(1,q*4),X2=cx+sw*.18+sh*.12,Y2=cy+sh*(.3+.27*Math.max(0,q-.25)/.75);x.fillStyle='#5fc3f5';x.strokeStyle='#1b0508';x.lineWidth=2;x.beginPath();x.moveTo(X2,Y2-d*1.9);x.quadraticCurveTo(X2+d*1.3,Y2-d*.2,X2+d*.9,Y2+d*.35);x.arc(X2,Y2+d*.2,d*.92,.1,Math.PI-.1);x.quadraticCurveTo(X2-d*1.3,Y2-d*.2,X2,Y2-d*1.9);x.fill();x.stroke()}
+ x.restore()}
+// Chaufføren er sur, fælder en tåre, er normal, falder i søvn og vågner brat. Runden begynder forfra efter 40 sekunder
+let humoerFra=0;
+function humoer(t){const q=(t-humoerFra)%40,bl=(a,b)=>klem((q-a)/(b-a),0,1),o={sur:1-bl(10,11),graed:bl(10,11)-bl(17,18),taare:-1,luk:0,vaagner:false};
+ if(q>11.5&&q<16.5)o.taare=rolig.matches?.6:(q-11.5)/5;
+ if(q>27&&q<32.6)o.luk=q<30.5?klem((q-27)/3.2+(rolig.matches?0:Math.sin(q*3.5)*.12),0,1):1; // øjnene glider i
+ if(q>=32.6&&q<34.4)o.vaagner=true;return o}
 /* ---------- Bagsædet: det eneste, man kan, er at spørge ---------- */
 const SPORG=[
  ['Er vi der snart?',tr(['Nej.','Nej. Du spurgte lige.','Nej. Der er {km} endnu.','Snart. Det siger vi også om mesterskabet.','Hvis du spørger igen, vender vi om.','Vi er tættere på nu. Det er mere, end holdet kan sige.','Nej. Prøv at tælle røde trøjer. Dem er der nok af.','Spørg igen i maj.'])],
@@ -43,7 +65,7 @@ const SPORG=[
   sig(s,5);svarTid=performance.now()+5000;if(!rolig.matches)$('tale').animate([{transform:'translateX(-50%) scale(.85)'},{transform:'translateX(-50%) scale(1)'}],{duration:220,easing:'cubic-bezier(.3,1.5,.5,1)'})};bk.append(b)})}
 /* ---------- Skift plads ---------- */
 const NAVNE={f:'Udsigten fra førersædet. Styr med piletasterne eller knapperne.',p:'Udsigten fra forsædet. Chaufføren kører.',b:'Udsigten fra bagsædet. Chaufføren kører.'};
-function saetPlads(p){if(p===plads)return;lukRum();lukRadio();plads=p;taster.v=taster.h=false;$('ramme').dataset.plads=p;$('tale').classList.remove('vis');for(const b of $('saeder').children)b.setAttribute('aria-pressed',b.dataset.p===p);c.setAttribute('aria-label',tr(NAVNE[p]));maal();tegn(performance.now()/1000);if(!rolig.matches)c.animate([{opacity:0,transform:`scale(${p==='b'?1.12:.94})`},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});chip()}
+function saetPlads(p){if(p===plads)return;lukRum();lukRadio();plads=p;humoerFra=performance.now()/1000;taster.v=taster.h=false;$('ramme').dataset.plads=p;$('tale').classList.remove('vis');for(const b of $('saeder').children)b.setAttribute('aria-pressed',b.dataset.p===p);c.setAttribute('aria-label',tr(NAVNE[p]));maal();tegn(performance.now()/1000);if(!rolig.matches)c.animate([{opacity:0,transform:`scale(${p==='b'?1.12:.94})`},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});chip()}
 for(const b of $('saeder').children)b.onclick=()=>saetPlads(b.dataset.p);
 /* ---------- Radioen ---------- */
 const KANALER=[['87.6','Nedtur FM','Sørgemarch','Chopin. Spilles ved hvert mål imod.','soergemarch'],['91.3','Regn FM','Måneskinssonaten','Beethoven. Til aftenkampe, der trækker ud.','maaneskin'],['95.8','Radio Frit Fald','Præludium i e-mol','Chopin. Akkorderne falder hele vejen. Ligesom os.','praeludium'],['99.9','Radio Dengang','Skuld gammel venskab','Til minde om de gode gamle dage.','nytaar'],['103.8','Bænk FM','Bænkebluesen','Skrevet på bænken. Fremført fra bænken.','baenk']];

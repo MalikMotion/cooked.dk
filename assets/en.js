@@ -1127,4 +1127,5 @@ const EN={
 "Bænkebluesen":"The Bench Blues",
 "Skrevet på bænken. Fremført fra bænken.":"Written on the bench. Performed from the bench.",
 "Det var spørgsmål nummer {n}. Jeg tæller.":"That was question number {n}. I'm counting.",
-"Radioen kunne ikke spille. Prøv igen.":"The radio couldn't play. Try again."};
+"Radioen kunne ikke spille. Prøv igen.":"The radio couldn't play. Try again.Telefon med kort. Lavt batteri. Tryk for at gøre kortet større eller mindre.|Phone with a map. Low battery. Tap to make the map larger or smaller.",
+"Ud nu":"Exit now"};
