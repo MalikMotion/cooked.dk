@@ -5,14 +5,14 @@
 (()=>{
 // To linjer i den store overskrift
 const TITLER={foer:['Match day.','Stay calm.'],lige:['Too late','to hide.'],under:["Don't",'look now.'],pause:['Half time.','Breathe.'],venter:['Is it','over yet?'],
- sejr:['They won.','Sorry.'],uafgjort:['One point.','Hooray.'],nederlag:['Exactly','as planned.']};
+ sejr:['They','won.'],uafgjort:['One point.','Hooray.'],nederlag:['Exactly','as expected.']};
 // Overskriften ved nedtællingen
-const RUBRIK=tr({foer:'Kampdag. Nedtur om',lige:'Sidste chance for at flygte',under:'Det sker lige nu.',pause:'Der er nok pause nu.',venter:'Vi venter på dommen.'});
+const RUBRIK=tr({foer:'Kampdag.',lige:'Sidste chance for at flygte',under:'Det sker lige nu.',pause:'Der er nok pause nu.',venter:'Vi venter på dommen.'});
 // Kommentarer. Der kommer en ny hvert 12. sekund
 const KOMMENTARER=tr({
- foer:['Din United-ven har allerede trøjen på.','I dag er dagen. Det var den også sidst.','United har ikke lukket et eneste mål ind i dag. Endnu.','Lige nu er alt muligt. Det går over.','{m} har set tabellen. De glæder sig.','Skriv "held og lykke" til din United-ven. Det irriterer mest.'],
+ foer:['Din United-ven har allerede trøjen på.','I dag er dagen. Det var den også sidst.','United har ikke lukket et eneste mål ind i dag. Endnu.','Lige nu er alt muligt.','{m} har set tabellen. De glæder sig.','Husk at skrive "held og lykke" til din United-ven.'],
  lige:['Holdet varmer op. Håbet gør også.','Der er stadig tid til en gåtur. En lang en.','Find tæppet frem. Det skal bruges til at gemme sig under.','{m} er klar. Det er mere, end man kan sige om os andre.','Nogen siger "i dag vender det". Lad dem.'],
- under:['Din United-ven går rundt i stuen lige nu.','Der bliver råbt ad et fjernsyn et sted i Danmark.','Nogen har lige sagt: "Vi er faktisk godt med."','Træneren peger på noget. Ingen ved hvad.','Et indkast. Stemningen stiger.','En ekspert siger, at de skal ville det mere.','Bolden er rund. Det er ikke altid nok.','Der er stadig tid. Det er det, der er problemet.','Hold øje med din United-vens puls.','Skriv ikke til din United-ven nu. Vent til bagefter.'],
+ under:['Din United-ven går rundt i stuen lige nu.','Der bliver råbt ad et fjernsyn et sted i Danmark.','Nogen har lige sagt: "Vi er faktisk godt med."','Der er en plan. Det må der være.','Et indkast. Stemningen stiger.','En ekspert siger, at de skal ville det mere.','Bolden er rund. Det er ikke altid nok.','Der er stadig tid. Det er det, der er problemet.','Hold øje med din United-vens puls.','Skriv ikke til din United-ven nu. Vent til bagefter.'],
  pause:['Sæt vand over. Det hjælper ikke, men det er noget at lave.','Træneren leder efter de rigtige ord. Det kan tage hele pausen.','Femten minutter uden modgang. Nyd dem.','Eksperterne tegner pile på en skærm. Ingen af dem peger opad.'],
  venter:['Resultatet er på vej. Øv ansigtet imens.','Vi tæller efter en ekstra gang.','Din United-ven svarer ikke. Det kan betyde alt.','Resultatet kommer her, så snart vi har det.']
 });
@@ -89,7 +89,7 @@ window.kampdag=(k,s,nu)=>{
  if(spiller)skrivSeddel(SEDLER[Math.floor(nu/(6*MIN))%SEDLER.length]);
  if(!fase){if(sidst){sidst='';$('naar').classList.remove('stor');$('dom').hidden=!s;hentStilling()}return null}
  const faerdig=!RUBRIK[fase],hold=kamp.hjemme?['Man. United',kamp.modstander]:[kamp.modstander,'Man. United'],start=Date.parse(kamp.start);
- saet('t1',TITLER[fase][0]);saet('t2',TITLER[fase][1]);
+ saet('t1',TITLER[fase][0]);saet('t2',TITLER[fase][1]);$('t1').parentNode.classList.remove('lang');
  const maal=kamp.hjemme?[kamp.for,kamp.imod]:[kamp.imod,kamp.for];
  saet('under',faerdig?hold[0]+' '+maal.join('-')+' '+hold[1]:hold.join(' – ')+(ENGELSK?', ':', kl.\u00a0')+kl(start));
  const ord=[tr(proeve?'Prøvevisning':'Kampdag'),$('under').textContent,tr(faerdig?'Slut':'Træk vejret'),tr('Hold afstand til United-fans')];

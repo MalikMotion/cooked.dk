@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#d5121e">
 <meta name="description" content="Manchester United Survival Watch. En kærlig, men nådesløs service til United-fans og deres venner.">
 <title>Manchester United Survival Watch</title>
-<script src="assets/sprog.js?v=39"></script>
+<script src="assets/sprog.js?v=40"></script>
 <script>
 // Starten i toppen vises, når man kommer udefra eller genindlæser, ikke når man går rundt på siden
 (()=>{let t=performance.getEntriesByType('navigation')[0]?.type,indefra=false;try{indefra=new URL(document.referrer).host===location.host}catch(e){}
@@ -60,6 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero .copy{position:relative;z-index:2;padding-block:28px 40px}
 .hero h1{font-size:clamp(46px,min(7.9vw,calc((100vw - 2*var(--gut))/11.9)),96px)}
 .hero h1 span{display:inline-block}
+.hero h1.lang{font-size:clamp(46px,6.4vw,84px)}.hero h1.lang span{display:block}@media(min-width:821px){.hero:has(.lang) .wash{min-height:clamp(300px,25.5vw,500px)}}
 .sub{margin-top:20px}
 .note{max-width:none;margin-top:8px}
 .hero .btn{margin-top:22px}
@@ -238,6 +239,7 @@ dialog .ft-nr{font-size:16px;font-weight:750}#ftI h4{font-size:clamp(23px,5vw,30
  .hero{min-height:0}
  .hero h1{font-size:clamp(40px,14vw,100px)}
  .hero h1 span{display:block}
+ .hero h1.lang{font-size:min(8.75vw,66px);text-wrap:balance}.hero h1.lang span{display:inline;white-space:normal}
  .wash{flex:none;height:min(76vw,420px);min-height:0}
  .note,.friend{max-width:21em;margin-inline:auto;text-wrap:balance}
  .kamp .in{grid-template-columns:1fr}
@@ -265,11 +267,11 @@ dialog .ft-nr{font-size:16px;font-weight:750}#ftI h4{font-size:clamp(23px,5vw,30
 <g class="sw" style="transform-origin:130px 30px;--d:-.7s"><path fill="#d5121e" d="M80 28H180V330H80Z"/><path fill="#fff" d="M80 80H180V124H80ZM80 172H180V216H80ZM80 264H180V308H80Z"/></g><rect x="122" y="10" width="16" height="50" rx="5" fill="#ffd21f"/>
 <g class="sw" style="transform-origin:1570px 30px;--d:-1s"><path fill="#ffd21f" d="M1500 28H1640V230H1500Z"/><path d="M1546 104V116M1594 104V116M1544 168Q1570 144 1596 168" fill="none" stroke="#1b0508" stroke-width="11" stroke-linecap="round"/></g><rect x="1508" y="10" width="16" height="50" rx="5" fill="#ffd21f"/><rect x="1616" y="10" width="16" height="50" rx="5" fill="#ffd21f"/>
 </svg></div>
- <div class="in copy"><h1><span id="t1">A season</span> <span id="t2">to forget.</span></h1><p class="sub" id="under">17 games. 21 to survive.</p><p class="note">En kærlig service til United-fans. Og en ganske særlig fornøjelse for alle andre.</p><button class="btn" onclick="shareSite()">Del med en ven</button><p class="friend">Lad din United-ven få et kærligt spark i nakken.</p></div>
+ <div class="in copy"><h1 class="lang"><span id="t1">Championship eller</span> <span id="t2">Champions League?</span></h1><p class="sub" id="under">17 kampe. 21 til overlevelse.</p><p class="note">En kærlig service til United-fans. Og en ganske særlig fornøjelse for alle andre.</p><button class="btn" onclick="shareSite()">Del med en ven</button><p class="friend">Lad din United-ven få et kærligt spark i nakken.</p></div>
 </header>
 <main>
 <section class="kamp" id="kamp" aria-labelledby="kampT" hidden><div class="in">
- <div><h2 id="kampT">Næste nedtur om</h2>
+ <div><h2 id="kampT">Kampen for Premier League</h2>
   <div class="ned" id="ned" role="timer" aria-labelledby="kampT">
    <div><b id="nD">00</b><span id="nDt">dage</span></div><div><b id="nT">00</b><span id="nTt">timer</span></div><div><b id="nM">00</b><span>min.</span></div><div><b id="nS">00</b><span>sek.</span></div>
   </div>
@@ -304,7 +306,7 @@ dialog .ft-nr{font-size:16px;font-weight:750}#ftI h4{font-size:clamp(23px,5vw,30
 </div></section>
 
 <section class="deep" id="stilling"><div class="in band track">
- <div><h2 id="stregen">Kun 1 point over stregen.</h2><p id="tx">Manchester United er i overlevelseskamp. Træk vejret. Hvis det stadig er muligt.</p><a class="btn" href="#numbers">Se de få tal, der betyder noget</a></div>
+ <div><h2 id="stregen">Kun 1 point over stregen.</h2><p id="tx">Manchester United er i overlevelseskamp. Træk vejret dybt ind.</p><a class="btn" href="#numbers">Se de få tal, der betyder noget</a></div>
  <div>
   <ol class="liga" id="liga" aria-label="Premier League-tabellen">
    <li class="row"><span>1</span><span>Arsenal</span><b>38</b></li>
@@ -346,7 +348,7 @@ dialog .ft-nr{font-size:16px;font-weight:750}#ftI h4{font-size:clamp(23px,5vw,30
   <div class="day"><b id="leagueDays">–</b><span>dage siden seneste engelske mesterskab<br>(22. april 2013)</span></div>
   <div class="day"><b id="trophyDays">–</b><span>dage siden seneste store trofæ<br>(25. maj 2024)</span></div>
  </div>
- <div class="okay" id="slut"><h2 id="ok">It's going to be okay.</h2><p id="okS">Probably. Maybe. Let's see.</p></div>
+ <div class="okay" id="slut"><h2 id="ok">Det hele skal nok gå.</h2><p id="okS">Det tror vi. Måske. Lad os se.</p></div>
 </div></section>
 
 <section class="stoet" id="stoet" aria-labelledby="stoetT"><div class="in band">
@@ -361,11 +363,11 @@ dialog .ft-nr{font-size:16px;font-weight:750}#ftI h4{font-size:clamp(23px,5vw,30
 </dialog>
 <div class="toast" id="toast" role="status" popover="manual"></div>
 <script>sprogSide()</script>
-<script src="assets/kampdag.js?v=5"></script>
-<script src="assets/rutekort.js?v=5"></script>
-<script src="assets/fornaegtelse.js?v=1"></script>
+<script src="assets/kampdag.js?v=6"></script>
+<script src="assets/rutekort.js?v=6"></script>
+<script src="assets/fornaegtelse.js?v=2"></script>
 <script>
-const tips=tr(["Lad være med at læse tabellen før morgenkaffen.","Husk: Det er kun 90 minutter. Plus tillægstid. Og hele ugen bagefter.","Prøv at sige 'vi er i en genopbygningsfase' med overbevisning.","Undgå fodboldsnak på arbejdet. Især med Liverpool-fans.","Se kampene med en ven, der holder med et andet hold. Så har I i det mindste noget til fælles."]);
+const tips=tr(["Slå notifikationer fra. Dem alle.","Se højdepunkter fra 1999. Hver uge.","Planlæg noget andet til, når United skal spille. Alt gælder.","Hav gode emner klar, når nogen vil snakke fodbold.","Snak om Luke Littler. Du er nemlig gået all in på dart."]);
 const $=id=>document.getElementById(id);
 tegnBar(14);
 const shareBtn=(id,label)=>'<button class="btn alt" onclick="shareText($(\''+id+'\').innerText)">'+label+'</button>';
@@ -374,10 +376,10 @@ function openModal(type){
  if(type==='denial'){title.textContent='Fornægtelses\u00adtesten';fStart(window.unitedPlads)}
  if(type==='survival'){title.textContent='Overlevelses\u00adguiden';content.innerHTML='<p>Et godt råd ad gangen. Tag det roligt.</p><div class="quote" id="tip" aria-live="polite">'+pick(tips)+'</div><div class="acts"><button class="btn" onclick="renew(\'tip\',tips)">Næste råd</button>'+shareBtn('tip','Send rådet')+'</div>'}
  if(type==='route'){title.textContent='Find vej til næste sæson';ruteKort()}
- if(type==='hug'){title.textContent='Send en krammer';content.innerHTML='<p><label for="friend">Hvem har brug for lidt omsorg?</label></p><input class="field" id="friend" placeholder="Din vens navn" onkeydown="if(event.key===\'Enter\')makeHug()"><div class="quote" id="hugText" aria-live="polite">Kære ven. Det skal nok gå. Måske.</div><div class="acts"><button class="btn" onclick="makeHug()">Lav en krammer</button>'+shareBtn('hugText','Send krammeren')+'</div>'}
+ if(type==='hug'){title.textContent='Send en krammer';content.innerHTML='<p><label for="friend">Har din United-ven brug for lidt omsorg?</label></p><input class="field" id="friend" placeholder="Din vens navn" onkeydown="if(event.key===\'Enter\')makeHug()"><div class="quote" id="hugText" aria-live="polite">Kære ven. Det er jo bare fodbold. Der er så meget andet, der går godt.</div><div class="acts"><button class="btn" onclick="makeHug()">Lav en krammer</button>'+shareBtn('hugText','Send krammeren')+'</div>'}
  sprogSide($('modal'));$('modal').showModal();
 }
-function makeHug(){const n=$('friend').value.trim()||tr('United-ven');$('hugText').textContent=tr('Kære {navn}. Vi ved, det er hårdt lige nu. Her er en krammer. ❤️ (Vi sender ikke point.)',{navn:n})}
+function makeHug(){const n=$('friend').value.trim()||tr('United-ven');$('hugText').textContent=tr('Kære {navn}. Jeg ved, det er hårdt lige nu. Her er en krammer. ❤️ (Glæder mig til næste kamp)',{navn:n})}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function renew(id,list){const el=$(id);el.textContent=pick(list.filter(t=>t!==el.textContent))}
 function closeModal(){$('modal').close()}
@@ -395,9 +397,9 @@ $('trophyDays').textContent=daysSince('2024-05-25').toLocaleString(SPROGKODE);
 const SIKKER_FRA=7; // så mange point over stregen, før siden giver op og kalder dem sikre
 // Tre sæt tekster. n = point til stregen, k = spillede kampe, t = kampe tilbage
 const TEKSTER={
- over:{titel:['A season','to forget.'],under:(k,t)=>k+' games. '+t+' to survive.',
+ over:{titel:tr(['Championship eller','Champions League?']),under:(k,t)=>tr('{k} kampe. {t} til overlevelse.',{k,t}),
   streg:n=>n?tr('Kun {n} point over stregen.',{n}):tr('Kun målscoren holder dem oppe.'),
-  tx:tr('Manchester United er i overlevelseskamp. Træk vejret. Hvis det stadig er muligt.'),ok:"It's going to be okay.",okS:"Probably. Maybe. Let's see."},
+  tx:tr('Manchester United er i overlevelseskamp. Træk vejret dybt ind.'),ok:tr('Det hele skal nok gå.'),okS:tr('Det tror vi. Måske. Lad os se.')},
  nede:{titel:['Mind','the gap.'],under:(k,t)=>k+' games. '+t+' to escape.',
   streg:n=>n?tr('{n} point under stregen.',{n}):tr('Under stregen på målscore.'),
   tx:tr('Manchester United ligger til nedrykning. Kig væk, hvis det hjælper.'),ok:"It's not okay.",okS:'Championship away days are lovely, though.'},
@@ -411,7 +413,7 @@ function visStilling(d){
  window.unitedPlads=u.plads;const nede=u.plads>17,n=nede?paa(17).point-u.point:u.point-paa(18).point;
  const T=TEKSTER[nede?'nede':n>=SIKKER_FRA?'sikker':'over'],t=38-u.kampe,ppk=u.kampe?u.point/u.kampe:0,saet=(id,v)=>$(id).textContent=v;
  const streg=T.streg(n),dato=new Date(d.tjekket);
- saet('t1',T.titel[0]);saet('t2',T.titel[1]);saet('under',t?T.under(u.kampe,t):'38 games. All done.');
+ saet('t1',T.titel[0]);saet('t2',T.titel[1]);$('t1').parentNode.classList.toggle('lang',(T.titel[0]+T.titel[1]).length>24);saet('under',t?T.under(u.kampe,t):'38 games. All done.');
  saet('ppk',ppk.toLocaleString(SPROGKODE,{minimumFractionDigits:2,maximumFractionDigits:2}));saet('ppkS',Math.round(ppk*38)+'-point season'+(t?'?':'.'));
  saet('mgl',Math.max(0,38-u.point));saet('mglS',tr(u.point<38?'Det magiske benchmark':'Benchmark nået. Øv.'));
  saet('til',t);saet('tilS',t===0?tr('Så er det slut'):t===1?tr('1 chance endnu'):tr('{t} chancer endnu',{t}));
@@ -476,7 +478,7 @@ function tik(){
  $('ned').hidden=rest<=0;saet('hvem',opstilling(k).join(' – '));
  if(rest>0){
   const sek=Math.floor(rest/1e3),d=Math.floor(sek/86400),t=Math.floor(sek/3600)%24;
-  saet('kampT',K?.kampT||tr('Næste nedtur om'));saet('nD',to(d));saet('nDt',tr(d===1?'dag':'dage'));saet('nT',to(t));saet('nTt',tr(t===1?'time':'timer'));saet('nM',to(Math.floor(sek/60)%60));saet('nS',to(sek%60));
+  saet('kampT',K?.kampT||tr('Kampen for Premier League'));saet('nD',to(d));saet('nDt',tr(d===1?'dag':'dage'));saet('nT',to(t));saet('nTt',tr(t===1?'time':'timer'));saet('nM',to(Math.floor(sek/60)%60));saet('nS',to(sek%60));
   const dag=start.toLocaleDateString(SPROGKODE,{weekday:'long',day:'numeric',month:'long',...TZ});
   saet('naar',K?.naar||'Premier League, '+dag+(k.fast?(ENGELSK?', ':' kl.\u00a0')+start.toLocaleTimeString(SPROGKODE,{hour:'2-digit',minute:'2-digit',...TZ}):tr('. Tidspunktet er ikke fastlagt.')));
  }else if(-rest<SPILLETID){saet('kampT',K?.kampT||tr('Det sker lige nu.'));saet('naar',K?.naar||tr('Kampen er i gang. Hold øje med din United-vens puls.'))}
@@ -506,7 +508,7 @@ function slutlinje(ok,okS){
 <script src="assets/pointgraf.js?v=8" defer></script>
 <script src="assets/afstemning.js?v=1" defer></script>
 <script src="assets/mester.js?v=3" defer></script>
-<script src="assets/tudekiks.js?v=5" defer></script>
+<script src="assets/tudekiks.js?v=6" defer></script>
 <script src="assets/bevaegelse.js" defer></script>
 <script src="assets/menu.js?v=12" defer></script>
 </body></html>

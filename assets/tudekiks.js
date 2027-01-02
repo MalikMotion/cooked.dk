@@ -5,7 +5,7 @@
 const TITEL=tr('Denne side bruger ikke cookies.'),TEKST=tr('Kun tudekiks. Vil du fortsætte?');
 const SVAR=tr([
  {knap:'Ja, giv mig en tudekiks',svar:'Værsgo. Den er lidt blød af tårer.',kiks:1},
- {knap:'Nej, jeg holder med United',svar:'Så får du to.',kiks:2}
+ {knap:'Nej, jeg har ikke brug for dem. Vi kommer i Champions League.',svar:'Så får du to.',kiks:2}
 ]);
 try{if(localStorage.getItem('tudekiks'))return}catch(e){}
 const husk=()=>{try{localStorage.setItem('tudekiks','set')}catch(e){}};

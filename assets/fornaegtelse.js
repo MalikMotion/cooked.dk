@@ -2,9 +2,9 @@
    Et svar er [tekst, point]: 0 = ser sandheden i øjnene, 3 = dyb fornægtelse. Procenten er pointene ud af det højest mulige.
    Nye spørgsmål kan bare tilføjes. {p} = Uniteds plads i tabellen lige nu. Intet bliver gemt eller sendt. */
 const FTEST=tr([
- {q:'United er nummer {p}. Hvad ser du?',s:[['Et hold i krise.',0],['En langsom start.',1],['Et hold, der lurer på de andre.',2],['En tabel, der vender på hovedet.',3]]},
+ {q:'United er nummer {p}. Hvad ser du?',s:[['Et hold i krise.',0],['Et hold i proces.',1],['Et hold, der bare skal i gang.',2],['Champions League lige om hjørnet.',3]]},
  {q:'Hvornår vandt United sidst ligaen?',s:[['Det føles som i går.',2],['I 2013. Det er længe siden.',0],['Vi vinder den i år, så spørg igen til maj.',3],['Det er vist et par år siden.',1]]},
- {q:'United taber 0-3. Hvad siger du?',s:[['Dommeren ødelagde kampen.',2],['Det er en del af planen.',3],['Vi havde da bolden meget.',1],['Det var fortjent.',0]]},
+ {q:'United taber 0-3. Hvad siger du?',s:[['Dommeren ødelagde kampen.',2],['Det er en del af planen. Vi er i proces.',3],['Vi havde da bolden meget.',1],['Det var fortjent.',0]]},
  {q:'Hvor ender United til maj?',s:[['Midt i tabellen. Det er også pænt.',1],['Top 4. Det kan stadig nås.',2],['Nummer 17, hvis vi er heldige.',0],['Som mestre. Bare vent.',3]]}]);
 // Den første dom, hvor procenten er høj nok, bliver brugt
 const FDOM=tr([

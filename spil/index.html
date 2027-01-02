@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Hold United oppe | Survival Watch</title>
-<script src="../assets/sprog.js?v=39"></script>
+<script src="../assets/sprog.js?v=40"></script>
 <meta name="description" content="Hold bolden over nedrykningsstregen. 38 point, og United er reddet. Desværre.">
 <meta property="og:title" content="Kan du holde United oppe?">
 <meta property="og:description" content="Hold bolden over nedrykningsstregen. 38 point, og de er reddet. Desværre.">
@@ -55,18 +55,18 @@ footer{padding-block:28px}
 <script>
 // Dommen vælges efter point: den første linje, hvor man har højst så mange point. {p} = point
 const DOMME=tr([
- [0,'Du rørte den ikke engang. Du er klar til startopstillingen.'],
+ [0,'Du rørte den ikke engang. Prøv igen.'],
  [4,'Rykket ned før jul.'],
  [9,'Nummer sidst. Men med stort hjerte.'],
- [16,'Du kæmpede. Det var ikke kønt.'],
- [24,'Midt i en proces. En meget kort proces.'],
- [31,'Det lignede næsten en plan.'],
- [37,'Så tæt på. Ondt, ikke?'],
- [59,'Du reddede dem. Vi er ret skuffede over dig.'],
- [1e9,'{p} point. Klubben ringer i morgen. Tag den ikke.']
+ [16,'Det var ikke kønt, men du kæmpede.'],
+ [24,'Du er i proces. Næste sæson bliver det godt.'],
+ [31,'Der var næsten noget, der lignede en plan.'],
+ [37,'So close.'],
+ [59,'Du reddede United. Sir Alex, følger du med?'],
+ [1e9,'{p} point. Klubben ringer i morgen.']
 ]);
 // Hændelser undervejs: point -> besked
-const HAENDELSER=tr({8:'Det blæser på Old Trafford.',16:'VAR kigger på det …',24:'Skadeskrise. Bolden er skrumpet.',32:'Tillægstid. Nu går det stærkt.',38:'Reddet! Desværre.'});
+const HAENDELSER=tr({8:'Old Trafford hepper på dig.',16:'VAR kigger på det …',24:'Skadeskrise.',32:'Tillægstid. Nu går det stærkt.',38:'Reddet! Et sandt mirakel.'});
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),bane=$('bane');
 const F={ink:'#1b0508',gul:'#ffd21f',roed:'#d5121e',lys:'#a6e0a9',moerk:'#082a18'};
 let W=0,H=0,gulv=0,r=40,skala=1,tilstand='start',point=0,bedst=0,united=null,vind=0,vindTil=0,frys=0,besT,sidst=0,rystTil=0;
@@ -149,7 +149,7 @@ c.addEventListener('pointerdown',e=>{e.preventDefault();if(!klar())return;const 
 c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat&&klar()&&b.y>gulv*.5)spark(b.x+(Math.random()-.5)*r)}});
 $('spil').onclick=$('igen').onclick=start;
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
-$('udfordr').onclick=async()=>{const t=tr('Jeg holdt United oppe til {n} point. Kan du slå det?',{n:point})+' '+location.origin+location.pathname+'#'+point;
+$('udfordr').onclick=async()=>{const t=tr('Jeg har holdt United i Premier League med {n} point. Kan du slå det?',{n:point})+' '+location.origin+location.pathname+'#'+point;
  if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else try{await navigator.clipboard.writeText(t);toast(tr('Udfordringen er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),t)}};
 new ResizeObserver(maal).observe(bane);maal();
 document.fonts.load('900 24px Archivo');requestAnimationFrame(loekke);
