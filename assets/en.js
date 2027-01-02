@@ -22,7 +22,6 @@ const EN={
 "næste kamp":"the next match",
 "En kærlig service til United-fans. Og en ganske særlig fornøjelse for alle andre.":"A loving service for United fans. And a very special pleasure for everyone else.",
 "Del med en ven":"Share with a friend",
-"Lad din United-ven få et kærligt spark i nakken.":"Give your United friend a loving kick while they're down.",
 "En kærlig service til United-fans. Send den til din United-ven.":"A loving service for United fans. Send it to your United friend.",
 "Kampen for Premier League":"The fight for the Premier League",
 "dage":"days",
