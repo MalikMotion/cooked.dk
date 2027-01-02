@@ -1,6 +1,6 @@
 /* Menuen øverst til højre på alle sider.
    Teksterne står i PUNKTER og SKAB. Et punkt er [navn, link]. SKAB er det, der står, når man trykker på Trofæskabet.
-   #test, #guide, #rute, #krammer og #chat åbner boksene på forsiden. */
+   #test, #guide, #rute og #krammer åbner boksene på forsiden. */
 (()=>{
 const TITEL=tr('Hvor gør det ondt?');
 const PUNKTER=tr([
@@ -17,7 +17,7 @@ const PUNKTER=tr([
  ['Sidekort','sidekort/'],
  ['Støt siden','#stoet']]);
 const SKAB=tr(['Trofæskabet','Lukket for rengøring.','Stadig lukket.','Der er kun støv herinde.','Støvet vil være alene.','Okay. Og en kop kaffe.']);
-const STEDER=['top','kamp','stilling','pointgraf','afstemning','mester','numbers','stoet','chat']; // steder på forsiden, man kan linke til
+const STEDER=['top','kamp','stilling','pointgraf','afstemning','mester','numbers','stoet']; // steder på forsiden, man kan linke til
 const BOKSE={test:'denial',guide:'survival',rute:'route',krammer:'hug'};
 
 const rod=new URL('..',document.currentScript.src),forside=location.pathname===rod.pathname||location.pathname===rod.pathname+'index.html';
@@ -104,7 +104,6 @@ d.addEventListener('click',e=>{
 
 function gaaTil(id,blidt){
  if(BOKSE[id])return openModal(BOKSE[id]);
- if(id==='chat'){document.querySelector('.tk')?.remove();document.documentElement.classList.remove('tk-aaben');const c=document.querySelector('.lc-aabn');if(c&&c.getAttribute('aria-expanded')!=='true')c.click();return}
  const el=document.getElementById(id);
  if(id!=='top'&&!el)return;
  const y=id==='top'?0:el.getBoundingClientRect().top+scrollY-(el.matches('section')?0:80);
@@ -115,7 +114,7 @@ if(forside&&location.hash.length>1){
  const id=location.hash.slice(1);
  if(BOKSE[id]||STEDER.includes(id))addEventListener('load',()=>{
   let roert=false;for(const n of ['wheel','touchstart','keydown','pointerdown'])addEventListener(n,()=>roert=true,{once:true,passive:true});
-  gaaTil(id);if(!BOKSE[id]&&id!=='chat')[400,1200].forEach(t=>setTimeout(()=>roert||gaaTil(id),t));
+  gaaTil(id);if(!BOKSE[id])[400,1200].forEach(t=>setTimeout(()=>roert||gaaTil(id),t));
  });
 }
 })();

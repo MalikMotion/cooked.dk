@@ -30,7 +30,6 @@ stil.textContent=`
 .tk :focus-visible{outline:4px solid #1b0508;outline-offset:3px}
 .tk-taare{animation:tkt 1.8s ease-in infinite}
 @keyframes tkt{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translateY(15px);opacity:0}}
-.tk-aaben .lc-aabn{visibility:hidden}
 @media(max-width:500px){.tk{left:12px;bottom:12px;padding:18px;gap:14px}.tk svg{width:70px;height:70px}.tk b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.tk,.tk *{animation:none!important}}`;
 document.head.append(stil);
@@ -38,11 +37,11 @@ const tk=document.createElement('section');tk.className='tk';tk.setAttribute('ar
 tk.innerHTML='<div class="tk-k">'+KIKS+'</div><div aria-live="polite"><b></b><p></p></div><div class="tk-v"></div><button type="button" class="tk-x"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2 16 16M16 2 2 16" stroke="#1b0508" stroke-width="3.5" stroke-linecap="round"/></svg></button>';
 const b=tk.querySelector('b'),p=tk.querySelector('p'),v=tk.querySelector('.tk-v');b.textContent=TITEL;p.textContent=TEKST;
 const ro=matchMedia('(prefers-reduced-motion:reduce)').matches||!tk.animate;
-// Boksen glider roligt ned og toner ud, og bagefter toner chatknappen frem på samme plads
+// Boksen glider roligt ned og toner ud
 let lukker=false;
 const luk=()=>{
  if(lukker)return;lukker=true;
- const vaek=()=>{if(!tk.isConnected)return;tk.remove();document.documentElement.classList.remove('tk-aaben');if(!ro)document.querySelector('.lc-aabn')?.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'})};
+ const vaek=()=>tk.remove();
  if(ro)return vaek();
  tk.style.pointerEvents='none';
  tk.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(36px)'}],{duration:1100,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'}).onfinish=vaek;
@@ -60,5 +59,5 @@ const svar=s=>{
 };
 for(const s of SVAR){const k=document.createElement('button');k.type='button';k.textContent=s.knap;k.onclick=()=>svar(s);v.append(k)}
 const x=tk.querySelector('.tk-x');x.setAttribute('aria-label',tr('Luk'));x.onclick=()=>{husk();luk()};
-document.documentElement.classList.add('tk-aaben');document.body.append(tk);
+document.body.append(tk);
 })();

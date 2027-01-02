@@ -28,7 +28,6 @@ new MutationObserver(l=>{
   const e=x.target.nodeType===1?x.target:x.target.parentElement;
   if(x.type==='attributes'){if(!e.hidden&&e.matches(FREM)&&!ro.matches&&performance.now()>1200)ind(e,'12px');continue}
   for(const n of x.addedNodes)if(n.nodeType===1){
-   if(n.matches('.lc-b')&&!ro.matches)ind(n,'10px');
    foelg(n);
   }
   const s=e&&e.closest(SAET+','+TAL);if(s)ramt.add(s);

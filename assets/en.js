@@ -1216,4 +1216,6 @@ const EN={
 "Spillet Flyv fra ansvaret er taget af siden. Navne og point, der blev gemt på tavlen, ligger stadig hos Supabase og bliver slettet 1. juli. Skriv til os, hvis dit navn skal slettes før.":"The game Fly from Blame has been taken off the site. Names and points saved on the board are still stored at Supabase and will be deleted on 1 July. Write to us if you want your name deleted sooner.",
 "Spillet kan også have gemt en dato og et antal brugte undskyldninger i din browser. Det er aldrig blevet sendt. Du kan fjerne det ved at slette sidens data i browseren.":"The game may also have saved a date and a number of used excuses in your browser. It was never sent. You can remove it by deleting the site's data in your browser.",
 "Når du chatter, spiller eller tager en test":"When you chat, play or take a test",
-"Senest ændret 2. januar 2027.":"Last changed on 2 January 2027."};
+"Senest ændret 2. januar 2027.":"Last changed on 2 January 2027.",
+"Den ligger øverst til højre på alle sider og går direkte til forsiden, afstemningen, boksene, dette kort og siderne med sjov. Privatliv ligger nederst på siderne. Ved siden af menuen kan man skifte mellem dansk og engelsk. Trofæskabet står også i menuen, men det er lukket for rengøring.":"It's at the top right of every page and goes straight to the front page, the poll, the boxes, this map and the fun pages. Privacy is at the bottom of the pages. Next to the menu you can switch between Danish and English.",
+"Når du spiller eller tager en test":"When you play or take a test"};

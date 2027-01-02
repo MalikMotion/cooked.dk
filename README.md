@@ -14,9 +14,6 @@ Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk
 - **Undskyldninger:** listen øverst i scriptet i `undskyldning/index.html`.
 - **Ny underside:** føj også mappen til trinnet "Saml siden" i `opdater.yml`, ellers bliver den ikke udgivet.
 
-## Den falske live chat
-`assets/chat.js` giver de tre foreslåede spørgsmål hver sit faste svar (`FORSLAG`). Skriver man selv, kommer `FOERST` først og derefter tilfældigt fra `SVAR`, uden gentagelser før alle er brugt. Ret dem øverst i filen. Intet bliver sendt eller gemt.
-
 ## Næste kamp og jokes
 Samme job henter Uniteds ligakampe (kun Premier League). `kampe` i `stilling.json` styrer nedtællingen og dommen over den seneste kamp. `sted` er hjemmeholdets stadion fra football-data.org. Gamle navne derfra bliver rettet i `STADION` i `scripts/hent-stilling.mjs`, som skal ses efter hver sommer. Ved hjemmekampe vises en joke fra `HJEMME` i `index.html`.
 Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linje til en liste, så kommer den med i rotationen.
@@ -24,6 +21,7 @@ Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linj
 ## Parkerede sider
 Flyv fra ansvaret, Kogebogen og Hybrisbeviset blev taget af siden 2. januar 2027 efter Runes ønske. De gamle adresser sender videre til forsiden. Koden og README-afsnittene ligger i grenen `parkeret`. Top 10 fra Flyv ligger stadig i Supabase (`scripts/flyv-top.sql`) og bliver slettet 1. juli.
 Nye undersider skal også tilføjes i trinnet "Saml siden" i `opdater.yml`.
+Den falske live chat blev taget af samme dag efter Tobias' ønske. `assets/chat.js` ligger også i `parkeret`.
 
 ## Fornægtelsestesten
 `assets/fornaegtelse.js`. Spørgsmål, svar med point og domme står øverst i filen. Linket `/#test` åbner testen.
@@ -63,7 +61,7 @@ Kan et tal ikke hentes, bliver det seneste stående, og mangler det helt, kan de
 
 ## Menuen
 
-`assets/menu.js` sætter knappen "Menu" øverst til højre på alle sider. Navne og links står i listen `PUNKTER` øverst i filen, og jokes om Trofæskabet i `SKAB`. Links som `/#guide`, `/#krammer` og `/#chat` åbner den rigtige boks på forsiden. Spillene holder pause, mens menuen er åben.
+`assets/menu.js` sætter knappen "Menu" øverst til højre på alle sider. Navne og links står i listen `PUNKTER` øverst i filen, og jokes om Trofæskabet i `SKAB`. Links som `/#guide` og `/#krammer` åbner den rigtige boks på forsiden. Spillene holder pause, mens menuen er åben.
 
 Under pointgrafen er der en slider med en bold (`assets/pointgraf.js`). Den følger grafens x-akse og stopper ved den seneste spillede kamp.
 
