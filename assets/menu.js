@@ -9,14 +9,11 @@ const PUNKTER=tr([
  ['Undskyldnings\u00adgeneratoren','undskyldning/'],
  ['Fornægtelses\u00adtesten','#test'],
  ['Hold United oppe','spil/'],
- ['Flyv fra ansvaret','flyv/'],
  ['Kør turen selv','koer/'],
  ['Dengang-maskinen','dengang/'],
- ['Kogebogen','kogebog/'],
  ['Overlevelses\u00adguiden','#guide'],
  ['Find vej til næste sæson','#rute'],
  ['Send en krammer','#krammer'],
- ['Hybris\u00adbeviset','hybris/'],
  ['Sidekort','sidekort/'],
  ['Støt siden','#stoet']]);
 const SKAB=tr(['Trofæskabet','Lukket for rengøring.','Stadig lukket.','Der er kun støv herinde.','Støvet vil være alene.','Okay. Og en kop kaffe.']);

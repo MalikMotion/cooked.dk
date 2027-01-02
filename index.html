@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#d5121e">
 <meta name="description" content="Manchester United Survival Watch. En kærlig, men nådesløs service til United-fans og deres venner.">
 <title>Manchester United Survival Watch</title>
-<script src="assets/sprog.js?v=37"></script>
+<script src="assets/sprog.js?v=38"></script>
 <script>
 // Starten i toppen vises, når man kommer udefra eller genindlæser, ikke når man går rundt på siden
 (()=>{let t=performance.getEntriesByType('navigation')[0]?.type,indefra=false;try{indefra=new URL(document.referrer).host===location.host}catch(e){}
@@ -115,7 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .t1{background:var(--yellow)}.t2{background:#fff}.t3{background:#a6e0a9}
 .t4{background:var(--floor);color:#fff}.t4 .go{background:#fff;color:var(--ink)}
 .t5{background:var(--red);color:#fff}
-.t6{background:var(--surface)}.t8{background:var(--white)}.t9{background:var(--yellow)}.t10{background:#c3e2ee}.t10 .go{background:var(--red)}.t11{background:#ff9d3c}.t7{background:var(--ink);color:#fff}.t7 .go{background:var(--yellow);color:var(--ink)}.tile.fuld{grid-column:1/-1;min-height:270px}.tile.fuld svg{right:28px}
+.t9{background:var(--yellow)}.t10{background:#c3e2ee}.t10 .go{background:var(--red)}.t7{background:var(--ink);color:#fff}.t7 .go{background:var(--yellow);color:var(--ink)}.tile.fuld{grid-column:1/-1;min-height:270px}.tile.fuld svg{right:28px}
 
 /* Tabel */
 .deep{background:var(--deep)}
@@ -198,7 +198,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.8,.3,1.15)}
 @keyframes pop{from{transform:translateY(40px);opacity:0}}
 dialog::backdrop{background:rgb(8 42 24/.82)}
 .dh{display:flex;justify-content:space-between;align-items:start;gap:16px}
-.dh h3{font-size:clamp(24px,5vw,36px);min-width:0;overflow-wrap:break-word}
+.dh h3{font-size:clamp(20px,6vw,36px);min-width:0;overflow-wrap:break-word}
 .x{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:#e9eef3;font-size:26px;line-height:1}
 dialog p{margin-top:14px}
 .quote{font-weight:850;font-size:clamp(22px,4.5vw,29px);line-height:1.18;letter-spacing:-.015em;margin:22px 0;padding:24px;border-radius:14px;background:var(--yellow);overflow-wrap:anywhere}
@@ -209,6 +209,13 @@ dialog p{margin-top:14px}
 .acts .btn.alt:hover{background:#d3dee8}
 dialog :focus-visible{outline-color:var(--mid)}
 .field{width:100%;margin-top:8px;border:3px solid var(--ink);border-radius:12px;padding:14px;font:inherit;color:inherit;background:#fff}
+/* Fornægtelsestesten (assets/fornaegtelse.js) */
+.ft{display:flex;align-items:center;gap:18px;margin-top:18px}.ft-a{display:block;width:clamp(92px,24vw,124px);height:auto}.ft-b,.ft-m{transition:transform .5s cubic-bezier(.2,.8,.3,1.2),d .5s ease}
+.ft-p{flex:1;display:flex;gap:6px;list-style:none;padding:0;margin:0}.ft-p li{flex:1;height:12px;border-radius:6px;background:#e9eef3;transition:background .3s}.ft-p .ja{background:var(--red)}.ft-p .nu{background:var(--yellow)}
+dialog .ft-nr{font-size:16px;font-weight:750}#ftI h4{font-size:clamp(23px,5vw,30px);font-weight:900;line-height:1.12;letter-spacing:-.015em;margin:4px 0 0;outline:0}
+.ft-s{display:grid;gap:10px;margin-top:18px}.ft-s button{border:0;border-radius:12px;background:#e9eef3;color:inherit;font:inherit;font-weight:750;text-align:left;padding:15px 18px;line-height:1.25;min-height:54px;cursor:pointer;transition:background .15s}.ft-s button:hover{background:#d3dee8}.ft-s .valgt,.ft-s .valgt:hover{background:var(--yellow)}
+.ft-t{border:0;background:none;color:inherit;font:inherit;font-weight:750;text-decoration:underline;text-underline-offset:4px;padding:12px 0;margin-top:8px;min-height:44px;cursor:pointer}
+.ft-r{outline:0;margin:14px 0 22px;padding:22px 24px;border-radius:14px;background:var(--yellow)}dialog .ft-tal{margin:0;font-weight:900;font-size:clamp(56px,15vw,84px);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.ft-m2{height:14px;border-radius:7px;background:#fff;overflow:hidden;margin:12px 0 18px}.ft-m2 i{display:block;height:100%;background:var(--red);transform-origin:0;transform:scaleX(0)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Kortet i "Find vej til næste sæson" (assets/rutekort.js) */
 .rk{margin:18px calc(clamp(24px,5vw,40px)*-1 + 10px) 0;border-radius:16px;overflow:hidden;background:#c3e2ee}
 .rk svg{display:block;width:100%;height:auto;max-height:clamp(300px,56vh,440px);overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -266,7 +273,7 @@ dialog :focus-visible{outline-color:var(--mid)}
   </div>
   <p class="hvem" id="hvem"></p><p class="naar" id="naar"></p><p class="sted" id="stedL" hidden><svg viewBox="0 0 20 24" aria-hidden="true"><path fill="#ffd21f" d="M10 0a10 10 0 0 0-10 10c0 7 10 14 10 14s10-7 10-14A10 10 0 0 0 10 0Z"/><circle cx="10" cy="10" r="3.8" fill="#1b0508"/></svg><span id="sted"></span></p><p class="hjemme" id="hjemF" hidden></p></div>
  <div class="dom" id="dom"><p class="res" id="res"></p><p class="hjemme" id="hjemE" hidden></p><blockquote id="joke" aria-live="polite"></blockquote>
-  <div class="acts"><button class="btn" onclick="shareText($('res').textContent+'. '+$('joke').textContent)">Send den</button><button class="btn alt" onclick="nyJoke()">En til</button><a class="btn alt" id="undsk" href="undskyldning/">Find en undskyldning</a><a class="btn alt" id="post" href="hybris/">Pump egoet op</a><a class="btn alt" href="kogebog/">Lav dagens ret</a></div></div>
+  <div class="acts"><button class="btn" onclick="shareText($('res').textContent+'. '+$('joke').textContent)">Send den</button><button class="btn alt" onclick="nyJoke()">En til</button><a class="btn alt" id="undsk" href="undskyldning/">Find en undskyldning</a></div></div>
 </div></section>
 <section class="surface" aria-label="Sæsonen i tal"><div class="in band">
  <div class="stats">
@@ -284,16 +291,13 @@ dialog :focus-visible{outline-color:var(--mid)}
  <div class="head"><h2>Vælg din ydmygelse</h2><p>Det er helt gratis.</p></div>
  <div class="tiles">
   <a class="tile w t1" href="undskyldning/"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(9 100 100)"><path fill="#fff" d="M45 10H155V180L141 166 127 180 114 166 100 180 86 166 73 180 59 166 45 180Z"/><path stroke="#1b0508" stroke-width="10" d="M63 40H137M63 64H118M63 88H137M63 112H105"/><path stroke="#d5121e" stroke-width="14" d="M63 140H137"/></g></svg><h3>Undskyldnings&shy;generatoren</h3><p>Find næste forklaring på nederlaget.</p><span class="go">Prøv den</span></a>
-  <button class="tile w t2" onclick="openModal('denial')"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="#ffd21f"/><path fill="#d5121e" d="M14 66Q100 50 186 66V106Q100 92 14 106Z"/><path d="M62 134Q100 164 138 134" fill="none" stroke="#1b0508" stroke-width="11" stroke-linecap="round"/></svg><h3>Fornægtelses&shy;testen</h3><p>Er top 4 stadig realistisk i dit hoved?</p><span class="go">Tag testen</span></button>
+  <button class="tile w t2" onclick="openModal('denial')"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="#ffd21f"/><path fill="#d5121e" d="M14 66Q100 50 186 66V106Q100 92 14 106Z"/><path d="M62 134Q100 164 138 134" fill="none" stroke="#1b0508" stroke-width="11" stroke-linecap="round"/></svg><h3>Fornægtelses&shy;testen</h3><p>Fire spørgsmål. Hvor dybt stikker det?</p><span class="go">Tag testen</span></button>
   <a class="tile w t7" href="spil/"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="78" r="66" fill="#ffd21f"/><path d="M80 56V78M120 56V78M76 112Q100 90 124 112" fill="none" stroke="#1b0508" stroke-width="10" stroke-linecap="round"/><path fill="#ffd21f" d="M0 164H200V190H0Z"/><path fill="#1b0508" d="M10 190L36 164H56L30 190ZM50 190L76 164H96L70 190ZM90 190L116 164H136L110 190ZM130 190L156 164H176L150 190ZM170 190L196 164H200V180L190 190Z"/></svg><h3>Hold United oppe</h3><p>38 point redder dem. Hvor langt når du?</p><span class="go">Spil nu</span></a>
-  <a class="tile w t8" href="flyv/"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#d5121e" d="M128 0H180V58H128ZM128 146H180V200H128Z"/><circle cx="70" cy="100" r="46" fill="#ffd21f"/><path d="M62 84V98M90 84V98M62 118Q76 130 92 116" fill="none" stroke="#1b0508" stroke-width="8" stroke-linecap="round"/><path stroke="#1b0508" stroke-width="8" stroke-linecap="round" d="M2 84H14M-4 104H14M2 124H14"/></svg><h3>Flyv fra ansvaret</h3><p>Hver mur er en undskyldning. Hvor mange slipper du forbi?</p><span class="go">Flyv nu</span></a>
   <a class="tile w t9" href="dengang/"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#1b0508" d="M0 40H28V200H0ZM36 18H64V200H36ZM72 60H100V200H72ZM108 96H136V200H108Z"/><path fill="#d5121e" d="M144 136H172V200H144Z"/></svg><h3>Dengang-maskinen</h3><p>Vælg et år, og se, hvor godt det gik United dengang.</p><span class="go">Rejs tilbage</span></a>
-  <a class="tile w t10" href="koer/"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#1b0508" d="M0 158H200V200H0Z"/><path stroke="#fff" stroke-width="7" stroke-dasharray="26 18" d="M4 181H200"/><path fill="#d5121e" d="M12 148V116Q12 104 26 101L48 98 72 62H128L158 98 176 102Q190 106 190 120V148Z"/><path fill="#fff" d="M66 98 82 74H98V98ZM108 74H123L143 98H108Z"/><circle cx="54" cy="148" r="19" fill="#1b0508"/><circle cx="150" cy="148" r="19" fill="#1b0508"/><circle cx="54" cy="148" r="7" fill="#fff"/><circle cx="150" cy="148" r="7" fill="#fff"/></svg><h3>Kør turen selv</h3><p>Simulator i rigtig tid. Fra Old Trafford til næste sæsons udebaner.</p><span class="go">Sæt dig ind</span></a>
-  <a class="tile w fuld t11" id="kogebog" href="kogebog/"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#ffd21f" d="M30 104Q10 66 46 54 52 18 88 30 108 6 130 26 166 20 168 54 194 66 172 104Z"/><path d="M82 62v12M118 62v12M80 84q20 16 40 0" fill="none" stroke="#1b0508" stroke-width="8" stroke-linecap="round"/><path fill="#fff" d="M28 102H174L162 178H40Z"/><path stroke="#d5121e" stroke-width="9" d="M58 116 65 164M82 116 85 164M102 116V164M122 116 119 164M146 116 139 164"/></svg><h3>Kogebogen</h3><p id="retT">Uniteds seneste kamp bestemmer, hvad du skal have at spise.</p><span class="go">Se opskriften</span></a>
+  <a class="tile w fuld t10" href="koer/"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#1b0508" d="M0 158H200V200H0Z"/><path stroke="#fff" stroke-width="7" stroke-dasharray="26 18" d="M4 181H200"/><path fill="#d5121e" d="M12 148V116Q12 104 26 101L48 98 72 62H128L158 98 176 102Q190 106 190 120V148Z"/><path fill="#fff" d="M66 98 82 74H98V98ZM108 74H123L143 98H108Z"/><circle cx="54" cy="148" r="19" fill="#1b0508"/><circle cx="150" cy="148" r="19" fill="#1b0508"/><circle cx="54" cy="148" r="7" fill="#fff"/><circle cx="150" cy="148" r="7" fill="#fff"/></svg><h3>Kør turen selv</h3><p>Simulator i rigtig tid. Fra Old Trafford til næste sæsons udebaner.</p><span class="go">Sæt dig ind</span></a>
   <button class="tile t3" onclick="openModal('survival')"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#fff"/></g><g transform="rotate(-45 100 100)"><rect x="8" y="68" width="184" height="64" rx="32" fill="#d5121e"/><rect x="68" y="68" width="64" height="64" fill="#fff"/><g fill="#1b0508"><circle cx="86" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="86" cy="114" r="5"/><circle cx="114" cy="114" r="5"/></g></g></svg><h3>Overlevelses&shy;guiden</h3><p id="raad">Gode råd til de næste 21 kampe.</p><span class="go">Få et råd</span></button>
   <button class="tile t4" onclick="openModal('route')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#46b262" d="M93 20H107V200H93Z"/><path fill="#ffd21f" d="M40 32H150L176 56 150 80H40Z"/><path fill="#d5121e" d="M160 92H50L24 116 50 140H160Z"/></svg><h3>Find vej til næste sæson</h3><p>Nye udebaner, hvis United rykker ned.</p><span class="go">Se ruten</span></button>
   <button class="tile t5" onclick="openModal('hug')"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#fff" d="M100 176C20 122 14 84 24 58 38 24 82 24 100 60 118 24 162 24 176 58 186 84 180 122 100 176Z"/><path fill="none" stroke="#1b0508" stroke-width="10" stroke-linecap="round" d="M66 84V92M134 84V92M78 124Q100 106 122 124"/></svg><h3>Send en krammer</h3><p>Til din stakkels United-ven.</p><span class="go">Send omsorg</span></button>
-  <a class="tile w fuld t6" id="sejr" href="hybris/"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(8 100 100)"><path fill="#ffd21f" d="M100 176C44 150 14 112 14 76 14 32 50 0 100 0S186 32 186 76C186 112 156 150 100 176ZM100 168L114 192H86Z"/><path d="M76 62V76M124 62V76M68 100Q100 130 132 100" fill="none" stroke="#1b0508" stroke-width="10" stroke-linecap="round"/></g></svg><h3>Hybris&shy;beviset</h3><p id="sejrT">Til de sjældne dage, hvor United vinder.</p><span class="go">Pump egoet op</span></a>
  </div>
 </div></section>
 
@@ -355,9 +359,9 @@ dialog :focus-visible{outline-color:var(--mid)}
 </dialog>
 <div class="toast" id="toast" role="status" popover="manual"></div>
 <script>sprogSide()</script>
-<script src="assets/ret.js?v=1"></script>
 <script src="assets/kampdag.js?v=4"></script>
 <script src="assets/rutekort.js?v=5"></script>
+<script src="assets/fornaegtelse.js?v=1"></script>
 <script>
 const tips=tr(["Lad være med at læse tabellen før morgenkaffen.","Husk: Det er kun 90 minutter. Plus tillægstid. Og hele ugen bagefter.","Prøv at sige 'vi er i en genopbygningsfase' med overbevisning.","Undgå fodboldsnak på arbejdet. Især med Liverpool-fans.","Se kampene med en ven, der holder med et andet hold. Så har I i det mindste noget til fælles."]);
 const $=id=>document.getElementById(id);
@@ -365,20 +369,19 @@ tegnBar(14);
 const shareBtn=(id,label)=>'<button class="btn alt" onclick="shareText($(\''+id+'\').innerText)">'+label+'</button>';
 function openModal(type){
  const title=$('modalTitle'),content=$('modalContent');
- if(type==='denial'){title.textContent='Fornægtelses\u00adtesten';content.innerHTML='<div class="quote">Tror du stadig, at top 4 er inden for rækkevidde?</div><div class="acts"><button class="btn" onclick="denialResult(true)">Ja, selvfølgelig</button><button class="btn" onclick="denialResult(false)">Jeg er realist</button></div><div id="result" aria-live="polite"></div>'}
+ if(type==='denial'){title.textContent='Fornægtelses\u00adtesten';fStart(window.unitedPlads)}
  if(type==='survival'){title.textContent='Overlevelses\u00adguiden';content.innerHTML='<p>Et godt råd ad gangen. Tag det roligt.</p><div class="quote" id="tip" aria-live="polite">'+pick(tips)+'</div><div class="acts"><button class="btn" onclick="renew(\'tip\',tips)">Næste råd</button>'+shareBtn('tip','Send rådet')+'</div>'}
  if(type==='route'){title.textContent='Find vej til næste sæson';ruteKort()}
  if(type==='hug'){title.textContent='Send en krammer';content.innerHTML='<p><label for="friend">Hvem har brug for lidt omsorg?</label></p><input class="field" id="friend" placeholder="Din vens navn" onkeydown="if(event.key===\'Enter\')makeHug()"><div class="quote" id="hugText" aria-live="polite">Kære ven. Det skal nok gå. Måske.</div><div class="acts"><button class="btn" onclick="makeHug()">Lav en krammer</button>'+shareBtn('hugText','Send krammeren')+'</div>'}
  sprogSide($('modal'));$('modal').showModal();
 }
-function denialResult(yes){$('result').innerHTML='<div class="quote" id="verdict">'+(yes?'Det er stærkt. Benægtelse er trods alt første skridt i en lang proces.':'Godt. Accept er første skridt. Det næste er at finde en ny hobby.')+'</div><div class="acts">'+shareBtn('verdict','Send resultatet')+'</div>';sprogSide($('result'))}
 function makeHug(){const n=$('friend').value.trim()||tr('United-ven');$('hugText').textContent=tr('Kære {navn}. Vi ved, det er hårdt lige nu. Her er en krammer. ❤️ (Vi sender ikke point.)',{navn:n})}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function renew(id,list){const el=$(id);el.textContent=pick(list.filter(t=>t!==el.textContent))}
 function closeModal(){$('modal').close()}
 let toastTimer;
 function toast(t){const el=$('toast');el.textContent=t;if(el.showPopover){if(el.matches(':popover-open'))el.hidePopover();el.showPopover();clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidePopover(),3200)}}
-async function shareText(text){if(navigator.share){try{await navigator.share({title:'Manchester United Survival Watch',text:text,url:deleLink()})}catch(e){}}else{try{await navigator.clipboard.writeText(text+' '+deleLink());toast(tr('Teksten er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),text+' '+deleLink())}}}
+async function shareText(text,anker){const link=anker?deleLink().split('#')[0]+anker:deleLink();if(navigator.share){try{await navigator.share({title:'Manchester United Survival Watch',text:text,url:link})}catch(e){}}else{try{await navigator.clipboard.writeText(text+' '+link);toast(tr('Teksten er kopieret.'))}catch(e){prompt(tr('Kopiér teksten:'),text+' '+link)}}}
 async function shareSite(){if(navigator.share){try{await navigator.share({title:'Manchester United Survival Watch',text:tr('En kærlig service til United-fans. Send den til din United-ven.'),url:deleLink()})}catch(e){}}else{try{await navigator.clipboard.writeText(deleLink());toast(tr('Linket er kopieret. Send det til din United-ven!'))}catch(e){prompt(tr('Kopiér linket:'),deleLink())}}}
 function daysSince(date){return Math.floor((new Date()-new Date(date+'T00:00:00'))/86400000)}
 $('leagueDays').textContent=daysSince('2013-04-22').toLocaleString(SPROGKODE);
@@ -403,7 +406,7 @@ const TEKSTER={
 function tegnBar(p){$('seg').innerHTML=Array.from({length:38},(_,i)=>'<i'+(i<p?' class="on"':'')+'></i>').join('')}
 function visStilling(d){
  const hold=[...d.hold].sort((a,b)=>a.plads-b.plads),u=hold.find(h=>h.united),paa=p=>hold.find(h=>h.plads===p);
- const nede=u.plads>17,n=nede?paa(17).point-u.point:u.point-paa(18).point;
+ window.unitedPlads=u.plads;const nede=u.plads>17,n=nede?paa(17).point-u.point:u.point-paa(18).point;
  const T=TEKSTER[nede?'nede':n>=SIKKER_FRA?'sikker':'over'],t=38-u.kampe,ppk=u.kampe?u.point/u.kampe:0,saet=(id,v)=>$(id).textContent=v;
  const streg=T.streg(n),dato=new Date(d.tjekket);
  saet('t1',T.titel[0]);saet('t2',T.titel[1]);saet('under',t?T.under(u.kampe,t):'38 games. All done.');
@@ -454,11 +457,7 @@ function visKampe(k){
   const[h,u]=opstilling(s),maal=s.hjemme?[s.for,s.imod]:[s.imod,s.for];
   $('res').textContent=h+' '+maal[0]+'-\u2060'+maal[1]+' '+u+', '+new Date(s.start).toLocaleDateString(SPROGKODE,{day:'numeric',month:'long',...TZ}).replace(' ','\u00a0')+(s.sted?', '+s.sted:'');
   visHjemme('hjemE',s,HJEMME[s.for>s.imod?'sejr':'ikke']);
-  $('retT').textContent=tr('Dagens ret efter {s} mod {m}: {ret}.',{s:s.for+'-'+s.imod,m:s.modstander,ret:retFor(s.for,s.imod).navn});
-  const vandt=s.for>s.imod;$('undsk').hidden=vandt;$('post').hidden=!vandt;
-  // Efter en sejr rykker hybrisbeviset øverst i kortene
-  $('sejrT').textContent=vandt?tr('United slog {m}. Krisen er officielt afblæst.',{m:s.modstander}):tr('Til de sjældne dage, hvor United vinder.');
-  const b=$('sejr'),p=b.parentNode;vandt?p.prepend(b):p.append(b);visJoke();
+  $('undsk').hidden=s.for>s.imod;visJoke();
  }
  $('kamp').hidden=false;tik();
 }
@@ -508,5 +507,5 @@ function slutlinje(ok,okS){
 <script src="assets/chat.js?v=4" defer></script>
 <script src="assets/tudekiks.js?v=4" defer></script>
 <script src="assets/bevaegelse.js" defer></script>
-<script src="assets/menu.js?v=10" defer></script>
+<script src="assets/menu.js?v=11" defer></script>
 </body></html>

@@ -21,22 +21,18 @@ Manchester United Survival Watch. Udgives med GitHub Pages på https://cooked.dk
 Samme job henter Uniteds ligakampe (kun Premier League). `kampe` i `stilling.json` styrer nedtællingen og dommen over den seneste kamp. `sted` er hjemmeholdets stadion fra football-data.org. Gamle navne derfra bliver rettet i `STADION` i `scripts/hent-stilling.mjs`, som skal ses efter hver sommer. Ved hjemmekampe vises en joke fra `HJEMME` i `index.html`.
 Jokes står i `JOKES` i `index.html`, delt op efter resultat. Tilføj en ny linje til en liste, så kommer den med i rotationen.
 
-## Hybrisbeviset
-`hybris/` er Runes idé til de dage, hvor United vinder. Citaterne står i `TRIN` i `hybris/index.html`, delt op i fem trin.
-Efter en sejr rykker kortet øverst på forsiden. Nye undersider skal også tilføjes i trinnet "Saml siden" i `opdater.yml`.
+## Parkerede sider
+Flyv fra ansvaret, Kogebogen og Hybrisbeviset blev taget af siden 2. januar 2027 efter Runes ønske. De gamle adresser sender videre til forsiden. Koden og README-afsnittene ligger i grenen `parkeret`. Top 10 fra Flyv ligger stadig i Supabase (`scripts/flyv-top.sql`) og bliver slettet 1. juli.
+Nye undersider skal også tilføjes i trinnet "Saml siden" i `opdater.yml`.
+
+## Fornægtelsestesten
+`assets/fornaegtelse.js`. Spørgsmål, svar med point og domme står øverst i filen. Linket `/#test` åbner testen.
 
 ## Tudekiks
 `assets/tudekiks.js` viser boksen på forsiden. Tekster og de to svar står øverst i filen. Den sætter ingen cookies. Når man svarer eller lukker, skriver den `tudekiks` i browserens localStorage, så boksen ikke kommer igen. Svaret bliver hverken gemt eller sendt.
 
 ## Spillet
 `spil/index.html`. Dommene står i `DOMME` og hændelserne i `HAENDELSER` øverst i scriptet. Links som `spil/#23` udfordrer en ven til at slå 23 point.
-
-## Flyv fra ansvaret
-Efter et uheld kan man bruge en undskyldning og flyve videre, tre gange om dagen (`ANTAL`). Dato og antal ligger i browserens localStorage, bliver først skrevet ved tryk og bliver aldrig sendt.
-
-Top 10 ligger i Supabase (`scripts/flyv-top.sql`): kun navn, point og tidspunkt, slettet 1. juli, når sæsonen er slut. United står på listen med sine point fra `stilling.json`. Sådan fjerner man et navn: se øverst i sql-filen.
-
-`flyv/index.html`. Flappy-spil, hvor hver mur er en undskyldning. Teksterne ligger i `assets/undskyldninger.js` og deles med undskyldningshjulet. Links som `flyv/#12` udfordrer en ven. Hullerne er mål med net (`maalnet`). Taber man, falder bolden gennem nedrykningsstregen (`fald`, `streg`), og ordet Nedrykning glider ind. Ansigterne står i `ANSIGTER` og `ansigtet`, hoppet i `flap`, og festen for hvert 5. mål (`RYK`) i `fejr`. Trykker man hurtigt i over et sekund, snurrer bolden (`presset`).
 
 ## Bliver United mestre i år?
 `assets/mester.js`. "Ja" flytter sig altid. Hvert forsøg giver en ny kommentar fra `DRILLERI` øverst i filen. Linket `/#mester` går direkte til spørgsmålet.
@@ -101,10 +97,6 @@ Nulstil stemmerne i Supabase med `delete from privat.stemmer;`.
 ### Støt siden
 
 Sektionen `#stoet` nederst på forsiden. Linket er Runes MobilePay Box. Knappen og QR-koden kan begge trykkes på. Skifter linket, skal `assets/mobilepay-qr.svg` laves igen, for QR-koden indeholder det samme link.
-
-### Kogebogen
-
-`kogebog/index.html`. Uniteds seneste kamp i Premier League vælger retten. Hvilken ret der hører til hvilket resultat, står i `RETTER` og `retFor` i `assets/ret.js`, som også bruges på forsiden. Opskrifter og jokes står i `OPSKRIFTER`, tegningerne i `TEGNING`, og æggeurets kommentarer i `SNAK` og `SLUT`. Opskrifterne skal kunne laves rigtigt, så ret mængder, tider og `ur` (minutter) med omtanke. `ekstra` er den ingrediens, målene bestemmer mængden af. `/kogebog/#suppe` åbner en bestemt ret.
 
 ### Køresimulatoren
 
