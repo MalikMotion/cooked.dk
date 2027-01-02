@@ -16,8 +16,6 @@ const KOMMENTARER=tr({
  pause:['Sæt vand over. Det hjælper ikke, men det er noget at lave.','Træneren leder efter de rigtige ord. Det kan tage hele pausen.','Femten minutter uden modgang. Nyd dem.','Eksperterne tegner pile på en skærm. Ingen af dem peger opad.'],
  venter:['Resultatet er på vej. Øv ansigtet imens.','Vi tæller efter en ekstra gang.','Din United-ven svarer ikke. Det kan betyde alt.','Resultatet kommer her, så snart vi har det.']
 });
-// Kampdagens program: minutter fra kampstart, og hvad der sker. Alle tider undtagen kampstart er cirka
-const PROGRAM=tr([[-180,'Håbet vågner.'],[-75,'Holdet bliver offentliggjort. Håbet sætter sig ned.'],[0,'Kampen går i gang. Skru ned for lyden.'],[47,'Pause. Drik et glas vand.'],[62,'Anden halvleg. Samme bekymringer.'],[112,'Slut. Find en undskyldning.']]);
 // Sedlen på tøjsnoren, mens der spilles. Tøjet er jo i brug. Der kommer en ny hvert sjette minut
 const SEDLER=tr([
  'Tøjet er i brug. Det bliver hængt til tørre senere.',
@@ -28,7 +26,6 @@ const SEDLER=tr([
  'Alt tøjet er til kamp. Målmanden glemte handskerne.',
  'Snoren er tom. Det er pokalskabet også.',
  'Hold snoren fri. Der bliver brug for mange lommetørklæder.']);
-const FORBEHOLD=tr('Vi følger uret, ikke målene. Resultatet kommer her bagefter.');
 
 const MIN=6e4,TZ=TIDSZONE,$=id=>document.getElementById(id);
 const dag=t=>new Date(t).toLocaleDateString(SPROGKODE,TZ),kl=t=>new Date(t).toLocaleTimeString(SPROGKODE,{hour:'2-digit',minute:'2-digit',...TZ});
@@ -42,13 +39,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(prefers-reduced-motion:no-preference){.kd-baand div{animation:kdrul 38s linear infinite}@keyframes kdrul{to{transform:translateX(-50%)}}}
 .kampdag .hero .copy{padding-top:36px}
 @media(max-width:430px){.kampdag .hero h1{font-size:min(11.7vw,46px)}}
-.kd-program{background:var(--yellow);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,34px)}
-.kd-program h3{margin:0 0 12px;font-weight:900;font-stretch:112%;font-size:clamp(23px,2.3vw,29px);line-height:1.05;letter-spacing:-.025em}
-.kd-program ol{list-style:none;margin:0;padding:0}
-.kd-program li{display:grid;grid-template-columns:5.1em 1fr;gap:10px;padding:9px 12px;margin-inline:-12px;border-radius:10px;font-weight:750;line-height:1.3}
-.kd-program li.gjort{opacity:.62}
-.kd-program li.nu{background:var(--ink);color:#fff}
-.kd-program p{margin:14px 0 0;font-size:16px}
 /* Tøjsnoren er tom under kampen. Kun sedlen hænger der */
 .kd-seddel{display:none}
 .kd-spiller .wash svg>.sw,.kd-spiller .wash svg>rect{display:none}
@@ -76,7 +66,6 @@ function skrivSeddel(t){
 // I brede, lave vinduer er der kun lidt plads under snoren. Så bliver sedlen mindre
 new ResizeObserver(()=>{const k=Math.max(.5,Math.min(1,(snor.clientHeight*Math.min(1700/snor.clientWidth,420/snor.clientHeight)-58)/285));seddel.parentNode.setAttribute('transform','translate(850 30) scale('+k.toFixed(3)+') rotate(-2) translate(-850 -30)')}).observe(snor.parentNode);
 document.fonts?.ready.then(()=>{const t=paaSeddel;paaSeddel='';if(t)skrivSeddel(t)});
-const program=document.createElement('div');program.className='kd-program';program.hidden=true;$('dom').after(program);
 
 const proeve=new URLSearchParams(location.search).get('kampdag');let skub=null;
 // Tiden, som siden regner med. Ved prøvevisning flyttes uret til det valgte sted på kampdagen
@@ -98,22 +87,14 @@ window.kampdag=(k,s,nu)=>{
  document.documentElement.classList.toggle('kampdag',!!fase);
  const spiller=fase==='under'||fase==='pause';document.documentElement.classList.toggle('kd-spiller',spiller);
  if(spiller)skrivSeddel(SEDLER[Math.floor(nu/(6*MIN))%SEDLER.length]);
- if(!fase){if(sidst){sidst='';program.hidden=true;$('naar').classList.remove('stor');$('dom').hidden=!s;hentStilling()}return null}
+ if(!fase){if(sidst){sidst='';$('naar').classList.remove('stor');$('dom').hidden=!s;hentStilling()}return null}
  const faerdig=!RUBRIK[fase],hold=kamp.hjemme?['Man. United',kamp.modstander]:[kamp.modstander,'Man. United'],start=Date.parse(kamp.start);
  saet('t1',TITLER[fase][0]);saet('t2',TITLER[fase][1]);
  const maal=kamp.hjemme?[kamp.for,kamp.imod]:[kamp.imod,kamp.for];
  saet('under',faerdig?hold[0]+' '+maal.join('-')+' '+hold[1]:hold.join(' – ')+(ENGELSK?', ':', kl.\u00a0')+kl(start));
  const ord=[tr(proeve?'Prøvevisning':'Kampdag'),$('under').textContent,tr(faerdig?'Slut':'Træk vejret'),tr('Hold afstand til United-fans')];
  if(ord.join()!==baandTekst){baandTekst=ord.join();const d=document.createElement('div');for(let i=0;i<8;i++)for(const o of ord){const e=document.createElement('span');e.textContent=o;d.append(e)}baand.replaceChildren(d)}
- $('dom').hidden=!faerdig;program.hidden=faerdig;
- if(!faerdig){
-  const min=(nu-start)/MIN;let her=-1;PROGRAM.forEach((p,i)=>{if(min>=p[0])her=i});
-  const n=kamp.start+her;
-  if(program.dataset.n!==n){program.dataset.n=n;
-   program.innerHTML='<h3>'+tr('Kampdagens program')+'</h3><ol></ol><p></p>';program.lastChild.textContent=FORBEHOLD;
-   PROGRAM.forEach(([m,t],i)=>{const li=document.createElement('li');if(i<her)li.className='gjort';if(i===her){li.className='nu';li.setAttribute('aria-current','step')}
-    for(const v of [(ENGELSK?(m?'c. ':''):m?'Ca. ':'Kl. ')+kl(m?Math.floor((start+m*MIN)/(5*MIN))*5*MIN:start),t]){const e=document.createElement('span');e.textContent=v;li.append(e)}program.children[1].append(li)})}
- }
+ $('dom').hidden=!faerdig;
  sidst=fase;
  $('naar').classList.toggle('stor',!faerdig);
  if(faerdig)return null;
