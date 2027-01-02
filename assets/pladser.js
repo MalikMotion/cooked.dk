@@ -5,16 +5,13 @@ function rudeForan(b){x.moveTo(W*.17,H*.1);x.lineTo(W*.83,H*.1);x.quadraticCurve
 let spurgt=0;
 inde=(t,bund)=>{plads==='b'?bagsaede(t,bund):forsaede(t,bund)};
 const ryst=t=>rolig.matches?0:Math.sin(t*7)*Math.min(1,v/15)*.9;
-function forsaede(t,bund){ // rattet til højre og kun førerens arme og hænder. Tobias vil ikke have resten af chaufføren med her
- const r=Math.min(H*.17,W*.2),X1=W-Math.min(r*.95,W*.13),y=bund+H*.1,ry=ryst(t)*2,w=r*.3;
- const p=a=>{const u=Math.cos(a)*r*.5,o=Math.sin(a)*r;return[X1+u*Math.cos(.18)+o*Math.sin(.18),y-u*Math.sin(.18)+o*Math.cos(.18)]}; // et sted på ratkransen
- const d=klem(rat*.55,-.6,.6),fj=p(-.75+d),na=p(Math.PI+.12+d);
- // Den fjerne arm ligger bag rattet, den nære foran
- const f0=[W+w*2,y+r*.25+ry],f1=[W+w*.4,y-r*.1+ry],n0=[W+w*1.6,y+r*1.05+ry],n1=[X1+r*.1,y+r*.95+ry];
- const gs=r*.37,my=H*.6,fjern=()=>arm(false,{e:fj,fra:f0,elb:f1,w:w*.95,hs:w*.74,side:-1,nav:[X1,y],op:[Math.min(X1+r*.1,W-gs),my-r*.25],op0:[W+w*2,y+r*.5],op1:[W+w*.6,y],s:gs*.9,ud:1,midt:[X1-r*1.2,my]});if(!udbrud)fjern();
- x.save();x.translate(X1,y);x.rotate(-.18);x.scale(.5,1);x.rotate(rat);krans(r);eger(r);x.restore();
- if(udbrud)fjern();else haand(fj,f1,w*.74,-1);
- arm(true,{e:na,fra:n0,elb:n1,w:w*1.2,hs:w*.9,side:-1,nav:[X1,y],op:[X1-r*1.35,my],op0:[W+w*1.2,H+w],op1:[X1-r*.55,y+r*.75],s:gs,ud:-1,midt:[X1-r*1.2,my]})}
+function forsaede(t,bund){ // man kigger lige frem. Rattet sidder i samme plan som instrumentbrættet, og kun førerens venstre arm er med (Tobias' ønske)
+ const r=Math.min(H*.2,W*.25),k=.9,X1=W+r*.1,y=bund+H*.13,ry=ryst(t)*2,w=r*.32,my=H*.6;
+ // Skærmen over instrumenterne
+ x.fillStyle=nat?'#1c1317':'#2b2125';x.beginPath();x.moveTo(X1-r*1.16,H+9);x.bezierCurveTo(X1-r*1.1,y-r*.72,X1-r*.66,y-r*.86,X1,y-r*.86);x.lineTo(W+9,y-r*.86);x.lineTo(W+9,H+9);x.fill();x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;x.stroke();
+ x.save();x.translate(X1,y);x.scale(k,1);x.rotate(rat);krans(r);eger(r);x.restore();
+ const a=Math.PI+.42+klem(rat*.55,-.5,.5),e=[X1+Math.cos(a)*r*k,y+Math.sin(a)*r+ry*.3];
+ arm(true,{e,fra:[W+w*1.1,H+w*1.2],elb:[W-r*.28,H-w*.1+ry],w,hs:r*.25,side:-1,nav:[X1-r*.16,y],op:[Math.min(W-r*1.45,W*.74),my],op0:[W+w*.6,H+w*1.6],op1:[W-r*.72,H*.93],s:r*.37,ud:-1,midt:[W-r*1.3,my]})}
 function bagsaede(t,bund){
  // Kabinen med forrude og to sideruder
  x.beginPath();x.rect(0,0,W,H);rudeForan(bund);for(const s of[0,1]){const q=a=>s?W-a*W:a*W;x.moveTo(q(0),H*.17);x.lineTo(q(.085),H*.14);x.lineTo(q(.028),bund-H*.01);x.lineTo(q(0),bund);x.closePath()}

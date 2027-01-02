@@ -17,7 +17,7 @@ function flytKoe(dt){
  foran=foran.filter(b=>b.d-m<235&&b.d>m+1&&b.d<R.slut+55)}
 /* ---------- Udbruddet ---------- */
 const HORN=[[[0,.16]],[[0,.13],[.24,.15]],[[0,.9]],[[0,.12],[.2,.12],[.4,.55]]]; // [start, længde] i sekunder. Lydene laves af scripts/radio/dyt.py
-// Armbevægelserne. b(t) giver [x, y, drejning] i håndstørrelser. Plus er udad og nedad. to = begge arme
+// Armbevægelserne. b(t) giver [x, y, drejning] i håndstørrelser. Plus er udad og nedad. to = begge arme, og dem bruges ikke fra forsædet, hvor man kun ser den venstre arm
 const sin=Math.sin,GESTIK={
  hvad:{h:'aaben',b:t=>[.15*sin(t*4.5),-.35*Math.abs(sin(t*8)),.5+.16*sin(t*8)]}, // hvad laver du?
  kom:{h:'flad',b:t=>[.5*sin(t*8.5),.18*Math.cos(t*17),.7*sin(t*8.5-.5)]}, // kom så, kom så
@@ -29,7 +29,7 @@ const sin=Math.sin,GESTIK={
 const TEGNENE=['#','@','?','%','&','*','$','spiral','lyn','stjerne','kranie'],VARER=2.7;
 const poser={};function traek(navn,l){const p=poser[navn]??={b:[],s:null};if(!p.b.length){p.b=l.slice().sort(()=>Math.random()-.5);if(p.b.at(-1)===p.s)p.b.unshift(p.b.pop())}return p.s=p.b.pop()} // aldrig det samme to gange i træk
 function eksploder(){const h=traek('horn',HORN.map((_,i)=>i)),n=4+(Math.random()*2|0),s=[];for(let i=0;i<n;i++)s.push(traek('tegn',TEGNENE));s.push(...vaelg([['!'],['!','?'],['!','!']]));
- udbrud={fra:krop.t,g:traek('gestik',Object.keys(GESTIK)),h,s,sk:s.map(()=>Math.random()-.5)};if(!rolig.matches)krop.dv+=14;dytLyd(h);
+ udbrud={fra:krop.t,g:plads==='p'?traek('enarm',Object.keys(GESTIK).filter(g=>!GESTIK[g].to)):traek('gestik',Object.keys(GESTIK)),h,s,sk:s.map(()=>Math.random()-.5)};if(!rolig.matches)krop.dv+=14;dytLyd(h);
  if(plads==='b'&&!svar)svarOejne(['.'.repeat(32)],[vaelg(['raser','maaber'])])}
 function utaalmodig(q){if(q.drys&&q.holdt>=(q.naeste??=q.vent-q.sov+1.1)&&q.holdt<q.vent-foran.length*.9-.6){q.naeste+=VARER+.35+Math.random()*.3;eksploder()}}
 let hornEl=null;
@@ -41,11 +41,11 @@ const loeft=(t,d)=>{if(rolig.matches)return 1;if(t<.1)return-.09*sin(t/.1*Math.P
    op = hvor hånden ender, op0/op1 = skulder og albue, når armen er løftet, s = håndens størrelse, ud = 1 hvis udad er mod højre, midt = hvor to hænder mødes */
 function arm(hoved,o){
  const u=udbrud,t=u?krop.t-u.fra:0,mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
- if(u){const G=GESTIK[u.g],start=G.to?Math.min(.7,hornTid(u.h)+.12):hoved?.12:9,tg=t-start;
+ if(u){const G=GESTIK[u.g],start=G.to||plads==='p'?Math.min(.7,hornTid(u.h)+.12):hoved?.12:9,tg=t-start;
   if((hoved||G.to)&&tg>0&&tg<VARER-start){const l=loeft(tg,VARER-start),b=rolig.matches?G.b(.35):G.b(Math.max(0,tg-.3)),pg=G.h==='peg'&&plads!=='f'?-1:1,k=klem(l,0,1)*klem((tg-.15)/.3,0,1),maal=G.ind?[o.midt[0]+o.ud*o.s*.5,o.midt[1]]:o.op,
     p=mix(o.e,[maal[0]+o.ud*pg*b[0]*o.s*k,maal[1]+b[1]*o.s*k],l),f=mix(o.fra,o.op0,klem(l,0,1)),e=mix(o.elb,o.op1,klem(l,0,1)),g=Math.atan2(p[1]-e[1],p[0]-e[0]),c0=Math.cos(g)*o.w*.8,s0=sin(g)*o.w*.8;
    aermet(f,e,[p[0]+c0,p[1]+s0],o.w);x.save();x.translate(...p);x.rotate((g+Math.PI/2)*.45+o.ud*pg*b[2]*k);x.scale(o.ud,1);gesthaand(o.s*(.8+.2*klem(l,0,1.1)),G.h);x.restore();return}
-  const slut=hornTid(u.h)+.2;if(!hoved&&t<slut&&!rolig.matches){const a=klem(t/.07,0,1)*klem((slut-t)/.13,0,1),ned=trykker(t),p=mix(o.e,o.nav,a*(ned?1:.86));aermet(o.fra,o.elb,p,o.w);haand(p,o.elb,o.hs*(ned?1:1.14),o.side);return}}
+  const slut=hornTid(u.h)+.2;if((!hoved||plads==='p')&&t<slut&&!rolig.matches){const a=klem(t/.07,0,1)*klem((slut-t)/.13,0,1),ned=trykker(t),p=mix(o.e,o.nav,a*(ned?1:.86));aermet(o.fra,o.elb,p,o.w);haand(p,o.elb,o.hs*(ned?1:1.14),o.side);return}}
  aermet(o.fra,o.elb,o.e,o.w);haand(o.e,o.fra,o.hs,o.side)}
 function gesthaand(s,h){ // håndleddet er (0,0), og fingrene peger op. Tommelen er til venstre
  const hud=nat?'#d9ae1c':'#ffd21f',sk=nat?'#b98f12':'#eab30c',k=Math.max(2,s*.11),led=[];x.lineCap=x.lineJoin='round';
