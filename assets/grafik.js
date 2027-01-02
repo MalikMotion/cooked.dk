@@ -106,7 +106,7 @@ function eger(r){ // tre eger og navet
  x.fillStyle='#2b2b31';x.strokeStyle='#17171a';x.lineWidth=r*.03;for(const a of[Math.PI+.16,-.16,Math.PI/2]){x.save();x.rotate(a);x.beginPath();x.moveTo(r*.2,-r*.17);x.quadraticCurveTo(r*.5,-r*.07,r*.93,-r*.1);x.lineTo(r*.93,r*.1);x.quadraticCurveTo(r*.5,r*.07,r*.2,r*.17);x.closePath();x.fill();x.stroke();x.restore()}
  x.fillStyle=metal(0,r*.34,'#4a4a53','#26262b');x.beginPath();x.roundRect(-r*.38,-r*.3,r*.76,r*.58,r*.2);x.fill();x.stroke()}
 function foererplads(t,bund){ // instrumenter, rat og dine egne hænder
- const rr=Math.min(H*.215,W*.27),ry=H+rr*.3,h=krop.dyk*.5;
+ const rr=Math.min(H*.215,W*.27),ry=H+rr*.06,h=krop.dyk*.5;
  x.fillStyle=nat?'#1c1317':'#2b2125';x.beginPath();x.moveTo(cx-rr*1.12,H+9);x.bezierCurveTo(cx-rr*1.02,ry-rr*1.06,cx-rr*.6,ry-rr*1.13,cx,ry-rr*1.13);x.bezierCurveTo(cx+rr*.6,ry-rr*1.13,cx+rr*1.02,ry-rr*1.06,cx+rr*1.12,H+9);x.fill();x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;x.stroke();
  const top=ry-rr*.5;urskive(cx-rr*.4,top,rr*.3,v*2.237/120);urskive(cx+rr*.4,top,rr*.3,v<.5?.11:.2+((v%9)/9)*.38);
  // Ventilen i højre side
@@ -114,8 +114,8 @@ function foererplads(t,bund){ // instrumenter, rat og dine egne hænder
  x.save();x.translate(cx,ry+h);x.save();x.rotate(rat);krans(rr);eger(rr);
  x.fillStyle='#ffd21f';x.beginPath();x.arc(0,-rr*.02,rr*.2,0,7);x.fill();x.strokeStyle='#1b0508';x.lineWidth=rr*.035;x.stroke();x.lineCap='round';x.beginPath();for(const s of[-1,1]){x.moveTo(s*rr*.07,-rr*.09);x.lineTo(s*rr*.07,-rr*.03)}x.moveTo(-rr*.085,rr*.085);x.quadraticCurveTo(0,rr*.01,rr*.085,rr*.085);x.stroke();x.restore();
  // Hænderne følger rattet et stykke og glider så tilbage i kransen
- const d=klem(rat*.7,-.55,.55),gs=rr*.37,tlf=8+klem(H*.42,140,230)*.66+gs;for(const s of[-1,1]){const a=-Math.PI/2+s*.92+d,e=[Math.cos(a)*rr,Math.sin(a)*rr],gx=s<0?Math.max(-rr*1.4,tlf-cx):Math.min(rr*1.4,W-cx-gs*1.2);
-  arm(s>0,{e,fra:[s*rr*1.5,rr*.55],elb:[s*rr*1.42,-rr*.12],w:rr*.34,hs:rr*.25,side:s,nav:[s*rr*.12,0],op:[gx,H*.66-ry],op0:[gx+s*rr*.7,rr*.9],op1:[gx+s*rr*.5,-rr*.05],s:gs,ud:s,midt:[rr*.2,H*.66-ry]})}
+ const d=klem(rat*.7,-.55,.55),gs=rr*.37,tlf=8+klem(H*.42,140,230)*.66+gs;for(const s of[-1,1]){const a=-Math.PI/2+s*.86+d,e=[Math.cos(a)*rr*1.03,Math.sin(a)*rr*1.03],gx=s<0?Math.max(-rr*1.4,tlf-cx):Math.min(rr*1.4,W-cx-gs*1.2);
+  arm(s>0,{pov:-s*.3+d*.6,e,fra:[s*rr*1.75,rr*1.5],elb:[s*rr*1.42,rr*.45],w:rr*.34,hs:rr*.27,side:s,nav:[s*rr*.1,rr*.16],op:[gx,H*.66-ry],op0:[gx+s*rr*.7,rr*.9],op1:[gx+s*rr*.5,-rr*.05],s:gs,ud:s,midt:[rr*.2,H*.66-ry]})}
  x.restore()}
 function aermet(a,b,e,w){const q=Math.hypot(e[0]-b[0],e[1]-b[1])||1,u=[e[0]-(e[0]-b[0])/q*w*.95,e[1]-(e[1]-b[1])/q*w*.95],vej=()=>{x.beginPath();x.moveTo(...a);x.quadraticCurveTo(b[0],b[1],u[0],u[1]);x.stroke()};x.lineCap='round';x.strokeStyle='#1b0508';x.lineWidth=w+5;vej();x.strokeStyle=nat?'#8f0e18':'#b90e19';x.lineWidth=w;vej();x.save();x.translate(-w*.1,-w*.12);x.strokeStyle=nat?'#a8121d':'#d5121e';x.lineWidth=w*.66;vej();x.restore()}
 function haand(e,fra,s,side=-1){ // set fra håndryggen: manchet, håndryg, fire fingre om kransen og en tommel
@@ -124,6 +124,13 @@ function haand(e,fra,s,side=-1){ // set fra håndryggen: manchet, håndryg, fire
  x.fillStyle=sk;x.beginPath();x.ellipse(-s*.12,s*.62,s*.5,s*.2,-.5,0,7);x.fill();x.stroke();
  x.fillStyle=hud;x.beginPath();x.moveTo(-s*1.2,-s*.46);x.quadraticCurveTo(-s*.5,-s*.72,s*.1,-s*.62);x.lineTo(s*.1,s*.56);x.quadraticCurveTo(-s*.6,s*.66,-s*1.2,s*.46);x.closePath();x.fill();x.stroke();
  for(let i=0;i<4;i++){const y=(-.62+i*.3)*s,l=[.36,.44,.42,.32][i]*s;x.beginPath();x.roundRect(-s*.1,y,l,s*.31,s*.15);x.fill();x.stroke()}x.fillRect(-s*.2,-s*.53,s*.2,s*1);x.restore()}
+function greb(s,side,v){ // en hånd om rattet, set af den, der selv kører. (0,0) er kransen, op er væk fra én selv. Fingrene går over kransen og om bag den, tommelen ligger på indersiden
+ const hud=nat?'#d9ae1c':'#ffd21f',sk=nat?'#b98f12':'#eab30c',k=Math.max(2,s*.1);x.save();x.rotate(v);x.scale(side,1);x.strokeStyle='#1b0508';x.lineWidth=k;x.lineJoin=x.lineCap='round';
+ x.fillStyle=nat?'#b9bcc0':'#fff';x.beginPath();x.roundRect(-s*.56,s*.92,s*1.16,s*.42,s*.14);x.fill();x.stroke();
+ x.fillStyle=sk;for(let i=0;i<4;i++){const a=(-.5+i*.36)*s,y=[-.66,-.74,-.68,-.5][i]*s;x.beginPath();x.roundRect(a-s*.19,y,s*.38,s*.7,s*.17);x.fill();x.stroke()}
+ x.fillStyle=hud;x.beginPath();x.moveTo(-s*.46,s*1.02);x.bezierCurveTo(-s*.5,s*.66,-s*.74,s*.4,-s*.7,-s*.12);x.quadraticCurveTo(-s*.66,-s*.4,-s*.42,-s*.38);x.quadraticCurveTo(-s*.1,-s*.5,s*.2,-s*.4);x.quadraticCurveTo(s*.66,-s*.36,s*.76,-s*.08);x.bezierCurveTo(s*.78,s*.4,s*.58,s*.7,s*.5,s*1.02);x.closePath();x.fill();x.stroke();
+ x.lineWidth=k*.7;x.strokeStyle='rgba(120,80,0,.6)';x.beginPath();for(let i=0;i<4;i++){const a=(-.5+i*.36)*s,y=[-.16,-.22,-.18,-.04][i]*s;x.moveTo(a-s*.1,y);x.quadraticCurveTo(a,y-s*.09,a+s*.1,y)}x.stroke();
+ x.lineWidth=k;x.strokeStyle='#1b0508';x.fillStyle=hud;x.beginPath();x.moveTo(-s*.5,s*.66);x.bezierCurveTo(-s*.86,s*.56,-s*1.08,s*.22,-s*1.16,-s*.16);x.bezierCurveTo(-s*1.2,-s*.44,-s*.86,-s*.48,-s*.8,-s*.2);x.bezierCurveTo(-s*.76,s*0,-s*.66,s*.12,-s*.44,s*.22);x.stroke();x.fill();x.restore()}
 function spejlet(t,X0){ // bakspejlet med holdet på bagsædet
  const sw=Math.min(W*.47,250,H*.72),sh=sw*.27,sy=Math.max(11,H*.03)+krop.dyk*.3,y0=sy+sh;x.fillStyle='#17171a';x.beginPath();x.moveTo(X0-7,-9);x.lineTo(X0+7,-9);x.lineTo(X0+11,sy+4);x.lineTo(X0-11,sy+4);x.fill();
  x.fillStyle=metal(sy+sh/2,sh*.6,'#4a3f44','#1b0f13');x.beginPath();x.roundRect(X0-sw/2-5,sy-5,sw+10,sh+10,sh*.3);x.fill();x.strokeStyle='#1b0508';x.lineWidth=2.5;x.stroke();

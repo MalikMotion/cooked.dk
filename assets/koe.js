@@ -38,14 +38,16 @@ function dytLyd(i){if(!hornEl)return;hornEl.src=`../assets/radio/dyt${i+1}.mp3`;
 const hornTid=h=>{const q=HORN[h].at(-1);return q[0]+q[1]},trykker=t=>udbrud&&HORN[udbrud.h].some(([s,d])=>t>=s+.06&&t<s+d+.06);
 const loeft=(t,d)=>{if(rolig.matches)return 1;if(t<.1)return-.09*sin(t/.1*Math.PI/2);if(t<d-.34){const u=t-.1;return 1-Math.exp(-u*11)*(1.09*Math.cos(u*15))}const u=klem((d-t)/.34,0,1);return u*u*(3-2*u)}; // tager tilløb, skyder forbi og falder på plads
 /* En arm med hånd. o: e = grebet på rattet, fra/elb = skulder og albue, w = ærmets bredde, hs/side = haand(), nav = hornet,
-   op = hvor hånden ender, op0/op1 = skulder og albue, når armen er løftet, s = håndens størrelse, ud = 1 hvis udad er mod højre, midt = hvor to hænder mødes */
+   op = hvor hånden ender, op0/op1 = skulder og albue, når armen er løftet, s = håndens størrelse, pov = håndens hældning, når det er ens egne hænder, ud = 1 hvis udad er mod højre, midt = hvor to hænder mødes */
 function arm(hoved,o){
  const u=udbrud,t=u?krop.t-u.fra:0,mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+ const h0=o.pov===undefined?o.e:[o.e[0]-sin(o.pov)*o.hs,o.e[1]+Math.cos(o.pov)*o.hs],forlaeng=(a,b)=>{const g=Math.atan2(b[1]-a[1],b[0]-a[0]);return[b[0]+Math.cos(g)*o.w*.8,b[1]+sin(g)*o.w*.8]}; // h0 = håndleddet
  if(u){const G=GESTIK[u.g],start=G.to||plads==='p'?Math.min(.7,hornTid(u.h)+.12):hoved?.12:9,tg=t-start;
   if((hoved||G.to)&&tg>0&&tg<VARER-start){const l=loeft(tg,VARER-start),b=rolig.matches?G.b(.35):G.b(Math.max(0,tg-.3)),pg=G.h==='peg'&&plads!=='f'?-1:1,k=klem(l,0,1)*klem((tg-.15)/.3,0,1),maal=G.ind?[o.midt[0]+o.ud*o.s*.5,o.midt[1]]:o.op,
-    p=mix(o.e,[maal[0]+o.ud*pg*b[0]*o.s*k,maal[1]+b[1]*o.s*k],l),f=mix(o.fra,o.op0,klem(l,0,1)),e=mix(o.elb,o.op1,klem(l,0,1)),g=Math.atan2(p[1]-e[1],p[0]-e[0]),c0=Math.cos(g)*o.w*.8,s0=sin(g)*o.w*.8;
+    p=mix(h0,[maal[0]+o.ud*pg*b[0]*o.s*k,maal[1]+b[1]*o.s*k],l),f=mix(o.fra,o.op0,klem(l,0,1)),e=mix(o.elb,o.op1,klem(l,0,1)),g=Math.atan2(p[1]-e[1],p[0]-e[0]),c0=Math.cos(g)*o.w*.8,s0=sin(g)*o.w*.8;
    aermet(f,e,[p[0]+c0,p[1]+s0],o.w);x.save();x.translate(...p);x.rotate((g+Math.PI/2)*.45+o.ud*pg*b[2]*k);x.scale(o.ud,1);gesthaand(o.s*(.8+.2*klem(l,0,1.1)),G.h);x.restore();return}
-  const slut=hornTid(u.h)+.2;if((!hoved||plads==='p')&&t<slut&&!rolig.matches){const a=klem(t/.07,0,1)*klem((slut-t)/.13,0,1),ned=trykker(t),p=mix(o.e,o.nav,a*(ned?1:.86));aermet(o.fra,o.elb,p,o.w);haand(p,o.elb,o.hs*(ned?1:1.14),o.side);return}}
+  const slut=hornTid(u.h)+.2;if((!hoved||plads==='p')&&t<slut&&!rolig.matches){const a=klem(t/.07,0,1)*klem((slut-t)/.13,0,1),ned=trykker(t),p=mix(h0,o.nav,a*(ned?1:.86));if(o.pov!==undefined){const z=ned?1:1.12;aermet(o.fra,o.elb,forlaeng(o.elb,p),o.w);x.save();x.translate(...p);x.rotate(o.pov*(1-a*.3));x.scale(o.side*z,z*(1-.2*a));gesthaand(o.hs*1.15,'flad');x.restore();return}aermet(o.fra,o.elb,p,o.w);haand(p,o.elb,o.hs*(ned?1:1.14),o.side);return}}
+ if(o.pov!==undefined){aermet(o.fra,o.elb,forlaeng(o.elb,h0),o.w);x.save();x.translate(...o.e);greb(o.hs,o.side,o.pov);x.restore();return}
  aermet(o.fra,o.elb,o.e,o.w);haand(o.e,o.fra,o.hs,o.side)}
 function gesthaand(s,h){ // håndleddet er (0,0), og fingrene peger op. Tommelen er til venstre
  const hud=nat?'#d9ae1c':'#ffd21f',sk=nat?'#b98f12':'#eab30c',k=Math.max(2,s*.11),led=[];x.lineCap=x.lineJoin='round';
