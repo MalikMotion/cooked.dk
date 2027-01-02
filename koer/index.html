@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Kør turen selv | Survival Watch</title>
-<script src="../assets/sprog.js?v=36"></script>
+<script src="../assets/sprog.js?v=37"></script>
 <meta name="description" content="Kør fra Old Trafford til næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
 <meta property="og:title" content="Kør turen selv">
 <meta property="og:description" content="Næste stop er næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
@@ -24,6 +24,7 @@
 .bane{position:relative;flex:1;min-height:0;overflow:hidden}
 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tale{position:absolute;left:50%;top:clamp(74px,17%,110px);transform:translateX(-50%);max-width:min(420px,calc(100% - 28px));width:max-content;background:#fff;border-radius:14px;padding:10px 16px;font-weight:800;font-size:17px;line-height:1.25;text-align:center;box-shadow:0 0 0 3px var(--ink);opacity:0;transition:opacity .25s;pointer-events:none}
+.tale.gps{background:#14663a;color:#fff}.tale.gps::before{content:"";display:inline-block;width:13px;height:15px;margin:0 8px -2px 0;background:#fff;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%)}
 .tale.vis{opacity:1}.ramme[data-plads=b] .tale{top:clamp(84px,24%,136px)}
 .greb{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;background:var(--ink)}
 .greb button{height:60px;border:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:900;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -47,6 +48,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .tlf{position:absolute;left:8px;bottom:8px;height:clamp(140px,42%,230px);aspect-ratio:.66;padding:4px;border:0;border-radius:13px;background:#0d0d0f;box-shadow:0 0 0 2px #77777f,0 0 0 4px var(--ink);-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){.tlf{bottom:clamp(8px,100% - 290px,25%)}}
 .tlf.stor{bottom:8px;height:clamp(min(190px,100% - 16px),100% - 70px,430px);aspect-ratio:.72;padding:6px;border-radius:20px}.tlf canvas{position:static;border-radius:10px;touch-action:manipulation}.tlf.stor canvas{border-radius:15px}
+.lydknap{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 3px var(--ink);-webkit-tap-highlight-color:transparent}.lydknap[aria-pressed=true] .fra,.lydknap[aria-pressed=false] .til{display:none}
 .sluk{position:absolute;left:10px;top:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 3px var(--ink)}.sluk[hidden]{display:none}
 .saeder{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 10px 0;padding:4px;border-radius:12px;background:var(--ink)}
 .saeder button{height:40px;min-width:0;border:0;border-radius:9px;background:none;color:#fff;font-weight:800;font-size:16px}.saeder [aria-pressed=true]{background:var(--yellow);color:var(--ink)}
@@ -73,7 +75,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 .laage::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:9px;margin-left:-32px;border-radius:6px 6px 0 0;background:var(--yellow)}
 .laage p{flex:1;margin:0;font-size:17px;font-weight:650;line-height:1.25}.laage p b{font-weight:900;color:var(--yellow)}
 .laage button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
-.ramme:has(.kort:not([hidden])) :is(.rum,.rumknap,.radio,.radioknap,.sluk,.tlf){display:none}
+.ramme:has(.kort:not([hidden])) :is(.rum,.rumknap,.radio,.radioknap,.sluk,.lydknap,.tlf){display:none}
 .kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 0 0 4px var(--ink);padding:clamp(18px,3.4vw,28px);z-index:2}
 .kort h1,.kort h2{font-size:clamp(28px,5vw,42px)}
 .kort p{margin-top:10px;font-size:17px;line-height:1.4}
@@ -106,6 +108,7 @@ footer{padding-block:28px}
    <button class="rumknap" id="rumKnap" aria-expanded="false" aria-controls="rum">Handskerum</button>
    <button class="radioknap" id="radioKnap" aria-expanded="false" aria-controls="radio" aria-label="Radio"><canvas id="mini" aria-hidden="true"></canvas></button>
    <button class="sluk" id="sluk" aria-label="Sluk radioen" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 18V5l11-2v12M3 3l18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="18" r="3.5" fill="currentColor"/></svg></button>
+   <button class="lydknap" id="lydKnap" aria-pressed="true" aria-label="Lyd fra GPS og horn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5v5h4l5 4.5V5L7 9.5Z" fill="currentColor"/><path class="til" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6a8.5 8.5 0 0 1 0 12"/><path class="fra" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
    <section class="radio" id="radio" aria-label="Radio" hidden><div class="skaerm"><canvas id="rSkaerm" aria-hidden="true"></canvas><p id="rTekst" aria-live="polite"></p></div><div class="kan" id="rKan" role="group" aria-label="Kanaler"></div><div class="knapper"><button id="rSluk" aria-label="Sluk radioen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button><button id="rLuk" aria-label="Luk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div></section>
    <section class="rum" id="rum" aria-label="Handskerum" hidden><div class="hul"><svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400L362 12H38Z" fill="#242b32"/><path d="M38 12H362V90H38Z" fill="#56616c"/><path d="M0 150L38 90H362L400 150Z" fill="#7f8b96"/><path d="M38 12V90M362 12V90M38 90H362M0 150 38 90M400 150 362 90" stroke="#2c343b" stroke-width="2"/><path d="M200 12L330 90H70Z" fill="#ffe9a0" opacity=".2"/><path d="M178 8H222V16H178Z" fill="#ffe9a0"/><path d="M62 90L70 38 134 46 128 90Z" fill="#dfe5dc" stroke="#1b0508" stroke-width="2"/><path d="M82 54 118 58M80 66 116 69M79 77 100 79" stroke="#8a8f86" stroke-width="3"/><path d="M262 90 256 50 322 40 330 90Z" fill="#b9323a" stroke="#1b0508" stroke-width="2"/><path d="M272 62 308 56" stroke="#fff" stroke-width="4"/><path d="M20 136Q70 116 110 134T206 128 300 138 372 122" fill="none" stroke="#1b0508" stroke-width="3"/></svg><div class="hylde" id="hylde"></div></div><div class="laage" id="laage"><p id="rumT" aria-live="polite"></p><button id="rumLuk" aria-label="Luk handskerummet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div></section>
    <div class="kort" id="start"><h1>Kør turen selv.</h1><p>Vælg en af næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.</p><fieldset class="byer" id="byer" aria-label="Destination"></fieldset><div class="acts"><button class="btn red" id="afsted">Sæt dig ind</button></div><p class="lille">Bilen trækker til siden. Det gør holdet også.</p></div>
@@ -125,13 +128,14 @@ footer{padding-block:28px}
 <script>sprogSide()</script>
 <script src="../assets/rutekort.js?v=5"></script>
 <script src="../assets/grafik.js?v=3"></script>
-<script src="../assets/koe.js?v=4"></script>
-<script src="../assets/koer.js?v=9"></script>
+<script src="../assets/koe.js?v=5"></script>
+<script src="../assets/koer.js?v=10"></script>
 <script src="../assets/handskerum.js?v=5"></script>
 <script src="../assets/radioskaerm.js?v=2"></script>
 <script src="../assets/spejl.js?v=5"></script>
 <script src="../assets/pladser.js?v=8"></script>
 <script src="../assets/gps.js?v=1"></script>
+<script src="../assets/gpsstemme.js?v=1"></script>
 <script src="../assets/menu.js?v=10" defer></script>
 </body>
 </html>

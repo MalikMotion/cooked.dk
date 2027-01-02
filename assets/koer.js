@@ -142,7 +142,7 @@ let skilte=[];
 function saetSkilte(){skilte=[];const f=km=>type(km*1000)===3?'#d5121e':type(km*1000)?'#14663a':'#1d5fa8';
  skilte.push({m:150,a:'Old Trafford',b:tr('Farvel'),f:'#14663a'});for(let km=3;km<by.km-1;km+=km<10?3:6)skilte.push({m:km*1000,a:by.navn,b:kmTekst(by.km-km),f:f(km)});
  for(let i=0,km=5;km<by.km-3;km+=11,i++)skilte.push({m:km*1000-400,...[{a:'Championship',b:tr('Lige ud')},{a:'Europa',b:tr('Forkert vej')},{a:tr('Rasteplads'),b:tr('Undskyldninger')}][i%3],f:'#d5121e'})}
-function sig(t,tid=5){$('tale').textContent=t;$('tale').classList.add('vis');taleTid=tid}
+function sig(t,tid=5){$('tale').textContent=t;$('tale').classList.remove('gps');$('tale').classList.add('vis');taleTid=tid}
 function adresse(){history.replaceState(null,'',location.pathname+location.search+'#'+by.id+(m>50?'/'+(m/1000).toFixed(2)+'/'+Math.round(sek):''))}
 const kl=ms=>new Date(ms).toLocaleTimeString(SPROGKODE,{hour:'2-digit',minute:'2-digit'});
 // Hvor mange sekunder resten af turen tager i den fart, trafikken har
