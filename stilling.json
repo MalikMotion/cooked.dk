@@ -1,5 +1,5 @@
 {
- "tjekket": "2027-01-02T13:29:07.226Z",
+ "tjekket": "2027-01-02T14:35:48.199Z",
  "hold": [
   {
    "plads": 1,
@@ -87,16 +87,16 @@
   },
   {
    "plads": 15,
+   "navn": "Sunderland",
+   "kampe": 18,
+   "point": 17
+  },
+  {
+   "plads": 16,
    "navn": "Man. United",
    "kampe": 19,
    "point": 17,
    "united": true
-  },
-  {
-   "plads": 16,
-   "navn": "Sunderland",
-   "kampe": 18,
-   "point": 17
   },
   {
    "plads": 17,
@@ -125,13 +125,13 @@
  ],
  "kampe": {
   "seneste": {
-   "start": "2026-12-30T19:30:00Z",
-   "runde": 18,
-   "hjemme": true,
-   "modstander": "Sunderland",
-   "sted": "Old Trafford",
+   "start": "2027-01-02T12:30:00Z",
+   "runde": 19,
+   "hjemme": false,
+   "modstander": "Brighton",
+   "sted": "American Express Stadium",
    "for": 2,
-   "imod": 0
+   "imod": 4
   },
   "sejr": {
    "start": "2026-12-30T19:30:00Z",
@@ -143,14 +143,6 @@
    "imod": 0
   },
   "naeste": [
-   {
-    "start": "2027-01-02T12:30:00Z",
-    "runde": 19,
-    "hjemme": false,
-    "modstander": "Brighton",
-    "sted": "American Express Stadium",
-    "fast": true
-   },
    {
     "start": "2027-01-07T20:00:00Z",
     "runde": 20,
@@ -174,6 +166,14 @@
     "modstander": "Liverpool",
     "sted": "Old Trafford",
     "fast": true
+   },
+   {
+    "start": "2027-02-01T20:00:00Z",
+    "runde": 23,
+    "hjemme": false,
+    "modstander": "Brentford",
+    "sted": "Gtech Community Stadium",
+    "fast": true
    }
   ]
  },
@@ -181,13 +181,130 @@
   "start": 2026,
   "kampe": 19,
   "sejre": 4,
-  "maal": 25,
-  "imod": 36,
+  "maal": 27,
+  "imod": 39,
   "straffe": 3,
   "kort": {
    "kampe": 18,
    "hjoerne": 104,
    "gule": 42
-  }
+  },
+  "nuller": 2,
+  "forloeb": [
+   {
+    "m": "Hull City",
+    "h": false,
+    "f": 0,
+    "i": 2
+   },
+   {
+    "m": "Ipswich Town",
+    "h": true,
+    "f": 5,
+    "i": 2
+   },
+   {
+    "m": "Everton",
+    "h": false,
+    "f": 2,
+    "i": 2
+   },
+   {
+    "m": "Man. City",
+    "h": true,
+    "f": 0,
+    "i": 1
+   },
+   {
+    "m": "Fulham",
+    "h": false,
+    "f": 1,
+    "i": 1
+   },
+   {
+    "m": "Tottenham",
+    "h": true,
+    "f": 1,
+    "i": 1
+   },
+   {
+    "m": "Leeds United",
+    "h": false,
+    "f": 1,
+    "i": 1
+   },
+   {
+    "m": "Bournemouth",
+    "h": true,
+    "f": 0,
+    "i": 3
+   },
+   {
+    "m": "Chelsea",
+    "h": false,
+    "f": 0,
+    "i": 2
+   },
+   {
+    "m": "Aston Villa",
+    "h": true,
+    "f": 4,
+    "i": 4
+   },
+   {
+    "m": "Liverpool",
+    "h": false,
+    "f": 0,
+    "i": 4
+   },
+   {
+    "m": "Brentford",
+    "h": true,
+    "f": 0,
+    "i": 4
+   },
+   {
+    "m": "Newcastle",
+    "h": false,
+    "f": 1,
+    "i": 2
+   },
+   {
+    "m": "Coventry City",
+    "h": true,
+    "f": 3,
+    "i": 1
+   },
+   {
+    "m": "Crystal Palace",
+    "h": false,
+    "f": 1,
+    "i": 2
+   },
+   {
+    "m": "Arsenal",
+    "h": false,
+    "f": 2,
+    "i": 3
+   },
+   {
+    "m": "Nottingham Forest",
+    "h": true,
+    "f": 2,
+    "i": 0
+   },
+   {
+    "m": "Sunderland",
+    "h": true,
+    "f": 2,
+    "i": 0
+   },
+   {
+    "m": "Brighton",
+    "h": false,
+    "f": 2,
+    "i": 4
+   }
+  ]
  }
 }
