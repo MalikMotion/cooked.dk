@@ -34,7 +34,7 @@ function plan(b,d){
  // Skarpe sving uden for rundkørsler er vejkryds: de gamle veje fortsætter ligeud og bagud
  const sving=[],iRund=m=>d.rund.some(q=>m>q[0]-25&&m<q[1]+25);for(let i=12;i<N-12;i++){const f=Math.abs(th[i+10]-th[i-10]);if(f>.85&&ty[i]>1&&!iRund(i*DS)){let n=i;while(n<Math.min(N-12,i+20)&&Math.abs(kr[n+1])>=Math.abs(kr[n]))n++;sving.push(n*DS);i=n+25}}
  // Lyskryds. Placeringen er rigtig, men hvilke der er røde, og hvor længe, er opdigtet. Ventetiden er en del af den rigtige køretid
- lys=d.lys.filter(q=>q<d.km*1000-40).map((p,n)=>({m:p,roed:!n||hash(n+b.km)<.6,vent:10+hash(n*3+b.km)*14,holdt:0}));
+ lys=d.lys.filter(q=>q<d.km*1000-40).map((p,n)=>({m:p,roed:!n||hash(n+b.km)<.6,vent:10+hash(n*3+b.km)*14,holdt:0,sov:0})).map((q,n)=>saetKoe(q,n,b.km));
  const vent=lys.reduce((s,q)=>s+(q.roed?q.vent+TAB:0),0),vm=new Float64Array(N),tid=new Float64Array(N);
  // Farten: fartgrænsen gange trafikken, langsommere i sving, og bilen bremser i god tid
  const regnUd=f=>{for(let i=0;i<N;i++)vm[i]=Math.min(gr[i]*f,Math.max(4,Math.sqrt(2.4/Math.max(1e-5,Math.abs(kr[i])))));vm[0]=Math.min(vm[0],2);for(let i=N-2;i>=0;i--)vm[i]=Math.min(vm[i],Math.sqrt(vm[i+1]**2+2*1.7*DS));for(let i=1;i<N;i++){vm[i]=Math.min(vm[i],Math.sqrt(vm[i-1]**2+2*1.6*DS));tid[i]=tid[i-1]+DS/((vm[i]+vm[i-1])/2)}return tid[N-1]};
@@ -99,8 +99,9 @@ function landskab(F1){
  for(const q of ringe){const z0=q.a-38-m;if(naer(z0))ting.push([z0,()=>rundtavle(-3.4,z0)]);const e0=ved(R.x,q.a),e1=ved(R.y,q.a),l=Math.hypot(q.x-e0,q.y-e1),n=Math.min(6.5,l);for(let i=0;i<3;i++){const d=i?q.a+i*22:q.a;if(i&&d>q.b-8||q.r<14&&i)break;const X1=ved(R.x,d),Y1=ved(R.y,d),L=Math.hypot(q.x-X1,q.y-Y1)||1,[r2,f2]=cam(X1+(q.x-X1)/L*n,Y1+(q.y-Y1)/L*n);if(f2>2.5&&f2<200)ting.push([f2,()=>pile(r2,f2)])}
   const[r1,f1]=cam(q.x,q.y);if(f1>3&&f1<200)ting.push([f1,()=>{const k0=F/f1,X1=cx+r1*k0,y=hor+HOEJ*k0,k=k0*(q.r>25?2.2:1);x.fillStyle='#d9dcd4';x.fillRect(X1-.8*k,y-1.5*k,1.6*k,1.5*k);x.fillRect(X1-1.05*k,y-1.75*k,2.1*k,.3*k);x.fillStyle='#1b0508';if(k>14){x.font='800 '+.3*k+'px Archivo';x.textAlign='center';x.textBaseline='middle';x.fillText(tr('Pokal'),X1,y-1*k);x.fillText(tr('mangler'),X1,y-.6*k)}}])}
  for(const q of kryds){const z=q.m-m,l=lige.includes(q);if(naer(z+12)&&l)ting.push([z+12,()=>{signal(-2.9,z+12,q);signal(Math.max(3.6,h(q.m)+1.1),z+12,q)}]);else if(naer(z+7))ting.push([z+7,()=>signal(-2.9,z+7,q)]);
-  if(q.roed&&l)for(let i=0;i*2.6<q.vent-6;i++){const ret=i%2?-1:1,X0=ret*(-34+13*(q.holdt-i*2.6)),zz=z+(ret>0?8:4.2);if(q.holdt>i*2.6&&Math.abs(X0)<40&&zz>2)ting.push([zz,()=>tvaer(X0,zz,TVAER[i%5],ret)])}}
+  if(q.roed&&l)for(let i=0;i*2.6<q.vent-q.sov-6;i++){const ret=i%2?-1:1,X0=ret*(-34+13*(q.holdt-i*2.6)),zz=z+(ret>0?8:4.2);if(q.holdt>i*2.6&&Math.abs(X0)<40&&zz>2)ting.push([zz,()=>tvaer(X0,zz,TVAER[i%5],ret)])}}
  for(const q of biler)if(naer(q.z))ting.push([q.z,()=>bil(q,F1)]);
+ for(const q of foran){const z=q.d-m;if(naer(z))ting.push([z,()=>bil({x:0,z,f:q.f,br:q.br},F1)])}
  if(ved(R.hb,m+20)>8)baand(d=>h(d)+1.02,d=>h(d)+1.2,'#c9ccc9');
  ting.sort((a,b)=>b[0]-a[0]).forEach(q=>q[1]())}
 // Hvid tavle med tre pile til venstre på øen, og det blå skilt før rundkørslen
@@ -117,8 +118,8 @@ function tegn(t){
  regn(t,bund);
  // Bilen indefra, med motorhjelmen i rødt. Selve grafikken ligger i grafik.js
  if(plads==='b'){x.save();x.beginPath();rudeForan(bund);x.clip();x.translate(cx,0);x.scale(.84,1);x.translate(-cx,0)}
- forende(bund-krop.dyk*.6,sk);rude(t,bund);if(plads==='b'){x.restore();return inde(t,bund)}
- pude(bund);stolper(bund,plads==='f'?1:-1);spejlet(t,cx+sk*.75);plads==='p'?inde(t,bund):foererplads(t,bund)
+ forende(bund-krop.dyk*.6,sk);rude(t,bund);if(plads==='b'){x.restore();inde(t,bund);return tegnUdbrud(t)}
+ pude(bund);stolper(bund,plads==='f'?1:-1);spejlet(t,cx+sk*.75);plads==='p'?inde(t,bund):foererplads(t,bund);tegnUdbrud(t)
 }
 
 /* ---------- Regnen ---------- */
@@ -150,7 +151,7 @@ function tal(){$('fart').textContent=fartTekst(v*3.6);$('snit').textContent=sek>
 async function vaagen(til){try{if(til&&!laas&&navigator.wakeLock){laas=await navigator.wakeLock.request('screen');laas.onrelease=()=>laas=null}else if(!til&&laas){await laas.release();laas=null}}catch(e){laas=null}}
 function vis(k){for(const id of['start','pause','slut'])$(id).hidden=id!==k}
 async function afsted(b,m0=0,s0=0){
- let d;try{d=await hent(b)}catch(e){return toast(tr('Vejen kunne ikke hentes. Prøv igen.'))}plan(b,d);lukRum();lukRadio();lyd(true);m=m0;sek=s0;v=0;X=0;styr=rat=0;biler=[];naesteBil=4;ude=dyt=0;for(const q of lys)if(q.m<m+5)q.roed=false;saetSkilte();nat=(h=>h<8||h>=16)(time());tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true});scrollTo(0,0);tal();adresse();sig(tr('Næste stop: {by}. Vi er der kl. {kl}.',{by:b.navn,kl:kl(Date.now()+rest()*1000)}),6)}
+ let d;try{d=await hent(b)}catch(e){return toast(tr('Vejen kunne ikke hentes. Prøv igen.'))}plan(b,d);lukRum();lukRadio();lyd(true);m=m0;sek=s0;v=0;X=0;styr=rat=0;biler=[];nulstilKoe();naesteBil=4;ude=dyt=0;for(const q of lys)if(q.m<m+5)q.roed=false;saetSkilte();nat=(h=>h<8||h>=16)(time());tilstand='koerer';vis('');vaagen(true);c.focus({preventScroll:true});scrollTo(0,0);tal();adresse();sig(tr('Næste stop: {by}. Vi er der kl. {kl}.',{by:b.navn,kl:kl(Date.now()+rest()*1000)}),6)}
 function pause(){if(tilstand!=='koerer')return;$('tale').classList.remove('vis');tilstand='pause';v=0;lyd(false);taster.v=taster.h=false;adresse();vaagen(false);$('pauseT').textContent=tr('Du er kørt {km} og mangler {rest}. Turen kører ikke videre uden dig.',{km:kmTekst(m/1000),rest:kmTekst(by.km-m/1000)});vis('pause');$('videre').focus({preventScroll:true})}
 function videre(){if(tilstand!=='pause')return;tilstand='koerer';vis('');lyd(true);vaagen(true);c.focus({preventScroll:true})}
 function hjem(){tilstand='start';lyd(false);vis('start');m=sek=v=0;vaagen(false);history.replaceState(null,'',location.pathname+location.search);tal()}
@@ -160,9 +161,10 @@ function fremme(){tilstand='slut';v=0;lyd(false);tal();$('tale').classList.remov
 function trin(dt){
  sek+=dt;const ty=type(m),maks=ved(R.vm,m+v*.4)*(ude?.35:1),kr=ved(R.kr,m);
  v+=v<maks?Math.min(maks-v,(v<14?2.4:1.6)*dt):-Math.min(v-maks,6*dt);
- // Rødt lys: bilen bremser selv og holder ved stregen, til der bliver grønt
+ // Rødt lys: bilen bremser selv og holder ved stregen eller bag køen, til der er grønt, og køen kører (koe.js)
+ flytKoe(dt);const bag=foran.at(-1);if(bag)v=Math.min(v,Math.max(0,bag.v+(bag.d-5.6-m)*.5));
  const rl=lys.find(q=>q.roed&&q.m-STREG>m-1);let holder=false;
- if(rl){const d=rl.m-STREG-m;if(d<.5){v=0;holder=true}else v=Math.min(v,Math.max(.6,Math.sqrt(5*d)));if(d<3&&v<1){rl.holdt+=dt;if(rl.holdt>=rl.vent)rl.roed=false}}
+ if(rl){const d=(bag&&bag.d<rl.m?Math.min(bag.d-5.6,rl.m-STREG):rl.m-STREG)-m;if(d<.5||rl.holdt){v=0;holder=true;rl.holdt+=dt;utaalmodig(rl);if(rl.holdt>=rl.vent)rl.roed=false}else v=Math.min(v,Math.max(.6,Math.sqrt(5*d)))}
  const maal=plads==='f'?(taster.h?1:0)-(taster.v?1:0):0;styr+=(maal-styr)*Math.min(1,dt*5);const f=Math.min(1,v/11);
  // Bilen trækker til siden, og svingene skubber lidt til den
  const traek=.17*Math.sin(m/190)+.12*Math.sin(m/67+1)-klem(v*v*kr,-2.6,2.6)*.22;
@@ -170,7 +172,7 @@ function trin(dt){
  ude=X<-1.7-.5*ved(R.vb,m)||X>ved(R.hb,m)-.4?1:0;
  // Biler
  if(!holder)naesteBil-=dt;if(naesteBil<0){const mo=ty<2,f0=vaelg(['#fff','#1b0508','#1d5fa8','#8a8f86','#ffd21f','#46b262']),stor=hash(sek)>.82;naesteBil=3+Math.random()*9;if(ty===4||iRing(m,40));else if(!mo)biler.push({x:3.65,z:249,v:-R.gr[Math.round(m/DS)]*.8,mod:true,f:f0,stor});else if(v>10)biler.push({x:Math.random()>.35?3.65:7.3,z:1.8,v:v+3+Math.random()*6,f:f0,stor:false})}
- for(const q of biler){const venter=q.mod&&rl&&m+q.z>rl.m+13&&m+q.z<rl.m+20;q.z+=((venter?0:q.v)-v)*dt;if(q.x<4&&X>1.35&&q.z>2&&q.z<9&&!q.dyt){q.dyt=true;v*=.55}}
+ for(const q of biler){const venter=q.mod&&rl&&roedt(rl)&&m+q.z>rl.m+13&&m+q.z<rl.m+20;q.z+=((venter?0:q.v)-v)*dt;if(q.x<4&&X>1.35&&q.z>2&&q.z<9&&!q.dyt){q.dyt=true;v*=.55}}
  biler=biler.filter(q=>q.z>1.7&&q.z<251&&!(q.mod&&(ved(R.hb,m+q.z)>7||ved(R.hb,m+q.z)<4.4))&&(q.mod||ved(R.hb,m+q.z)>7));
  if(m>=by.km*1000){m=by.km*1000;fremme()}
 }

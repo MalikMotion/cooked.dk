@@ -11,9 +11,10 @@ function forsaede(t,bund){ // rattet til højre og kun førerens arme og hænder
  const d=klem(rat*.55,-.6,.6),fj=p(-.75+d),na=p(Math.PI+.12+d);
  // Den fjerne arm ligger bag rattet, den nære foran
  const f0=[W+w*2,y+r*.25+ry],f1=[W+w*.4,y-r*.1+ry],n0=[W+w*1.6,y+r*1.05+ry],n1=[X1+r*.1,y+r*.95+ry];
- aermet(f0,f1,fj,w*.95);
+ const gs=r*.37,my=H*.6,fjern=()=>arm(false,{e:fj,fra:f0,elb:f1,w:w*.95,hs:w*.74,side:-1,nav:[X1,y],op:[Math.min(X1+r*.1,W-gs),my-r*.25],op0:[W+w*2,y+r*.5],op1:[W+w*.6,y],s:gs*.9,ud:1,midt:[X1-r*1.2,my]});if(!udbrud)fjern();
  x.save();x.translate(X1,y);x.rotate(-.18);x.scale(.5,1);x.rotate(rat);krans(r);eger(r);x.restore();
- haand(fj,f1,w*.74,-1);aermet(n0,n1,na,w*1.2);haand(na,n1,w*.9,-1)}
+ if(udbrud)fjern();else haand(fj,f1,w*.74,-1);
+ arm(true,{e:na,fra:n0,elb:n1,w:w*1.2,hs:w*.9,side:-1,nav:[X1,y],op:[X1-r*1.35,my],op0:[W+w*1.2,H+w],op1:[X1-r*.55,y+r*.75],s:gs,ud:-1,midt:[X1-r*1.2,my]})}
 function bagsaede(t,bund){
  // Kabinen med forrude og to sideruder
  x.beginPath();x.rect(0,0,W,H);rudeForan(bund);for(const s of[0,1]){const q=a=>s?W-a*W:a*W;x.moveTo(q(0),H*.17);x.lineTo(q(.085),H*.14);x.lineTo(q(.028),bund-H*.01);x.lineTo(q(0),bund);x.closePath()}

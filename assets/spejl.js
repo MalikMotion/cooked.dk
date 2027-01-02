@@ -38,6 +38,8 @@ const MIMIK={
  taenk:[[0,{px:-.45,py:-.62,lo:.9,bi:.15,bo:.3,sk:.7,hx:.08}],[.55,{px:-.1}],[.9,{px:.3}]],
  ur:[[0,{px:.12,py:.72,lo:.62,bi:.1,bo:.2,hy:.06}],[.75,{...DIG,lo:.82,hy:0}]],
  vej:[[0,{px:.65,py:-.1,lo:.7,un:.24,bi:-.25,hx:.1}],[.75,{...DIG,lo:.8,un:.1,bi:.1,hx:0}]],
+ raser:[[0,{...VEJEN,lo:.95,un:.34,bi:-1.35,bo:.7,ps:.7,hy:-.06}],[.8,{px:.2,hy:.03}],[1.3,{lo:.62}]],
+ maaber:[[0,{...VEJEN,lo:1.25,un:-.05,ps:.55,bi:1,bo:.95,hy:-.08,st:1.07}],[.9,{lo:.68,un:.3,bi:-1.2,bo:.5,hy:.03,st:1}]],
  traet:[[0,{...DIG,lo:.55,bi:.3,bo:.25}],[.6,{lo:.14,hy:.16}],[1.15,{lo:.72,hy:0,bi:.65,bo:.6}]],
  chok:[[0,{...DIG,lo:1.22,un:-.05,ps:.6,bi:1,bo:.95,hy:-.07,st:1.08}],[.3,{st:1}],[.75,{px:.5,py:.5}],[1.2,{...DIG,lo:.95,bi:.6}]]};
 let svar=null; // {fra, slut, n:[[sekund, mimik], …], blink:[…], vaekket}
