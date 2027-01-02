@@ -1,5 +1,5 @@
 {
- "tjekket": "2027-01-02T10:03:00.300Z",
+ "tjekket": "2027-01-02T13:29:07.226Z",
  "hold": [
   {
    "plads": 1,
@@ -9,15 +9,15 @@
   },
   {
    "plads": 2,
-   "navn": "Man. City",
-   "kampe": 18,
-   "point": 35
+   "navn": "Brighton",
+   "kampe": 19,
+   "point": 37
   },
   {
    "plads": 3,
-   "navn": "Brighton",
+   "navn": "Man. City",
    "kampe": 18,
-   "point": 34
+   "point": 35
   },
   {
    "plads": 4,
@@ -88,7 +88,7 @@
   {
    "plads": 15,
    "navn": "Man. United",
-   "kampe": 18,
+   "kampe": 19,
    "point": 17,
    "united": true
   },
@@ -179,121 +179,10 @@
  },
  "saeson": {
   "start": 2026,
-  "kampe": 18,
+  "kampe": 19,
   "sejre": 4,
   "maal": 25,
-  "imod": 35,
-  "nuller": 2,
-  "forloeb": [
-   {
-    "m": "Hull City",
-    "h": false,
-    "f": 0,
-    "i": 2
-   },
-   {
-    "m": "Ipswich Town",
-    "h": true,
-    "f": 5,
-    "i": 2
-   },
-   {
-    "m": "Everton",
-    "h": false,
-    "f": 2,
-    "i": 2
-   },
-   {
-    "m": "Man. City",
-    "h": true,
-    "f": 0,
-    "i": 1
-   },
-   {
-    "m": "Fulham",
-    "h": false,
-    "f": 1,
-    "i": 1
-   },
-   {
-    "m": "Tottenham",
-    "h": true,
-    "f": 1,
-    "i": 1
-   },
-   {
-    "m": "Leeds United",
-    "h": false,
-    "f": 1,
-    "i": 1
-   },
-   {
-    "m": "Bournemouth",
-    "h": true,
-    "f": 0,
-    "i": 3
-   },
-   {
-    "m": "Chelsea",
-    "h": false,
-    "f": 0,
-    "i": 2
-   },
-   {
-    "m": "Aston Villa",
-    "h": true,
-    "f": 4,
-    "i": 4
-   },
-   {
-    "m": "Liverpool",
-    "h": false,
-    "f": 0,
-    "i": 4
-   },
-   {
-    "m": "Brentford",
-    "h": true,
-    "f": 0,
-    "i": 4
-   },
-   {
-    "m": "Newcastle",
-    "h": false,
-    "f": 1,
-    "i": 2
-   },
-   {
-    "m": "Coventry City",
-    "h": true,
-    "f": 3,
-    "i": 1
-   },
-   {
-    "m": "Crystal Palace",
-    "h": false,
-    "f": 1,
-    "i": 2
-   },
-   {
-    "m": "Arsenal",
-    "h": false,
-    "f": 2,
-    "i": 3
-   },
-   {
-    "m": "Nottingham Forest",
-    "h": true,
-    "f": 2,
-    "i": 0
-   },
-   {
-    "m": "Sunderland",
-    "h": true,
-    "f": 2,
-    "i": 0
-   }
-  ],
+  "imod": 36,
   "straffe": 3,
   "kort": {
    "kampe": 18,
