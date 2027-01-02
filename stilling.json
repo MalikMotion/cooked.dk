@@ -1,11 +1,11 @@
 {
- "tjekket": "2027-01-02T14:35:48.199Z",
+ "tjekket": "2027-01-02T16:24:29.622Z",
  "hold": [
   {
    "plads": 1,
    "navn": "Arsenal",
-   "kampe": 18,
-   "point": 41
+   "kampe": 19,
+   "point": 44
   },
   {
    "plads": 2,
@@ -28,14 +28,14 @@
   {
    "plads": 5,
    "navn": "Liverpool",
-   "kampe": 18,
+   "kampe": 19,
    "point": 33
   },
   {
    "plads": 6,
    "navn": "Brentford",
-   "kampe": 18,
-   "point": 29
+   "kampe": 19,
+   "point": 30
   },
   {
    "plads": 7,
@@ -51,21 +51,21 @@
   },
   {
    "plads": 9,
+   "navn": "Hull City",
+   "kampe": 19,
+   "point": 28
+  },
+  {
+   "plads": 10,
    "navn": "Newcastle",
    "kampe": 18,
    "point": 26
   },
   {
-   "plads": 10,
+   "plads": 11,
    "navn": "Bournemouth",
    "kampe": 18,
    "point": 26
-  },
-  {
-   "plads": 11,
-   "navn": "Hull City",
-   "kampe": 18,
-   "point": 25
   },
   {
    "plads": 12,
@@ -76,8 +76,8 @@
   {
    "plads": 13,
    "navn": "Nottingham Forest",
-   "kampe": 18,
-   "point": 19
+   "kampe": 19,
+   "point": 20
   },
   {
    "plads": 14,
@@ -87,9 +87,9 @@
   },
   {
    "plads": 15,
-   "navn": "Sunderland",
-   "kampe": 18,
-   "point": 17
+   "navn": "Coventry City",
+   "kampe": 19,
+   "point": 19
   },
   {
    "plads": 16,
@@ -100,26 +100,26 @@
   },
   {
    "plads": 17,
-   "navn": "Coventry City",
-   "kampe": 18,
-   "point": 16
+   "navn": "Sunderland",
+   "kampe": 19,
+   "point": 17
   },
   {
    "plads": 18,
    "navn": "Fulham",
-   "kampe": 18,
-   "point": 13
+   "kampe": 19,
+   "point": 14
   },
   {
    "plads": 19,
    "navn": "Crystal Palace",
-   "kampe": 18,
-   "point": 13
+   "kampe": 19,
+   "point": 14
   },
   {
    "plads": 20,
    "navn": "Ipswich Town",
-   "kampe": 18,
+   "kampe": 19,
    "point": 13
   }
  ],
