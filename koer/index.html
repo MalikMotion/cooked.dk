@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/ikon-180.png">
 <meta name="theme-color" content="#a6e0a9">
 <title>Kør turen selv | Survival Watch</title>
-<script src="../assets/sprog.js?v=40"></script>
+<script src="../assets/sprog.js?v=41"></script>
 <meta name="description" content="Kør fra Old Trafford til næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
 <meta property="og:title" content="Kør turen selv">
 <meta property="og:description" content="Næste stop er næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.">
@@ -108,7 +108,7 @@ footer{padding-block:28px}
    <button class="rumknap" id="rumKnap" aria-expanded="false" aria-controls="rum">Handskerum</button>
    <button class="radioknap" id="radioKnap" aria-expanded="false" aria-controls="radio" aria-label="Radio"><canvas id="mini" aria-hidden="true"></canvas></button>
    <button class="sluk" id="sluk" aria-label="Sluk radioen" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 18V5l11-2v12M3 3l18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="18" r="3.5" fill="currentColor"/></svg></button>
-   <button class="lydknap" id="lydKnap" aria-pressed="true" aria-label="Lyd fra GPS og horn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5v5h4l5 4.5V5L7 9.5Z" fill="currentColor"/><path class="til" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6a8.5 8.5 0 0 1 0 12"/><path class="fra" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+   <button class="lydknap" id="lydKnap" aria-pressed="true" aria-label="Lyd fra hornet"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5v5h4l5 4.5V5L7 9.5Z" fill="currentColor"/><path class="til" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6a8.5 8.5 0 0 1 0 12"/><path class="fra" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
    <section class="radio" id="radio" aria-label="Radio" hidden><div class="skaerm"><canvas id="rSkaerm" aria-hidden="true"></canvas><p id="rTekst" aria-live="polite"></p></div><div class="kan" id="rKan" role="group" aria-label="Kanaler"></div><div class="knapper"><button id="rSluk" aria-label="Sluk radioen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button><button id="rLuk" aria-label="Luk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div></section>
    <section class="rum" id="rum" aria-label="Handskerum" hidden><div class="hul"><svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400L362 12H38Z" fill="#242b32"/><path d="M38 12H362V90H38Z" fill="#56616c"/><path d="M0 150L38 90H362L400 150Z" fill="#7f8b96"/><path d="M38 12V90M362 12V90M38 90H362M0 150 38 90M400 150 362 90" stroke="#2c343b" stroke-width="2"/><path d="M200 12L330 90H70Z" fill="#ffe9a0" opacity=".2"/><path d="M178 8H222V16H178Z" fill="#ffe9a0"/><path d="M62 90L70 38 134 46 128 90Z" fill="#dfe5dc" stroke="#1b0508" stroke-width="2"/><path d="M82 54 118 58M80 66 116 69M79 77 100 79" stroke="#8a8f86" stroke-width="3"/><path d="M262 90 256 50 322 40 330 90Z" fill="#b9323a" stroke="#1b0508" stroke-width="2"/><path d="M272 62 308 56" stroke="#fff" stroke-width="4"/><path d="M20 136Q70 116 110 134T206 128 300 138 372 122" fill="none" stroke="#1b0508" stroke-width="3"/></svg><div class="hylde" id="hylde"></div></div><div class="laage" id="laage"><p id="rumT" aria-live="polite"></p><button id="rumLuk" aria-label="Luk handskerummet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div></section>
    <div class="kort" id="start"><h1>Kør turen selv.</h1><p>Vælg en af næste sæsons udebaner. Turen tager lige så lang tid som i virkeligheden.</p><fieldset class="byer" id="byer" aria-label="Destination"></fieldset><div class="acts"><button class="btn red" id="afsted">Sæt dig ind</button></div><p class="lille">Bilen trækker til siden. Det gør holdet også.</p></div>
@@ -135,7 +135,7 @@ footer{padding-block:28px}
 <script src="../assets/spejl.js?v=5"></script>
 <script src="../assets/pladser.js?v=8"></script>
 <script src="../assets/gps.js?v=1"></script>
-<script src="../assets/gpsstemme.js?v=1"></script>
+<script src="../assets/gpsstemme.js?v=2"></script>
 <script src="../assets/menu.js?v=12" defer></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
-/* GPS'ens stemme i /koer/: siger sving, rundkørsler og afkørsler i god tid og igen lige før, og fortæller en joke, når der er langt til næste sving.
-   Teksten vises i taleboblen. Stemmen er enhedens egen (speechSynthesis), og kun stemmer, der ligger på enheden, bliver brugt, så intet bliver sendt. Mangler der en, står der bare tekst.
+/* GPS'ens beskeder i /koer/: viser sving, rundkørsler og afkørsler i god tid og igen lige før, og fortæller en joke, når der er langt til næste sving.
+   Teksten vises i taleboblen. Der er ingen oplæsning (stemmen blev fjernet 2. januar 2027, den ligger i commit 1f60af7).
    Udkørslens nummer er 8. felt i "rund" og talt på de rigtige veje af scripts/ruter/8-udkoersler.py. 0 = ukendt, og så siges retningen. */
 const GPSJOKES=tr(['Vend om, når det er muligt. Undskyld, det var til bestyrelsen.','Jeg har fundet en genvej til Championship. Vi kører på den.','Jeg beregner en ny rute. Til Europa findes der ingen.','Du er på rette vej. Det har holdet ikke hørt længe.','Jeg har mistet signalet. Det har midtbanen også.','Der er kø forude. Det er tidligere trænere.','Mit batteri er næsten tomt. Jeg føler mig som en midtstopper i 90. minut.','Jeg kan finde alt. Undtagen mål.','Bliv i venstre bane. Vi overhaler alligevel ingen i år.','Hold afstand til bilen foran. Vi holder også afstand til toppen.','Tid til en pause? Forsvaret er allerede gået i gang.','Satellitten kan se dig. Den kan ikke se en plan.','Du kører for langsomt til top fire.','Ruten er opdateret. Ambitionerne er justeret ned.','Trafikken glider bedre end vores pasninger.','Skal jeg finde den nærmeste pokal? Den er ret langt væk.','Jeg taler roligt. Det er der jo nogen, der skal.','Fortsæt ligeud. Ned er også en retning.']);
 const GPSEFTER={rund:tr(['Flot. Holdet kører stadig rundt derinde.','Ude igen. Ligesom i pokalen.']),drej:tr(['Flot sving. Nu mangler sæsonen bare et.','Godt drejet. Ingen mistede bolden.']),af:tr(['Ned ad rampen. Det går, som det plejer.']),motor:tr(['Nu går det stærkt. Nyd det, det er ikke en kamp.'])};
-let gR=null,gL=[],gI=0,gJoke=0,gEfter=null,gSagt=-99,lydTil=true,gTaler=false;
+let gR=null,gL=[],gI=0,gJoke=0,gEfter=null,gSagt=-99,lydTil=true;
 function anvisninger(){ // alle sving på ruten i rækkefølge
  const dr=(a,b)=>ved(R.th,Math.min(R.slut,b))-ved(R.th,Math.max(0,a)),l=[{m:R.slut,t:'maal'}];
  for(const s of R.sving){const d=dr(s-90,s+90);if(Math.abs(d)>.45)l.push({m:s,t:'drej',d})}
@@ -20,15 +20,12 @@ function anvis(q,d){ // d = afstanden, eller 0 for "nu"
  if(q.t==='af')return d?tr('Tag afkørslen til venstre om {d}.',o):tr('Tag afkørslen nu.');
  if(q.t==='motor')return/^[AM]\d/.test(q.vej||'')?tr('Kør ind på {vej}.',o):tr('Kør ind på motorvejen.');
  return d?tr('Om {d} er du fremme i {by}.',o):tr('Du er fremme. Desværre.')}
-const SS=window.speechSynthesis,KODE=ENGELSK?'en':'da';
-function stemme(){const l=(SS?.getVoices()||[]).filter(q=>q.localService&&q.lang.toLowerCase().startsWith(KODE));return l.find(q=>/en[-_]gb/i.test(q.lang))||l[0]}
-function tie(){gTaler=false;SS?.cancel();if(afsp)afsp.volume=1}
 function gpsSig(t,vigtig){
  const el=$('tale'),optaget=rumAaben||radioAaben||svar||(!vigtig&&el.classList.contains('vis'));
  if(!optaget){sig(t,2+t.length*.06);el.classList.add('gps')}
- gSagt=sek;const s=lydTil&&stemme();if(!s)return;SS.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\bM(\d)/g,'M $1'));u.voice=s;u.lang=s.lang;u.rate=1;if(afsp)afsp.volume=.35;gTaler=u;u.onend=u.onerror=()=>{if(gTaler===u){gTaler=false;if(afsp)afsp.volume=1}};SS.speak(u)}
+ gSagt=sek}
 function gpsTrin(){
- if(tilstand!=='koerer'||!R){if(gTaler&&tilstand!=='slut')tie();return}
+ if(tilstand!=='koerer'||!R)return;
  if(gR!==R){gR=R;gL=anvisninger();gI=0;gJoke=sek+40;gEfter=null;gSagt=-99;while(gI<gL.length-1&&gL[gI].m<m+5)gI++}
  if(dialog())return;
  let q=gL[gI];while(gI<gL.length-1&&m>(q.slut??q.m)+4){if(Math.random()<.4)gEfter={t:q.t,sek:sek+2};q=gL[++gI]}
@@ -41,6 +38,4 @@ function gpsTrin(){
  if(gEfter){if(sek<gEfter.sek)return;const l=GPSEFTER[gEfter.t],ny=sek-gEfter.sek<12;gEfter=null;if(l&&ny&&sek>gJoke-90){gJoke=Math.max(gJoke,sek+70);return gpsSig(vaelg(l))}}
  if(sek>=gJoke){gJoke=sek+110+Math.random()*80;gpsSig(traek('gps',GPSJOKES))}}
 setInterval(gpsTrin,200);
-const lydK=$('lydKnap');lydK.onclick=()=>{lydTil=!lydTil;if(!lydTil){tie();hornEl?.pause()}lydK.setAttribute('aria-pressed',lydTil);if(tilstand==='koerer')c.focus({preventScroll:true})};
-addEventListener('click',()=>{if(!SS)return;SS.getVoices();const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)},{once:true}); // telefoner tillader først stemmen efter et tryk
-addEventListener('pagehide',()=>SS?.cancel());
+const lydK=$('lydKnap');lydK.onclick=()=>{lydTil=!lydTil;if(!lydTil)hornEl?.pause();lydK.setAttribute('aria-pressed',lydTil);if(tilstand==='koerer')c.focus({preventScroll:true})};

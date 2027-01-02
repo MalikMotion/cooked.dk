@@ -1173,7 +1173,7 @@ const EN={
 "Kør ind på motorvejen.":"Join the motorway.",
 "Om {d} er du fremme i {by}.":"In {d} you will arrive in {by}.",
 "Du er fremme. Desværre.":"You have arrived. Unfortunately.",
-"Lyd fra GPS og horn":"Sound from satnav and horn",
+"Lyd fra hornet":"Sound from the horn",
 "Fire spørgsmål. Hvor dybt stikker det?":"Four questions. How deep does it go?",
 "United er nummer {p}. Hvad ser du?":"United are number {p}. What do you see?",
 "Et hold i krise.":"A team in crisis.",
