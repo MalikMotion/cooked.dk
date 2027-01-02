@@ -1,5 +1,5 @@
 {
- "tjekket": "2027-01-01T22:28:47.159Z",
+ "tjekket": "2027-01-02T10:03:00.300Z",
  "hold": [
   {
    "plads": 1,
@@ -296,9 +296,9 @@
   ],
   "straffe": 3,
   "kort": {
-   "kampe": 17,
-   "hjoerne": 103,
-   "gule": 37
+   "kampe": 18,
+   "hjoerne": 104,
+   "gule": 42
   }
  }
 }
