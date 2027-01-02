@@ -1,5 +1,5 @@
 {
- "tjekket": "2027-01-02T16:24:29.622Z",
+ "tjekket": "2027-01-02T19:05:32.236Z",
  "hold": [
   {
    "plads": 1,
@@ -15,19 +15,19 @@
   },
   {
    "plads": 3,
+   "navn": "Liverpool",
+   "kampe": 19,
+   "point": 36
+  },
+  {
+   "plads": 4,
    "navn": "Man. City",
    "kampe": 18,
    "point": 35
   },
   {
-   "plads": 4,
-   "navn": "Leeds United",
-   "kampe": 19,
-   "point": 33
-  },
-  {
    "plads": 5,
-   "navn": "Liverpool",
+   "navn": "Leeds United",
    "kampe": 19,
    "point": 33
   },
@@ -46,8 +46,8 @@
   {
    "plads": 8,
    "navn": "Aston Villa",
-   "kampe": 18,
-   "point": 28
+   "kampe": 19,
+   "point": 29
   },
   {
    "plads": 9,
@@ -57,13 +57,13 @@
   },
   {
    "plads": 10,
-   "navn": "Newcastle",
-   "kampe": 18,
-   "point": 26
+   "navn": "Bournemouth",
+   "kampe": 19,
+   "point": 27
   },
   {
    "plads": 11,
-   "navn": "Bournemouth",
+   "navn": "Newcastle",
    "kampe": 18,
    "point": 26
   },
@@ -77,7 +77,7 @@
    "plads": 13,
    "navn": "Nottingham Forest",
    "kampe": 19,
-   "point": 20
+   "point": 22
   },
   {
    "plads": 14,
@@ -87,34 +87,34 @@
   },
   {
    "plads": 15,
-   "navn": "Coventry City",
-   "kampe": 19,
-   "point": 19
-  },
-  {
-   "plads": 16,
    "navn": "Man. United",
    "kampe": 19,
    "point": 17,
    "united": true
   },
   {
-   "plads": 17,
+   "plads": 16,
    "navn": "Sunderland",
    "kampe": 19,
    "point": 17
   },
   {
+   "plads": 17,
+   "navn": "Coventry City",
+   "kampe": 19,
+   "point": 16
+  },
+  {
    "plads": 18,
-   "navn": "Fulham",
+   "navn": "Crystal Palace",
    "kampe": 19,
    "point": 14
   },
   {
    "plads": 19,
-   "navn": "Crystal Palace",
+   "navn": "Fulham",
    "kampe": 19,
-   "point": 14
+   "point": 13
   },
   {
    "plads": 20,
