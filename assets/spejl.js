@@ -50,7 +50,7 @@ function svarOejne(saetninger,mimik){
  saetninger.forEach((s,i)=>{const navn=mimik[Math.min(i,mimik.length-1)];tider.push(d);n.push([d-.07,navn]);const l=.55+s.length*.042;if(l>1.5)blink.push(d+l-.25);d+=Math.max(navn==='nej'?.95:1.15,l)});
  if(!igang)ojeStop=t; // manuskriptet venter, mens der bliver svaret
  svar={fra:t,slut:t+d+1.1,n,blink,vaekket};return tider}
-const oje={};let ojeT=-1,ojeFra=0,ojeStop=0,sidstTryk=0,blundEfter=null;
+const oje={};let ojeT=-1,ojeFra=0,ojeStop=0,sidstTryk=0,blundEfter=null,vaagenTil=0; // vaagenTil: indtil da kan føreren ikke sove. Sættes af koe.js, når der er grønt, eller der bliver dyttet
 for(const e of['pointerdown','keydown'])addEventListener(e,()=>{sidstTryk=performance.now()/1000},{passive:true});
 for(const k in FJEDER)oje[k]={p:SPIL[0][1][k],v:0};
 const blink=d=>d<0||d>.34?1:d<.07?1-d/.07:d<.11?0:1-Math.pow(1-(d-.11)/.23,2); // hurtigt i, langsommere op
@@ -58,7 +58,8 @@ function oejne(t){ // flytter alle kanaler frem til tiden t
  if(svar&&t>=svar.slut){ // tilbage til manuskriptet. Er føreren blevet vækket, sover det ikke videre
   const q0=(ojeStop-ojeFra)%RUNDE;ojeFra=t-(q0>24?36.2:q0);svar=null;if(q0>24&&blundEfter!==null){ojeFra=t-blundEfter;blundEfter=null}}
  // Trykker ingen på noget, blunder føreren mellem hvert humør
- if(!svar){const q1=((t-ojeFra)%RUNDE+RUNDE)%RUNDE;if(blundEfter!==null){if(q1>=37.3||q1<24){ojeFra=t-blundEfter;blundEfter=null}}else if(t-sidstTryk>7)for(const g of[9.6,17.1])if(q1>=g&&q1<g+.4){blundEfter=g+.5;ojeFra=t-24.2;break}}
+ if(!svar&&t<vaagenTil){const q2=((t-ojeFra)%RUNDE+RUNDE)%RUNDE;if(q2>24.2&&q2<VAAGN)ojeFra=t-(oje.lo.p<.45?VAAGN:37.3)}
+ if(!svar){const q1=((t-ojeFra)%RUNDE+RUNDE)%RUNDE;if(blundEfter!==null){if(q1>=37.3||q1<24){ojeFra=t-blundEfter;blundEfter=null}}else if(t-sidstTryk>7&&t>=vaagenTil)for(const g of[9.6,17.1])if(q1>=g&&q1<g+.4){blundEfter=g+.5;ojeFra=t-24.2;break}}
  const ser=!!svar,q=(((ser?ojeStop:t)-ojeFra)%RUNDE+RUNDE)%RUNDE,M={},sd=ser?t-svar.fra:0;
  if(ser){Object.assign(M,NEUTRAL,{bi:.3,bo:.35});if(svar.vaekket&&sd<.55)Object.assign(M,SPIL.find(s=>s[0]===VAAGN)[1]);
   for(const[d,navn]of svar.n)if(sd>=d){Object.assign(M,NEUTRAL);for(const[s,o]of MIMIK[navn])if(sd-d>=s||rolig.matches)Object.assign(M,o)}

@@ -29,9 +29,9 @@ const sin=Math.sin,GESTIK={
 const TEGNENE=['#','@','?','%','&','*','$','spiral','lyn','stjerne','kranie'],VARER=2.7;
 const poser={};function traek(navn,l){const p=poser[navn]??={b:[],s:null};if(!p.b.length){p.b=l.slice().sort(()=>Math.random()-.5);if(p.b.at(-1)===p.s)p.b.unshift(p.b.pop())}return p.s=p.b.pop()} // aldrig det samme to gange i træk
 function eksploder(){const h=traek('horn',HORN.map((_,i)=>i)),n=4+(Math.random()*2|0),s=[];for(let i=0;i<n;i++)s.push(traek('tegn',TEGNENE));s.push(...vaelg([['!'],['!','?'],['!','!']]));
- udbrud={fra:krop.t,g:plads==='p'?traek('enarm',Object.keys(GESTIK).filter(g=>!GESTIK[g].to)):traek('gestik',Object.keys(GESTIK)),h,s,sk:s.map(()=>Math.random()-.5)};if(!rolig.matches)krop.dv+=14;dytLyd(h);
+ udbrud={fra:krop.t,g:plads==='p'?traek('enarm',Object.keys(GESTIK).filter(g=>!GESTIK[g].to)):traek('gestik',Object.keys(GESTIK)),h,s,sk:s.map(()=>Math.random()-.5)};if(!rolig.matches)krop.dv+=14;dytLyd(h);vaagenTil=krop.t+15;
  if(plads==='b'&&!svar)svarOejne(['.'.repeat(32)],[vaelg(['raser','maaber'])])}
-function utaalmodig(q){if(q.drys&&q.holdt>=(q.naeste??=q.vent-q.sov+1.1)&&q.holdt<q.vent-foran.length*.9-.6){q.naeste+=VARER+.35+Math.random()*.3;eksploder()}}
+function utaalmodig(q){if(q.drys&&!roedt(q))vaagenTil=Math.max(vaagenTil,krop.t+4);if(q.drys&&q.holdt>=(q.naeste??=q.vent-q.sov+1.1)&&q.holdt<q.vent-foran.length*.9-.6){q.naeste+=VARER+.35+Math.random()*.3;eksploder()}}
 let hornEl=null;
 addEventListener('click',()=>{hornEl=new Audio('../assets/radio/dyt1.mp3');hornEl.muted=true;const f=()=>{hornEl.pause();hornEl.currentTime=0;hornEl.muted=false};hornEl.play().then(f,()=>hornEl.muted=false)},{once:true}); // telefoner tillader kun lyd, der er låst op med et tryk
 function dytLyd(i){if(!hornEl)return;hornEl.src=`../assets/radio/dyt${i+1}.mp3`;hornEl.volume=.6;hornEl.play().catch(()=>{})}
